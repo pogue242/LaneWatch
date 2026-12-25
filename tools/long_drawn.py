@@ -68,7 +68,7 @@ def main():
         d.execute("attach ? as x", (str(O / f"{cam}.db"),))
         with d:
             for t in ("looks", "passes", "stops", "events"):
-                c = ",".join(r["name"] for r in d.execute(f"pragma table_info({t})") if r["name"] != "id"); d.execute(f"delete from {t} where camera=?", (cam,)); d.execute(f"insert into {t}({c}) select {c} from x.{t} where camera=?", (cam,))
+                c = ",".join(r["name"] for r in d.execute(f"pragma table_info({t})") if r["name"] != "id"); d.execute(f"delete from {t} where camera=?", (cam,)); d.execute("select 1 from x.sqlite_master where name=?", (t,)).fetchone() and d.execute(f"insert into {t}({c}) select {c} from x.{t} where camera=?", (cam,))          # no lanes, no log
         d.execute("detach x")
     d.close(); subprocess.run([sys.executable, str(R / "tools/score_long.py"), "show"], check=True, env=os.environ)
 

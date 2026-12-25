@@ -133,13 +133,14 @@ def find(maps, shape, ground=None, traffic=None, driven=None, foot=FOOT):
         while z0 < n:
             z1 = z0
             while z1 + 1 < n and c[z1 + 1] == c[z0]: z1 += 1
+            saw = z1          # where the network itself saw the lane; only that says how sure it is
             if went is not None and c[z0] in (1, 2, 3, 4) and z1 - z0 >= COST['run']:      # the network gives up in the distance; the lane goes on as far as vehicles do
                 while z1 + 1 < n and c[z1 + 1] == 0 and in_[z1 + 1] > .3 and went[z1 + 1, s].sum() > .5 * ok[z1 + 1, s].sum(): z1 += 1
             if c[z0] and z1 - z0 >= COST['run'] and in_[z0:z1 + 1].max() > .3:
                 k = np.arange(z0, min(z1 + 2, n)); k = k[in_[k] > .05]
                 if len(k) >= 4:
                     L_, R_ = (F.pix(bend(x)[k], F.z[k]) for x in ((j, i) if side else (i, j))); t, way = CLS[c[z0]]; k5 = k[:: 1]
-                    p = float(np.exp(lp[c[z0], k][:, s][ok[k][:, s]].mean())) if ok[k][:, s].any() else 0
+                    kn = k[k <= saw + 1]; p = float(np.exp(lp[c[z0], kn][:, s][ok[kn][:, s]].mean())) if ok[kn][:, s].any() else 0
                     if side and way: way = "both"          # the network only knows away and toward; traffic will tell
                     if way is None: way = "away" if w[0].mean() > 2 else "none"
                     lanes.append(dict(type=t, dir=way, left=thin(L_, W), right=thin(R_, W), conf=round(p, 2), by="found", width=round((j - i) * DU, 1)))

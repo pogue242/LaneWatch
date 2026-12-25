@@ -13,6 +13,7 @@ MAIN = ["none", "travel", "bus", "bike", "parking", "loading"]
 OVER = ["bus_stop", "crosswalk", "junction", "edge"]
 HINT = 15                               # what the street model sees (lanewatch/street.py), given to the network as extra pictures
 SIZE = (416, 512)                       # height, width the network sees
+USED = "moreall"                        # the network the system uses
 SKIP = 255
 MORE = ["labels/lanes", "labels/heldout", "labels/v2/fresh/lanes", "labels/lanes_us", "labels/v3/lanes"]
 MEAN, STD = np.float32([.485, .456, .406]), np.float32([.229, .224, .225])
@@ -177,7 +178,7 @@ def train(fold="all", minutes=20, batch=2, seed=0):
     if V: print("left-out cameras:", score(ema.eval(), V))
 
 
-def get(fold="all"):
+def get(fold=USED):
     n = Net(False); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(ROOT / f"models/lanenet2_{fold}.pt", map_location="cpu").items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
 
 

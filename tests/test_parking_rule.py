@@ -22,12 +22,30 @@ def day(kind="travel", by="found", through=0, line=None, reach=(280, 100), verdi
     store.rows(ev, {1: kind}, ag); store.habits(ev, {1: kind}, T, ln, ag); return {e["verdict"] for e in (ev[-1:] if short else ev)}
 
 
+def film(hours=10, n=12, stay=2700, kind="travel", by="found", through=0, line=None, short=False):
+    """The same in one long recording. Returns what it says about the vehicles, or about one short stop between them."""
+    ev = []; box = [105, 180, 135, 210]
+    for i in range(n + short):
+        b = 60 if i == n else stay; s = dict(lane=1, type="car", box=box, key="k", a=i * 3000.0, b=i * 3000.0 + b, facts={}, verdict="blocking")
+        ev.append(dict(first=s["a"], last=s["b"], n=1, box=box, long=True, verdict="blocking", why="", conf=.8, best=s, lanes=[1], key="k", stops=[s]))
+    over = np.zeros((288, 352), np.uint16); over[100:280, 100:140] = 50; over[195:212, 100:140] = through; bg = np.full((288, 352, 3), 90, np.uint8)
+    if line: cv2.line(bg, (100, 280), (100, 100), line, 2)
+    ln = [dict(LANE, type=kind, by=by)]; store.habits(ev, {1: kind}, [0.0], ln, store.spoken_for(ln, over, bg), hours * 3600); return {e["verdict"] for e in (ev[-1:] if short else ev)}
+
+
 def test():
+    assert film() == {"regular"}                                               # long recordings follow the same rule
+    assert film(hours=3) == {"blocking"}, "watched too short"
+    assert film(n=2) == {"blocking"}, "two vehicles are no habit"
+    assert film(hours=40, n=5) == {"blocking"}, "the spot is mostly free"
+    assert film(short=True) == {"blocking"}, "a short stop isn't excused by others that parked there"
+    assert film(through=30) == film(line=(60, 60, 200)) == film(kind="bike") == film(by="user") == {"blocking"}
     assert day() == {"regular"}                                                # nothing speaks for or against: its own kind, never "allowed"
     for k in ("bus", "bike"): assert day(k) == {"blocking"}, k                  # a bus or bike lane blocked all day stays blocked
     assert day(line=(60, 60, 200)) == {"blocking"}, "red line"
     assert day(line=(40, 200, 220)) == {"blocking"}, "yellow line"
     assert day(line=(60, 60, 200), reach=(280, 220)) == {"blocking"}, "the line can only be seen nearer to the camera"
+    bg = np.full((288, 352, 3), 90, np.uint8); bg[:, :100] = (60, 130, 130); assert store.curb_line(bg, LANE) == {"left": False, "right": False}, "a yellowish sidewalk isn't a line"
     assert day(through=30) == {"blocking"}, "traffic drives through"
     assert day(in_bus_stop=.6) == {"blocking"} and day(no_stop=.6) == {"blocking"}, "bus stop, crosswalk, keep-clear box"
     assert day(by="user") == {"blocking"}, "the user has set what the lane is for"

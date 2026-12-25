@@ -188,7 +188,7 @@ def rebuild(cam, v=None):
             if e["thing"]: s = max(e["stops"], key=lambda s: (s["verdict"] == "blocking", s["conf"])); e.update(best=s, same="yes" if e["n"] == 1 or e["sure"] > .6 else "maybe", verdict=s["verdict"], why=s["why"], conf=s["conf"], lanes=s["lanes"])          # a cone says nothing about queues or parking
             else: join(e, kind)
         against = spoken_for(ln, over, bg); rows(done, kind, against)
-        habits(done, kind, [t for t, _, _, r in looks if r["status"] in ("ok", "poor") and "stops" in r], ln, against); settled(cam, done, ln); done = every
+        habits(done, kind, [t for t, _, _, r in looks if r["status"] in ("ok", "poor") and "stops" in r], ln, against, sum(r["seconds"] for *_, r in looks if r.get("long") and "stops" in r)); settled(cam, done, ln); done = every
         for n, e in enumerate(done):
             s = e["best"]
             cur = d.execute("insert into events(camera,lane,lanes,type,verdict,why,conf,first,last,begin_lo,end_hi,looks,same,key,box,facts) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -211,7 +211,7 @@ def rows(done, kind, against=lambda e: False):
         if len(g) >= 3 and e["verdict"] == "blocking" and kind[e["best"]["lane"]] == "travel" and not against(e): e.update(verdict="unsure", why="one of a row of standing vehicles, so parking may be allowed here", conf=.45)
 
 
-def habits(done, kind, times=(), lanes=(), against=lambda e: False):
+def habits(done, kind, times=(), lanes=(), against=lambda e: False, watched=0):
     """What many looks teach about a spot. Where different vehicles keep stopping first in line there is probably a light, and a
     'bike lane' found by the system where cars keep stopping is probably something else."""
     cars = [e for e in done if e["best"]["type"] not in ("motorcycle", "bicycle")]
@@ -229,7 +229,7 @@ def habits(done, kind, times=(), lanes=(), against=lambda e: False):
     M = [e for e in cars if e["best"]["facts"].get("maybe") and e["verdict"] in ("blocking", "unsure") and not e["long"]]
     for e in M:
         if e["n"] > 1 or len({o["key"] for o in M if o["best"]["lane"] == e["best"]["lane"]} - {e["key"]}) >= 3: e.update(verdict="regular", why="this looks like a bike lane, but that isn't certain. If it is one, this vehicle blocks it", conf=.5, lanes=[e["best"]["lane"]])
-    regular(cars, kind, times, lanes, against)
+    regular(cars, kind, times, lanes, against); regular_long(cars, kind, watched, lanes, against)
     for e in cars:
         if e["verdict"] != "blocking" or e["long"]: continue
         s = e["best"]; l = s["lane"]; w = e["box"][2] - e["box"][0]; f = np.array([(e["box"][0] + e["box"][2]) / 2, e["box"][3]])
@@ -240,14 +240,18 @@ def habits(done, kind, times=(), lanes=(), against=lambda e: False):
 
 def curb_line(bg, lane, least=8):
     """Edges of a lane (left, right) that have a red or yellow no-stopping line along at least a fifth of their length. The line is often too thin to see far away or
-    is hidden behind the vehicles, so where it can be seen it counts for the whole curb. Not seeing one proves nothing."""
+    is hidden behind the vehicles, so where it can be seen it counts for the whole curb. Not seeing one proves nothing.
+    A line is thin: what lies right beside it on both sides must have less color, or grass, a warm sidewalk and the light of a street lamp would count, too."""
     out = {"left": False, "right": False}; m = L.raster([lane], bg.shape[:2], 1) > 0 if bg is not None else np.zeros(1)
     if not m.any(): return out
     lab = cv2.cvtColor(bg, cv2.COLOR_BGR2LAB).astype("f4"); r, y_ = np.median(lab[m][:, 1]), np.median(lab[m][:, 2]); H, W = lab.shape[:2]
     for s in out:
         run = gap = best = 0
         for x, y in E.resample(np.array(lane[s], float), 40).astype(int):
-            w = lab[min(max(y, 0), H - 1), min(max(0, x - 7), W - 1):max(x + 8, 1)]; hit = len(w) and ((w[:, 1] - r).max() > 7 or (w[:, 2] - y_).max() > 14)
+            row = lab[min(max(y, 0), H - 1)]; x0 = min(max(0, x - 7), W - 1); hit = False
+            for ch, mid, far, thin in ((1, r, 7, 5), (2, y_, 14, 9)):
+                i = x0 + int(row[x0:max(x + 8, x0 + 1), ch].argmax()); a, b = row[max(0, i - 9):max(0, i - 3), ch], row[i + 4:i + 10, ch]
+                hit |= bool(row[i, ch] - mid > far and len(a) and len(b) and row[i, ch] - max(np.median(a), np.median(b)) > thin)
             if hit: run += 1; gap = 0
             else:
                 gap += 1
@@ -288,6 +292,19 @@ def regular(cars, kind, times, lanes, against):
         if len(N) < 3 or sum(o["n"] for o in N) < .3 * len(times) or against(e): continue
         go = sum(x["facts"].get("around", 0) for x in e["stops"])
         e.update(verdict="regular", why=f"{len(N)} different vehicles stayed here for a long time. Parking may be allowed here, or the lane may be blocked most of the day" + (f". {go} went around this one" if go else ""), conf=.5)
+
+
+def regular_long(cars, kind, watched, lanes, against):
+    """The same for long recordings: at least four hours, and three or more different vehicles that each stayed ten minutes or more take up this spot for 30% of the time."""
+    if watched < 4 * 3600: return
+    at = lambda e: np.array([(e["box"][0] + e["box"][2]) / 2, e["box"][3]]); mine = {l["id"] for l in lanes if l.get("by") == "user"}; time_ = lambda e: sum(x["b"] - x["a"] for x in e["stops"])
+    stay = [e for e in cars if e["long"] and time_(e) >= 600 and e["best"]["type"] != "bus"]
+    for e in cars:
+        l = e["best"]["lane"]
+        if not e["long"] or e["best"]["type"] == "bus" or time_(e) < 300 or e["verdict"] not in ("blocking", "unsure") or kind[l] != "travel" or l in mine: continue
+        w = e["box"][2] - e["box"][0]; N = [o for o in stay if np.hypot(*(at(o) - at(e))) < w]
+        if len(N) < 3 or sum(map(time_, N)) < .3 * watched or against(e): continue
+        e.update(verdict="regular", why=f"{len(N)} different vehicles stayed here for a long time. Parking may be allowed here, or the lane may be blocked most of the day", conf=.5)
 
 
 def settled(cam, done, lanes):

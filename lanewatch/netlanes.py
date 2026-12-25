@@ -126,6 +126,6 @@ if __name__ == "__main__":
             for p in range(0, min(len(ims), 24), 8): cv2.imwrite(sys.argv[3].replace(".jpg", f"_{p//8}.jpg"), np.vstack([np.hstack(ims[i:i + 2]) for i in range(p, min(p + 8, len(ims) - 1), 2)])[:, :, ::-1])
     else:
         from .clip import chosen
-        net = N.get("all"); o = ROOT / "data/lanes/auto"; o.mkdir(parents=True, exist_ok=True)
+        net = N.get(); o = ROOT / "data/lanes/auto"; o.mkdir(parents=True, exist_ok=True)
         for cam in chosen(sys.argv[2] if len(sys.argv) > 2 else "core"):
             v = main_view(cam)[0]; bg = cv2.imread(str(ROOT / f"data/views/{cam}/{v}.png"))[:, :, ::-1].copy(); ln, _ = both(net, bg, ground_of(cam, v, bg.shape)); refine(ln, cam, bg.shape[:2]); (o / f"{cam}_{v}.json").write_text(json.dumps(dict(lanes=ln)))
