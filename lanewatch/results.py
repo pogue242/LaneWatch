@@ -74,7 +74,7 @@ class Log:
     def lane(s, l):
         W = s.watched(l["id"]); w = total(W); E = [e for e in s.events if l["id"] in e["lanes"]]; r = dict(id=l["id"], name=s.name[l["id"]], type=l["type"], watched=round(w), drives=l["type"] in DRIVE, left=l["left"], right=l["right"])
         for k, v in (("blocked", ("blocking",)), ("unsure", ("unsure",)), ("regular", ("regular",)), ("parked", ("allowed",))):
-            q = [e for e in E if e["result"] in v]; D = sorted(e["seen"] for e in q); r[k] = dict(n=len(q), seconds=round(total(merge(x for e in q for x in e["iv"]))), share=round(total(merge(x for e in q for x in e["iv"])) / w, 4) if w else None, median=round(D[len(D) // 2]) if D else None, longest=round(D[-1]) if D else None)
+            q = [e for e in E if e["result"] in v]; D = sorted(e["seen"] for e in q); r[k] = dict(n=len(q), seconds=round(total(merge(x for e in q for x in e["iv"]))), share=round(min(1, total(merge(x for e in q for x in e["iv"])) / w), 4) if w else None, median=round(D[len(D) // 2]) if D else None, longest=round(D[-1]) if D else None)
         r["types"] = dict(sorted(((k, sum(e["type"] == k for e in E if e["result"] == "blocking")) for k in {e["type"] for e in E if e["result"] == "blocking"}), key=lambda x: -x[1]))
         x = stats.series(s.d, s.cam, l["id"], s.S[1] if s.S[1] > 0 else None, s.S[2] if s.S[2] < 1e12 else None) if w else []; q = stats.share(x[:, 2]) if len(x) >= 5 else None; r["range"] = [q["lo"], q["hi"]] if q else None
         return r

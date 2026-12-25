@@ -19,7 +19,7 @@ function phase(s) {
   if (n.phase === 'loading' || !n.phase) return 'Loading the detector. This takes about half a minute.';
   if (n.phase === 'judging') return 'Judging what was found';
   if (s.kind === 'file') return n.total ? `${DUR(n.pos || 0)} of ${DUR(n.total)} done` : 'Reading the file';
-  return 'Watching' + (n.picture ? `, last picture at ${new Date(n.picture * 1000).toLocaleTimeString('en-US')} your time, ${Math.max(0, Math.round(Date.now() / 1000 - n.picture))} s ago` : '') + (s.kind === 'stills' && n.step ? `. A new picture comes about every ${Math.round(n.step)} s` : '');
+  return 'Watching' + (n.picture ? `, last picture at ${new Date(n.picture * 1000).toLocaleTimeString('en-US')} your time, ${Math.max(0, Math.round(Date.now() / 1000 - n.picture))} s ago` : '') + (n.lag > 30 && !n.missed && s.kind !== 'file' ? '. This computer is busy and works through the pictures late. None of them is lost' : '') + (s.kind === 'stills' && n.step ? `. A new picture comes about every ${Math.round(n.step)} s` : '');
 }
 
 async function analyze(cam, my) {
