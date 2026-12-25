@@ -50,6 +50,21 @@ To keep recording the London cameras and add new footage to the log, run these t
 .venv\Scripts\python.exe -m lanewatch.work core
 ```
 
+## Watch live
+
+"Live" on the page has two parts:
+
+- **Seattle, continuous**: 8 city street cameras with live video. Vehicles are found 2 to 5 times a second, and what stands in a lane is judged every few seconds. The picture runs some seconds late, because it is checked on the way. The cameras are listed in `data/streams/streams.json`. An AI agent drew their lanes from pictures taken at night, and nobody has checked them. These cameras can be turned. The page then leaves the lanes out.
+- **London, newest clips**: the 116 London cameras in the log. Each sends only about 10 seconds roughly every 5 minutes. The cameras on screen are checked first. A full round takes 5 to 10 minutes.
+
+Checking starts when you open the page and stops about 2 minutes after you close it. It uses the graphics card meanwhile. Nothing is saved or added to the log: Seattle pictures stay in memory, and London clips are deleted when it stops. How accurate it is on the Seattle cameras hasn't been measured.
+
+Where a car stands on the road depends on the size of the street in the picture. Five of the eight Seattle cameras learned it from 90 seconds of traffic at night. 2nd Ave & Clay St, 2nd Ave & Spring St and 7th Ave & Bell St had too few cars, so mistakes about which lane a car is in are more likely there. To improve all of them, run this by day and open the page again:
+
+```powershell
+.venv\Scripts\python.exe tools\stream_size.py 300
+```
+
 ## Add a camera
 
 Press "Add a camera" on the page and give it a video file or a stream address. Or use the command:

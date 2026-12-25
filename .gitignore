@@ -8,6 +8,7 @@ __pycache__/
 !/data/own.json
 !/data/lanes/
 !/data/views/
+!/data/streams/
 # London footage of these two days, one folder per camera; newer recordings stay on the computer
 !/data/clips/
 /data/clips/*
