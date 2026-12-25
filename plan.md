@@ -77,3 +77,19 @@ System unchanged since the freeze (checked by night.sh). Both sets are now spent
 - Recorder and clip worker stopped by their stop files; unworked clips stay queued. Restart: python -m lanewatch.record and python -m lanewatch.work core,heldout
 - The rule for far-away vehicles failed its check on the used streets, so the old events.py was put back before the freeze.
 - What to do next is in PROMPT.md.
+
+## Dec 25, branch agent2: lane errors or rule errors on the New York video?
+Both. Same vehicle tracks, only the lanes swapped for the ones drawn by eye (tools/long_drawn.py). The video is spent, so none of this is a clean test.
+
+| Lanes | Rules | Blockages found | Logged ones right |
+|---|---|---|---|
+| found by the system | old | 0 of 12 | 0 of 18 |
+| drawn by eye | old | 6 of 12 | 7 of 40 |
+| drawn by eye | new | 6 of 12 | 7 of 20 |
+
+- Control: judging again with the system's own lanes gives the published totals (two single entries differ, because the still pictures had to be made again: `tools/long_drawn.py stills`).
+- The system's January lanes also point against the traffic: 1,326 vehicles drive left, 16 right.
+- The 33 wrong entries with drawn lanes and old rules, looked at one by one (tools/long_sheet.py): 8 were different cars at the light joined into one long stop, 8 the open door of one parked van, 5 parked cars cut off by the lower border, 5 cars waiting at the light but placed in the bike lane, 4 bare road or a bad box, 2 parked properly, 1 probably a real blockage that the labels miss (July, 17:00 file, 3290 to 3379 s: a white car loading over the bike lane line). An AI agent looked, not a person.
+- New rules in events.py, tests in tests/test_long_rules.py: a car that leaves and another that drives up to a slightly different spot are two stops; what turns up right beside a much larger standing vehicle, a vehicle cut off by the lower border that covers only part of a bike lane, and a short stop on the crosswalk at the end of a bike lane are "can't tell".
+- First try without "a slightly different spot" was worse (5 of 12, 6 of 38): passing cars take over the track of a parked car, so it seems to leave and come back.
+- Street Scene after the change: still 2 of 3 found and 2 of 3 right. London wasn't scored again: three of the four rules only touch continuous video, and so does the joining of pieces.

@@ -1,0 +1,53 @@
+New York video, judged with the lanes drawn by eye (tools/long_drawn.py), after the rule changes of December 25, 2026.
+Not a clean test: these rules were changed after looking at the mistakes in this same video.
+
+J: lanes drawn by eye 7, by the system 7, matching 7: junction as junction, crosswalk as crosswalk, parking as parking, travel as travel, bike as bike, parking as parking, crosswalk as crosswalk
+   bike lane 2: a vehicle stays there 12.0% of 5 h by eye, 6.8% by the system
+   travel lane 3: a vehicle stays there 2.8% of 5 h by eye, 71.0% by the system
+W: lanes drawn by eye 6, by the system 6, matching 6: junction as junction, crosswalk as crosswalk, parking as parking, travel as travel, bike as bike, parking as parking
+   bike lane 2: a vehicle stays there 17.0% of 9 h by eye, 31.7% by the system
+   travel lane 3: a vehicle stays there 0.1% of 9 h by eye, 78.1% by the system
+
+stays of 20 s or more (lane, by eye, system):
+   bike blocks allowed 2
+   bike blocks blocking 6
+   bike blocks not seen 4
+   travel can't tell allowed 1
+   travel can't tell blocking 1
+   travel can't tell not seen 1
+   travel can't tell unsure 1
+   travel can't tell waiting 1
+blockages found 6 of 12 (50%, likely 25 to 75%)
+logged as blocking for 20 s or more: 20 {'nothing labeled': 13, 'blocks': 7}
+right 7 of 20 (35%, likely 18 to 57%) (entries nobody can settle left out)
+start and end off by 2 s in the middle case, at most 8 s
+   J 20220723_1400-1500.mp4 525 723 van bike blocks -> blocking 96% of its time followed
+   J 20220723_1400-1500.mp4 2501 2537 van bike blocks -> blocking 84% of its time followed
+   J 20220723_1500-1600.mp4 3511 3533 car travel can't tell -> blocking 90% of its time followed
+   J 20220723_1600-1700.mp4 1005 2712 car bike blocks -> allowed 100% of its time followed
+   J 20220723_1700-1800.mp4 2426 2730 car travel can't tell -> unsure 99% of its time followed
+   J 20220723_1800-1900.mp4 585 663 truck travel can't tell -> allowed 94% of its time followed
+   J 20220723_1800-1900.mp4 671 746 truck bike blocks -> not seen 0% of its time followed
+   J 20220723_1800-1900.mp4 1056 1199 car bike blocks -> blocking 96% of its time followed
+   J 20220723_1800-1900.mp4 1596 1624 car travel can't tell -> waiting 100% of its time followed
+   J long/20220723_1400_1500 2590.0 3315.2 car lane 3 WRONG 11 went around it
+   J long/20220723_1400_1500 2244.5 2268.9 car lane 1 WRONG parked so that it covers the bike lane
+   J long/20220723_1500_1600 1219.7 1483.5 van lane 1 WRONG parked so that it covers the bike lane
+   J long/20220723_1600_1700 2914.3 2984.5 car lane 1 WRONG parked so that it covers the bike lane
+   J long/20220723_1700_1800 3289.8 3379.0 van lane 1 WRONG parked so that it covers the bike lane
+   J long/20220723_1800_1900 758.4 785.2 car lane 2 WRONG a motor vehicle standing in the bike lane
+   W 20230114.mp4 33964 34654 van bike blocks -> allowed 100% of its time followed
+   W 20230114.mp4 35668 35891 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 41222 44214 van bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 41753 42437 truck bike blocks -> blocking 99% of its time followed
+   W 20230114.mp4 46466 46957 truck bike blocks -> blocking 99% of its time followed
+   W 20230114.mp4 50963 51443 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 51447 52074 truck bike blocks -> blocking 100% of its time followed
+   W 20230114.mp4 68292 68339 truck travel can't tell -> not seen 0% of its time followed
+   W long/20230114_0900 3492.0 3598.4 car lane 3 WRONG stood 106 s while others went past
+   W long/20230114_1000 3387.0 3463.8 car lane 2 WRONG a motor vehicle standing in the bike lane
+   W long/20230114_1100 2535.8 2558.6 car lane 2 WRONG a motor vehicle standing in the bike lane
+   W long/20230114_1500 204.6 228.9 car lane 2 WRONG a motor vehicle standing in the bike lane
+   W long/20230114_1600 3172.8 3193.9 car lane 2 WRONG a motor vehicle standing in the bike lane
+   W long/20230114_1800 1020.7 3489.5 car lane 3 WRONG 20 went around it
+   W long/20230114_1800 1378.7 1898.3 car lane 3 WRONG 10 went around it

@@ -1,0 +1,54 @@
+"""Mistakes seen in the New York video that must not come back.  Run: .venv/Scripts/python tests/test_long_rules.py"""
+import sys
+from pathlib import Path
+import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lanewatch import events as E
+
+SPOT = [300, 200, 360, 250]
+
+
+def car(i, a, b, q=SPOT, come=None, go=None, kind="car"):
+    """A track that stands at q from a to b. come and go: how many pixels away it was first and last seen, None if it never moved."""
+    t, B = [], []
+    if come is not None: t += [a - 2, a - 1]; B += [[v + (come if j % 2 == 0 else 0) for j, v in enumerate(q)], [v + (come / 2 if j % 2 == 0 else 0) for j, v in enumerate(q)]]
+    n = max(3, int(b - a)); t += np.linspace(a, b, n).tolist(); B += [list(q)] * n
+    if go is not None: t += [b + 1, b + 2]; B += [[v - (go / 2 if j % 2 == 0 else 0) for j, v in enumerate(q)], [v - (go if j % 2 == 0 else 0) for j, v in enumerate(q)]]
+    return dict(id=i, type=kind, p=[0, 0, 0, 0, 0, 0], score=.7, n=len(t), cut=False, stops=[[a, b, list(q)]], t=t, box=B)
+
+
+def stands(K): return sorted((k["stops"][0][0], k["stops"][0][1], bool(k.get("part"))) for k in E.mend(K) if k["stops"])
+
+
+# three lanes that go up the picture: parking, bike, travel; a crosswalk over their far end
+def lane(i, kind, x): return dict(id=i, type=kind, dir="away" if kind != "crosswalk" else "none", left=[[x, 396], [x, 40]], right=[[x + 80, 396], [x + 80, 40]])
+LANES = [lane(1, "parking", 100), lane(2, "bike", 180), lane(3, "travel", 260), dict(id=4, type="crosswalk", dir="none", left=[[90, 100], [350, 100]], right=[[90, 60], [350, 60]])]
+
+
+def says(K):
+    st = E.Street(LANES, (396, 704)); return [(x["a"], x["verdict"]) for x in E.judge([E.Car(k, st) for k in E.mend(K)], st, 600, long=True)]
+
+
+def test():
+    # two cars, one after the other, at a light: two stops. Before, they were one long blockage
+    assert stands([car(1, 100, 120, come=200, go=90), car(2, 150, 170, [306, 203, 368, 254], come=200, go=90)]) == [(100, 120, False), (150, 170, False)]
+    # a parked car whose track is taken over by passing cars at both ends: still one stop
+    assert stands([car(1, 100, 120, go=200), car(2, 130, 300, come=200)]) == [(100, 300, False)]
+    # a parked car that the detector loses for a moment is still one stop, also when a passing car takes over its track at one end
+    assert stands([car(1, 100, 120), car(2, 130, 300)]) == [(100, 300, False)]
+    assert stands([car(1, 100, 120, go=200), car(2, 130, 300)]) == [(100, 300, False)]
+    assert stands([car(1, 100, 120), car(2, 130, 300, come=200)]) == [(100, 300, False)]
+    # an open door beside a parked van, against a car that really drives up behind it
+    van, door = car(1, 0, 600, [100, 200, 250, 330], kind="van"), [245, 260, 280, 330]
+    assert (100, 200, True) in stands([van, car(2, 100, 200, door)])
+    assert (100, 200, False) in stands([van, car(2, 100, 200, door, come=300)])
+    # a van that stands in the middle of the bike lane is still a blockage
+    assert says([car(1, 100, 200, [185, 220, 255, 290], come=200, go=200, kind="van")]) == [(100, "blocking")]
+    # also at the lower border, when it takes the whole lane; not when only a part of it seems to reach in
+    assert says([car(1, 100, 200, [182, 300, 258, 396], come=200, go=200, kind="van")]) == [(100, "blocking")]
+    assert says([car(1, 100, 200, [130, 300, 215, 396], come=200, go=200)]) == [(100, "unsure")]
+    # on the crosswalk at the end of the bike lane for a short time
+    assert says([car(1, 100, 125, [190, 50, 250, 95], come=200, go=200)]) == [(100, "unsure")]
+
+
+if __name__ == "__main__": test(); print("ok")

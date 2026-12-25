@@ -186,6 +186,11 @@ def judge(cars, st, seconds, long=False, london=False):
             v, why, conf = verdict(c, kind, main, mine, wide, dur, f, stopbox, cross, long)
             f["roof"] = bool(c.type in ("van", "truck", "bus") and q[3] > .9 * st.shape[0] and q[2] - q[0] > .2 * st.shape[1])       # only its top shows at the lower border
             if f["roof"] and v == "blocking" and not long and kind[main] != "bike": v, why, conf = "unsure", "only its roof shows, so it could be a bus at a stop", .4
+            if v == "blocking" and long:
+                bike = max([x[1] for i, x in mine.items() if kind[i] == "bike"], default=0)
+                if c.k.get("part"): v, why, conf = "unsure", "it turned up right beside a larger vehicle, so it may be an open door", .35
+                elif q[3] > .99 * st.shape[0] and "bike lane" in why and bike < .6: v, why, conf = "unsure", "the picture cuts it off, so its place across the street isn't certain", .4
+                elif f["no_stop"] >= .3 and "bike lane" in why and dur < 150: v, why, conf = "unsure", "on the crosswalk at the end of the lane, perhaps waiting for the light", .4
             if long and c.score < .48 and kind[main] not in ("parking", "loading"):          # shadows and manholes: weak all the time they "stand"
                 if c.score < .4 and dur > 20: continue
                 if v == "blocking" or not f["moved_before"] and not f["moved_after"]: v, why, conf = "unsure", "too unclear to say that this is a vehicle", .3
@@ -252,6 +257,30 @@ def overlap(a, b):
     w, h = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1]); i = max(w, 0) * max(h, 0); return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i + 1e-9)
 
 
+def off(k, t, q, after):
+    """How far a vehicle was from its standing place when it was first seen before time t, or last seen after it, in vehicle sizes."""
+    B = [b for u, b in zip(k["t"], k["box"]) if (u > t + .1 if after else u < t - .1)]
+    if not B: return 0.0
+    b = B[-1 if after else 0]; return float(np.hypot((b[0] + b[2] - q[0] - q[2]) / 2, b[3] - q[3]) / max(min(q[2] - q[0], q[3] - q[1]), 1))
+
+
+def another(g, k, a, q):
+    """The one before drove off, this one drove up and stands a little differently: the next vehicle in a queue, not the same one still standing.
+    A parked car can seem to do both when passing cars take over its track, but it is back at the very same place."""
+    return a > g["b"] and overlap(q, g["q"]) < .9 and k is not g["end"] and off(g["end"], g["b"], g["q"], True) > .5 and off(k, a, q, False) > .5
+
+
+def beside_big(g, G):
+    """It turned up right against a much larger standing vehicle and never drove there: often an open door or a part of that vehicle."""
+    q = g["q"]; A = (q[2] - q[0]) * (q[3] - q[1]); first = min(g["k"], key=lambda k: k["t"][0])
+    for h in G:
+        b = h["q"]; w, y = b[2] - b[0], b[3] - b[1]
+        if h is g or w * y < 3 * A or h["a"] > g["a"] or min(g["b"], h["b"]) - g["a"] < .8 * (g["b"] - g["a"]): continue
+        near = q[0] < b[2] + .05 * w and q[2] > b[0] - .05 * w and q[1] < b[3] + .05 * y and q[3] > b[1] - .05 * y
+        if near and off(first, g["a"], q, False) * min(q[2] - q[0], q[3] - q[1]) < .5 * max(w, y): return True
+    return False
+
+
 def mend(K, gap=45.0):
     """In long video one standing vehicle can come out as several pieces: the detector loses it for a moment, or takes two
     neighbors for one. Pieces at the same place, with little time between them, are one stand."""
@@ -259,11 +288,11 @@ def mend(K, gap=45.0):
     for a, b, q, k in P:
         best = None
         for g in G:
-            if a - g["b"] < gap and ((k["type"] in ("motorcycle", "bicycle")) == g["two"]):
+            if a - g["b"] < gap and ((k["type"] in ("motorcycle", "bicycle")) == g["two"]) and not another(g, k, a, q):
                 o = overlap(q, g["q"])
                 if o > .55 and (best is None or o > best[0]): best = (o, g)
-        if best: g = best[1]; n = b - a; g["b"] = max(g["b"], b); g["k"].append(k); g["s"].append((n, k["score"])); g["n"].append((n, q)); g["q"] = max(g["n"], key=lambda x: x[0])[1]
-        else: G.append(dict(a=a, b=b, q=q, k=[k], n=[(b - a, q)], s=[(b - a, k["score"])], two=k["type"] in ("motorcycle", "bicycle")))
+        if best: g = best[1]; n = b - a; g["end"] = k if b > g["b"] else g["end"]; g["b"] = max(g["b"], b); g["k"].append(k); g["s"].append((n, k["score"])); g["n"].append((n, q)); g["q"] = max(g["n"], key=lambda x: x[0])[1]
+        else: G.append(dict(a=a, b=b, q=q, end=k, k=[k], n=[(b - a, q)], s=[(b - a, k["score"])], two=k["type"] in ("motorcycle", "bicycle")))
     for g in G: g["seen"] = sum(n for n, _ in g["n"]) / max(g["b"] - g["a"], 1)
     # a short piece inside a longer stand (two cars taken for one, or half a car) is not another vehicle
     G.sort(key=lambda g: g["a"] - g["b"]); keep = []
@@ -276,7 +305,7 @@ def mend(K, gap=45.0):
     ids = {id(k) for g in G for k in g["k"]}; out = []
     for g in keep:                                       # one vehicle again, with what came before and after it stood
         ks = sorted(g["k"], key=lambda k: k["t"][0]); a, b = ks[0], ks[-1]; i = [j for j, t in enumerate(a["t"]) if t < g["a"]]; e = [j for j, t in enumerate(b["t"]) if t > g["b"]]; n = max(2, int((g["b"] - g["a"]) / 2)); T = np.linspace(g["a"], g["b"], n).round(2).tolist()
-        big = max(ks, key=lambda k: k["n"]); out.append({**big, "score": sum(n * v for n, v in g["s"]) / max(sum(n for n, _ in g["s"]), 1e-6), "t": [a["t"][j] for j in i] + T + [b["t"][j] for j in e], "box": [a["box"][j] for j in i] + [list(g["q"])] * n + [b["box"][j] for j in e], "stops": [[g["a"], g["b"], list(g["q"])]]})
+        big = max(ks, key=lambda k: k["n"]); out.append({**big, "part": beside_big(g, keep), "score": sum(n * v for n, v in g["s"]) / max(sum(n for n, _ in g["s"]), 1e-6), "t": [a["t"][j] for j in i] + T + [b["t"][j] for j in e], "box": [a["box"][j] for j in i] + [list(g["q"])] * n + [b["box"][j] for j in e], "stops": [[g["a"], g["b"], list(g["q"])]]})
     return out + [k for k in K if id(k) not in ids]
 
 
