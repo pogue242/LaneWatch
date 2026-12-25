@@ -87,7 +87,7 @@ Big models can draft labels slowly and offline. What runs all day has to fit a G
 ## Limits
 - Record only from sources whose terms allow it. Keep the credits in the README.
 - No plates, no faces, no following anyone from camera to camera.
-- Some data and models here are for non-commercial use only. See "Licenses" in the README. Check them before making this repository public or selling anything.
+- Some data and models here are for non-commercial use only. See "Licenses" in the README. Check them before selling anything or reusing them elsewhere.
 - Keep everything under 100 GB and leave at least 1 GB of memory free.
 - Pages and texts: short, plain words, clean design, no filler.
 

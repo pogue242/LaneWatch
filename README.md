@@ -146,15 +146,15 @@ How much of a lane is left free isn't scored, because nearly every label had the
 
 ## Privacy
 
-It doesn't read plates or faces and doesn't follow anyone from one street to another. People on foot leave no record. In continuous video, people are blurred in the copy that is kept. Clips are deleted after 14 days, or 30 days if a blockage or an open question depends on them. The footage in this repository is the exception: it is kept for training and checking, so keep the repository private.
+It doesn't read plates or faces and doesn't follow anyone from one street to another. People on foot leave no record. In continuous video, people are blurred in the copy that is kept. Clips are deleted after 14 days, or 30 days if a blockage or an open question depends on them. The footage in this repository is the exception: it is kept for training and checking. The Street Scene videos are as their makers published them, with people not blurred.
 
 ## Licenses
 
 | What | Source | Terms |
 |---|---|---|
 | London clips and pictures | Transport for London | Powered by TfL Open Data. Contains OS data © Crown copyright and database rights |
-| New York video and pictures | WSBJ.com 24 hour street webcam, Internet Archive | CC BY-NC-SA 4.0, non-commercial |
-| Street Scene | Mitsubishi Electric Research Laboratories | CC BY-SA 4.0 |
+| New York video and pictures | WSBJ.com 24 hour street webcam, Internet Archive | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial. Made smaller, cut into parts, people blurred |
+| Street Scene | Mitsubishi Electric Research Laboratories | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Turned into videos and cut into parts |
 | Vehicle detector | D-FINE | Apache 2.0 |
 | Road marking model | Mask2Former, trained on Mapillary Vistas | Weights are for research and non-commercial use |
 | Lane network (`models/lanenet2_*.pt`) | Trained here with help from the model above | Treat it as non-commercial, too |
