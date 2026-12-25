@@ -1,0 +1,188 @@
+la222: 10 lanes by eye, 9 by the system, 7 the same shape, 7 of them also the same type
+la223: 18 lanes by eye, 14 by the system, 12 the same shape, 10 of them also the same type
+la224: 10 lanes by eye, 14 by the system, 8 the same shape, 8 of them also the same type
+la225: 11 lanes by eye, 12 by the system, 9 the same shape, 8 of them also the same type
+la226: 9 lanes by eye, 9 by the system, 9 the same shape, 9 of them also the same type
+me436: 5 lanes by eye, 1 by the system, 0 the same shape, 0 of them also the same type
+te1205: 7 lanes by eye, 7 by the system, 2 the same shape, 2 of them also the same type
+
+lanes: 47 of 70 found with the right shape, 44 of 70 also with the right type; 19 of the 66 it found aren't there
+17.2 hours of video, 13 recordings
+stays of 20 s or more (by eye, system):
+   allowed not seen 16
+   allowed unsure 1
+   blocks not seen 6
+   blocks unsure 1
+   can't be settled not seen 40
+   can't be settled regular 8
+   can't be settled unsure 10
+blockages found: 0 of 7 (0%, likely 0 to 35%) | always answering no finds 0 | {'vehicles': '0 of 3', 'things': '0 of 4'}
+said blocking for 20 s or more: 84 {'nothing labeled': 84} | right: 0 of 84 (0%, likely 0 to 4%)
+false alarms: 4.89 an hour; always answering no gives 0
+what the system said of all stays of 20 s or more it saw: {'unsure': 393, 'blocking': 84, 'waiting': 124, 'regular': 8}
+   me436_evening 106 1328 truck blocks -> not seen
+   me436_evening 290 1245 cones blocks -> not seen
+   me436_evening 1996 3000 truck blocks -> not seen
+   me436_evening 2080 2220 cones blocks -> not seen
+   me436_evening 2280 2978 cones blocks -> not seen
+   me436_evening 610 765 car can't be settled -> not seen
+   me436_evening 788 928 car can't be settled -> not seen
+   me436_evening 1050 1148 car can't be settled -> not seen
+   me436_evening 1153 1268 car can't be settled -> not seen
+   me436_evening 1672 1806 truck can't be settled -> not seen
+   me436_evening 2130 2168 car can't be settled -> not seen
+   me436_evening 2195 2345 car can't be settled -> not seen
+   me436_evening 2352 2548 car can't be settled -> not seen
+   me436_evening 2592 2668 car can't be settled -> not seen
+   me436_evening 2795 2848 car can't be settled -> not seen
+   me436_evening 2812 2850 car can't be settled -> not seen
+   me436_evening 2852 2890 car can't be settled -> not seen
+   me436_evening 2973 3000 car can't be settled -> not seen
+   me436_morning 0 985 cones blocks -> not seen
+   me436_morning 0 1057 truck can't be settled -> not seen
+   SR107_222_day 621.9 682.9 car SAID BLOCKING 5 went past in its direction while it stood [267, 312, 351, 383]
+   SR107_222_day 904.9 959.2 car SAID BLOCKING 2 went around it [0, 338, 78, 413]
+   SR107_223_day 396 426 bus allowed -> not seen
+   SR107_223_day 882 906 bus allowed -> not seen
+   SR107_223_day 936 960 bus allowed -> not seen
+   SR107_223_day 878.6 1107.8 car SAID BLOCKING 15 went around it [165, 172, 226, 224]
+   SR107_223_day 442.9 542.3 car SAID BLOCKING 6 went past in its direction while it stood [243, 174, 303, 219]
+   SR107_223_day 298.1 395.1 car SAID BLOCKING 7 went past in its direction while it stood [309, 200, 381, 250]
+   SR107_223_day 158.7 255.1 car SAID BLOCKING 2 went around it [279, 168, 337, 203]
+   SR107_223_day 443.9 540.3 car SAID BLOCKING 6 went past in its direction while it stood [338, 186, 401, 231]
+   SR107_223_day 878.9 974.6 car SAID BLOCKING 4 went past in its direction while it stood [322, 200, 384, 242]
+   SR107_223_day 589.9 685.0 car SAID BLOCKING 11 went past in its direction while it stood [321, 196, 385, 243]
+   SR107_223_day 16.6 107.5 car SAID BLOCKING 1 went around it [239, 182, 302, 220]
+   SR107_223_day 1026.0 1109.8 car SAID BLOCKING 2 went past in its direction while it stood [336, 144, 383, 175]
+   SR107_223_day 606.9 687.6 car SAID BLOCKING 4 went past in its direction while it stood [156, 189, 223, 228]
+   SR107_223_day 590.9 631.9 car SAID BLOCKING 2 went around it [290, 162, 342, 197]
+   SR1_224_day 192 222 bus allowed -> unsure
+   SR1_224_day 961.9 1144.2 car SAID BLOCKING 24 went past in its direction while it stood [369, 263, 431, 313]
+   SR1_224_day 972.6 1145.6 car SAID BLOCKING stood 173 s while others went past [309, 223, 362, 262]
+   SR1_224_day 956.9 1120.2 car SAID BLOCKING 6 went past in its direction while it stood [216, 252, 277, 310]
+   SR1_224_day 956.0 1119.2 car SAID BLOCKING 3 went past in its direction while it stood [296, 257, 366, 315]
+   SR1_224_day 962.0 1119.2 car SAID BLOCKING 1 went around it [151, 266, 216, 330]
+   SR1_224_day 971.5 1119.8 car SAID BLOCKING 5 went past in its direction while it stood [190, 225, 243, 267]
+   SR1_224_day 1004.5 1147.0 car SAID BLOCKING stood 143 s while others went past [255, 177, 296, 208]
+   SR1_224_day 978.0 1120.0 van SAID BLOCKING 4 went past in its direction while it stood [163, 173, 216, 229]
+   SR1_224_day 980.9 1118.8 car SAID BLOCKING 3 went past in its direction while it stood [99, 185, 148, 221]
+   SR1_224_day 982.9 1112.2 car SAID BLOCKING 1 went around it [272, 231, 321, 270]
+   SR1_224_day 995.9 1122.4 car SAID BLOCKING 6 went past in its direction while it stood [80, 161, 119, 194]
+   SR1_224_day 1044.6 1145.8 car SAID BLOCKING 21 went past in its direction while it stood [434, 261, 509, 312]
+   SR1_224_day 357.1 458.1 car SAID BLOCKING stood 101 s while others went past [313, 218, 368, 256]
+   SR1_224_day 596.2 697.0 car SAID BLOCKING 1 went around it [338, 238, 402, 289]
+   SR1_224_day 122.1 218.1 car SAID BLOCKING 21 went past in its direction while it stood [363, 261, 429, 310]
+   SR1_224_day 2.2 96.7 car SAID BLOCKING 23 went past in its direction while it stood [369, 264, 437, 313]
+   SR1_224_day 356.5 450.1 car SAID BLOCKING 16 went past in its direction while it stood [351, 250, 415, 299]
+   SR1_224_day 844.2 937.2 car SAID BLOCKING 28 went past in its direction while it stood [370, 261, 440, 311]
+   SR1_224_day 479.1 569.0 car SAID BLOCKING 21 went past in its direction while it stood [375, 268, 445, 319]
+   SR1_224_day 729.0 815.5 car SAID BLOCKING 19 went past in its direction while it stood [355, 240, 422, 294]
+   SR1_224_day 712.9 797.5 car SAID BLOCKING 2 went past in its direction while it stood [303, 268, 373, 321]
+   SR1_224_day 249.5 334.1 car SAID BLOCKING 25 went past in its direction while it stood [397, 241, 456, 286]
+   SR1_224_day 717.9 800.0 car SAID BLOCKING 7 went past in its direction while it stood [238, 203, 285, 245]
+   SR1_224_day 354.7 432.9 car SAID BLOCKING 2 went past in its direction while it stood [227, 269, 291, 329]
+   SR1_224_day 477.5 554.2 car SAID BLOCKING 8 went past in its direction while it stood [207, 243, 260, 289]
+   SR1_224_day 716.9 793.0 car SAID BLOCKING 7 went past in its direction while it stood [262, 223, 321, 275]
+   SR1_224_day 236.9 312.9 car SAID BLOCKING 2 went past in its direction while it stood [288, 247, 348, 304]
+   SR1_224_day 840.0 916.0 car SAID BLOCKING 3 went past in its direction while it stood [282, 244, 338, 290]
+   SR1_224_day 836.5 909.0 car SAID BLOCKING 2 went past in its direction while it stood [312, 270, 380, 329]
+   SR1_224_day 242.9 313.9 car SAID BLOCKING 4 went past in its direction while it stood [257, 226, 306, 266]
+   SR1_224_day 488.3 555.5 car SAID BLOCKING 4 went past in its direction while it stood [213, 188, 262, 227]
+   SR1_224_day 608.2 672.9 car SAID BLOCKING 2 went past in its direction while it stood [292, 251, 355, 302]
+   SR1_224_day 718.5 783.0 car SAID BLOCKING 8 went past in its direction while it stood [221, 178, 254, 216]
+   SR1_224_day 130.1 193.1 car SAID BLOCKING 2 went past in its direction while it stood [293, 254, 356, 311]
+   SR1_224_day 618.9 681.9 car SAID BLOCKING 8 went past in its direction while it stood [365, 218, 420, 255]
+   SR1_224_day 856.5 919.5 car SAID BLOCKING 3 went past in its direction while it stood [144, 172, 184, 205]
+   SR1_224_day 130.9 191.9 car SAID BLOCKING 3 went past in its direction while it stood [154, 275, 212, 330]
+   SR1_224_day 722.9 783.0 car SAID BLOCKING 5 went past in its direction while it stood [115, 201, 152, 242]
+   SR1_224_day 374.7 434.7 car SAID BLOCKING 3 went past in its direction while it stood [241, 211, 289, 251]
+   SR1_224_day 16.1 75.9 car SAID BLOCKING 2 went past in its direction while it stood [130, 222, 175, 260]
+   SR1_224_day 500.1 555.6 car SAID BLOCKING 4 went past in its direction while it stood [189, 167, 230, 199]
+   SR1_224_day 139.1 194.1 car SAID BLOCKING 2 went past in its direction while it stood [256, 226, 308, 269]
+   SR1_224_day 140.9 195.3 car SAID BLOCKING 4 went past in its direction while it stood [164, 202, 215, 238]
+   SR1_224_day 497.7 551.6 car SAID BLOCKING 4 went past in its direction while it stood [178, 215, 221, 255]
+   SR1_224_day 380.9 432.7 car SAID BLOCKING 7 went past in its direction while it stood [206, 178, 248, 211]
+   SR1_224_day 144.3 195.9 car SAID BLOCKING 3 went past in its direction while it stood [226, 195, 275, 234]
+   SR1_224_day 145.3 192.5 car SAID BLOCKING 2 went past in its direction while it stood [133, 231, 184, 280]
+   SR1_224_day 500.9 543.2 car SAID BLOCKING 5 went past in its direction while it stood [161, 191, 202, 222]
+   SR1_224_day 272.9 308.9 car SAID BLOCKING 3 went past in its direction while it stood [125, 212, 171, 268]
+   SR1_224_day 44.3 77.1 car SAID BLOCKING 2 went past in its direction while it stood [201, 175, 240, 211]
+   SR1_224_day 400.9 429.1 car SAID BLOCKING 1 went around it [93, 191, 142, 236]
+   SR1_224_day 1175.6 1199.8 car SAID BLOCKING 2 went past in its direction while it stood [308, 264, 365, 312]
+   SR1_224_day 318.5 339.1 car SAID BLOCKING 26 went past in its direction while it stood [312, 208, 366, 255]
+   SR1_225_day 406.1 528.2 car SAID BLOCKING 17 went past in its direction while it stood [593, 260, 689, 343]
+   SR1_225_day 604.9 658.9 car SAID BLOCKING 8 went past in its direction while it stood [606, 260, 703, 335]
+   SR1_225_day 54.7 107.7 car SAID BLOCKING 2 went around it [466, 218, 559, 286]
+   SR1_225_day 904.6 948.0 car SAID BLOCKING 4 went past in its direction while it stood [314, 240, 420, 309]
+   SR1_225_day 616.2 658.9 car SAID BLOCKING 2 went past in its direction while it stood [312, 237, 436, 313]
+   SR1_225_day 360.3 383.1 car SAID BLOCKING 7 went past in its direction while it stood [552, 234, 640, 302]
+   SR1_225_day 216.7 238.3 car SAID BLOCKING 2 went around it [321, 233, 425, 304]
+   SR1_225_late 914.0 958.6 car SAID BLOCKING 4 went past in its direction while it stood [712, 155, 783, 203]
+   SR1_226_day 564.2 710.5 car SAID BLOCKING 10 went around it [126, 242, 203, 293]
+   SR1_226_day 715.3 838.6 car SAID BLOCKING 12 went around it [259, 275, 316, 321]
+   SR1_226_day 783.8 900.1 car SAID BLOCKING 48 went past in its direction while it stood [240, 275, 316, 344]
+   SR1_226_day 279.5 393.0 car SAID BLOCKING 37 went past in its direction while it stood [240, 269, 318, 335]
+   SR1_226_day 541.9 639.8 car SAID BLOCKING 30 went past in its direction while it stood [194, 306, 282, 380]
+   SR1_226_day 947.9 1033.6 car SAID BLOCKING 43 went past in its direction while it stood [203, 288, 287, 365]
+   SR1_226_day 923.3 990.6 car SAID BLOCKING 2 went past in its direction while it stood [156, 257, 234, 317]
+   SR1_226_late 451.1 494.9 car SAID BLOCKING 7 went past in its direction while it stood [235, 297, 293, 334]
+   SR1_226_late 875.3 912.1 car SAID BLOCKING 4 went past in its direction while it stood [200, 305, 285, 376]
+   SR1_226_late 274.7 309.3 car SAID BLOCKING 3 went past in its direction while it stood [203, 291, 290, 365]
+   terrebonne 585 715 truck blocks -> unsure
+   terrebonne 0 11472 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 11472 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 11472 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 11472 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 14803 15658 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 20753 26705 car allowed -> not seen
+   terrebonne 0 21140 car can't be settled -> regular
+   terrebonne 0 34766 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 20753 26705 car allowed -> not seen
+   terrebonne 0 34766 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 20753 26705 car allowed -> not seen
+   terrebonne 0 34766 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 30727 39225 car allowed -> not seen
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 30727 39225 car allowed -> not seen
+   terrebonne 0 34766 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 30727 39225 car allowed -> not seen
+   terrebonne 0 44211 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 41847 44211 car allowed -> not seen
+   terrebonne 42885 44211 car can't be settled -> regular
+   terrebonne 0 44211 car can't be settled -> unsure
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 41847 44211 car allowed -> not seen
+   terrebonne 42885 44211 car can't be settled -> regular
+   terrebonne 0 44211 car can't be settled -> not seen
+   terrebonne 0 44211 car can't be settled -> not seen
