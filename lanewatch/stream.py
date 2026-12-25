@@ -13,6 +13,7 @@ DIR = ROOT / "data/streams"; WIDE = 704
 SHOW = 10               # pictures a second on the page
 WATCH = 120             # seconds of traffic that a judgment looks back on
 JUDGE = 4               # seconds between judgments
+LIGHT = 110             # a stay shorter than this may be a wait for a light; less than WATCH, or nothing could ever count as longer
 
 
 def listed():
@@ -126,8 +127,8 @@ class Stream:
             from .track import link, summary
             end = seen[-1][0]; t0 = seen[0][0]; W, H = s.size; fps = len(seen) / max(end - t0, 1); K = [summary(k, W, H, fps) for k in link([(t - t0, d, l) for t, d, l in seen])]; K = E.mend([k for k in K if k["score"] > .3])
             J = E.judge([E.Car(k, s.street) for k in K], s.street, end - t0, long=True); out = []; keep = []; wall = time.time()
+            J = [q for q in J if q["b"] >= end - t0 - 3]; crowd(J, {l["id"]: l["type"] for l in s.now})                    # only what still stands there
             for q in J:
-                if q["b"] < end - t0 - 3: continue                                  # it has left
                 old = next((k for k in s.kept if E.overlap(k["box"], q["box"]) > .5), None); since = min(old["since"] if old else 1e12, wall - (end - t0 - q["a"])); v, why = q["verdict"], q["why"]
                 if old and old["verdict"] == "blocking" and v in ("unsure", "waiting"): v, why = old["verdict"], old["why"]      # those who went past are out of sight by now
                 keep.append(dict(box=q["box"], since=since, verdict=v, why=why, at=wall)); out.append(dict(type=q["type"], lane=q["lane"], lanes=q["lanes"], verdict=v, why=why, box=q["box"], since=round(since)))
@@ -144,6 +145,15 @@ class Stream:
     def after(s, n):
         """The batches after number n."""
         with s.new: return dict(**s.about(), batches=[b for b in s.out if b["n"] > n] if n else list(s.out)[-3:])
+
+
+def crowd(J, kind):
+    """The log sees afterwards that vehicles drove off together at a light (store.green). Live nobody can know that yet. So a short stay in a travel lane with two or
+    more others standing around it is "can't tell", also when the lane beside it drives on. J: what stands there now. Bike lanes are not excused."""
+    for q in J:
+        if q["verdict"] != "blocking" or q["b"] - q["a"] > LIGHT or any(kind.get(l) == "bike" for l in q["lanes"]): continue
+        n = sum(o is not q and o["b"] - o["a"] >= 5 and min(o["b"], q["b"]) - max(o["a"], q["a"]) >= 5 for o in J)
+        if n >= 2: q.update(verdict="unsure", why=f"{n} others stand here, too, so it may be waiting for a light")
 
 
 def between(P, t):
