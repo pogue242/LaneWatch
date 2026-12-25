@@ -22,7 +22,7 @@ class Detector:
         local = ROOT / "models/detector"          # our own fine-tuned weights, once they exist
         src = str(local) if (local / "config.json").exists() and model is None else (model or "ustc-community/dfine-small-obj365")
         self.m = DFineForObjectDetection.from_pretrained(src, cache_dir=str(ROOT / "models/hf")).to(self.dev).eval()
-        self.half = False      # half precision gives NaN on GTX 16-series cards
+        self.name = str(src).split("/")[-1]; self.half = False      # half precision gives NaN on GTX 16-series cards
         lab = self.m.config.id2label
         self.cols = [[int(k) for k, v in lab.items() if KIND.get(v, v) == t] for t in TYPES]
         self.size = size

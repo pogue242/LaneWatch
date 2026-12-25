@@ -1,5 +1,5 @@
 """Video is kept 14 days, and 30 days when a blockage or an open question hangs on it. After that only the log and one still per clip stay.
-Clips labeled by eye (the looks.json lists in labels) the footage in the repository and the public research video stay. The recorder runs this once an hour."""
+Video that the user saves in an analysis (own_s_) stays until they delete it. Clips labeled by eye (the looks.json lists in labels) the footage in the repository and the public research video stay. The recorder runs this once an hour."""
 import json, sqlite3, time
 from pathlib import Path
 
@@ -18,7 +18,7 @@ def old_clips(now=None):
         d = sqlite3.connect(f"file:{(ROOT / 'data/lanewatch.db').as_posix()}?mode=ro", uri=True, timeout=30); ev = {f"{a}/{b}" for a, b in d.execute("select camera,key from stops where verdict in ('blocking','unsure')")}; d.close()
     for p in C.glob("*/*/*.mp4"):
         r = f"{p.parts[-3]}/{p.parts[-2]}/{p.stem}"; age = (now - p.stat().st_mtime) / 86400
-        if r in stay or p.parts[-2] in SHARED or p.parts[-3].startswith("own_astoria") or p.parts[-3] == "street_scene": continue
+        if r in stay or p.parts[-2] in SHARED or p.parts[-3].startswith(("own_astoria", "own_s_")) or p.parts[-3] == "street_scene": continue
         if age > (EVENT_DAYS if r in ev else DAYS): yield p
 
 

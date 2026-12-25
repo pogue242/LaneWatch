@@ -2,11 +2,12 @@
 import av, numpy as np
 
 
-def frames(path, fps=6.0, limit=None):
+def frames(path, fps=6.0, limit=None, skip=0.0):
     """Yield (seconds, RGB image) at about `fps`, using the file's own time stamps."""
     c = av.open(str(path))
     s = c.streams.video[0]; s.thread_type = "AUTO"
     nxt, n, t0, last, tl = 0.0, 0, None, None, 0
+    if skip: nxt, t0 = skip, float((s.start_time or 0) * s.time_base); c.seek(int((skip + t0) / s.time_base), stream=s)          # to go on where an earlier run stopped
     try:
         for f in c.decode(s):
             if f.pts is None: continue

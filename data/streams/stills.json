@@ -1,0 +1,62 @@
+[
+ {
+  "id": "nyc:404fac12-9b5c-430b-a01b-12b50d39521c",
+  "name": "9 Ave at 49 St, New York",
+  "place": "New York",
+  "lat": 40.7628734544829,
+  "lon": -73.9894306186342,
+  "tz": "America/New_York",
+  "kind": "stills",
+  "every": 2,
+  "url": "https://webcams.nyctmc.org/api/cameras/404fac12-9b5c-430b-a01b-12b50d39521c/image",
+  "credit": "Pictures: NYC DOT, webcams.nyctmc.org"
+ },
+ {
+  "id": "nyc:d1c219c0-afdd-4fa4-a72c-cc1b1318b99d",
+  "name": "9 Ave at 23 St, New York",
+  "place": "New York",
+  "lat": 40.7465085991952,
+  "lon": -74.001366842392,
+  "tz": "America/New_York",
+  "kind": "stills",
+  "every": 2,
+  "url": "https://webcams.nyctmc.org/api/cameras/d1c219c0-afdd-4fa4-a72c-cc1b1318b99d/image",
+  "credit": "Pictures: NYC DOT, webcams.nyctmc.org"
+ },
+ {
+  "id": "nyc:f2b94b32-fc41-42b6-935d-8330374ca05a",
+  "name": "1 Ave at 110 St, New York",
+  "place": "New York",
+  "lat": 40.792177,
+  "lon": -73.93825,
+  "tz": "America/New_York",
+  "kind": "stills",
+  "every": 2,
+  "url": "https://webcams.nyctmc.org/api/cameras/f2b94b32-fc41-42b6-935d-8330374ca05a/image",
+  "credit": "Pictures: NYC DOT, webcams.nyctmc.org"
+ },
+ {
+  "id": "nyc:f9cb9d4c-10ad-42e4-8997-dbc9e12bd55a",
+  "name": "E 14 St at Irving Pl/Lexington Av, New York",
+  "place": "New York",
+  "lat": 40.733978,
+  "lon": -73.9888,
+  "tz": "America/New_York",
+  "kind": "stills",
+  "every": 2,
+  "url": "https://webcams.nyctmc.org/api/cameras/f9cb9d4c-10ad-42e4-8997-dbc9e12bd55a/image",
+  "credit": "Pictures: NYC DOT, webcams.nyctmc.org"
+ },
+ {
+  "id": "nyc:02d7db8e-481d-477e-9cdb-a2b6c6ec1ca3",
+  "name": "2 Ave at E 14 St, New York",
+  "place": "New York",
+  "lat": 40.732373,
+  "lon": -73.984954,
+  "tz": "America/New_York",
+  "kind": "stills",
+  "every": 2,
+  "url": "https://webcams.nyctmc.org/api/cameras/02d7db8e-481d-477e-9cdb-a2b6c6ec1ca3/image",
+  "credit": "Pictures: NYC DOT, webcams.nyctmc.org"
+ }
+]

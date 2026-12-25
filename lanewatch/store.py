@@ -3,10 +3,13 @@
 looks   every clip or video: time, usable or not, seconds, how much of each lane could be seen
 passes  vehicles that went through a lane
 stops   what stood in a clip, with the verdict and the facts
+studies an analysis that the user started, and what to keep of it (study.py). rebuild leaves this table and the next two alone
+pieces  the parts of a recording: stretches without pictures, the detector used, and whether the video was kept
+redesigns  when a street was rebuilt. From then on it has lanes of its own, numbered from 101
 events  blockages and other stands as the reader sees them: stops of one vehicle joined over consecutive looks
 Times: `first`..`last` is when it was seen standing. It began between `begin_lo` and `first`, and ended between `last` and `end_hi`.
 """
-import functools, hashlib, json, os, sqlite3, sys, time
+import functools, hashlib, json, math, os, sqlite3, sys, time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import av, cv2, numpy as np
@@ -22,6 +25,9 @@ create table if not exists passes(camera text, key text, t real, lane int, type 
 create table if not exists stops(id integer primary key, camera text, key text, a real, b real, lane int, lanes text, type text, box text, verdict text, why text, conf real, facts text, cover text, event int, raw text);
 create table if not exists events(id integer primary key, camera text, lane int, lanes text, type text, verdict text, why text, conf real, first real, last real, begin_lo real, end_hi real, looks int, same text, key text, box text, facts text);
 create table if not exists checks(camera text, first real, lane int, box text, answer text, note text, at real);
+create table if not exists studies(id integer primary key, camera text, name text, source text, kind text, every real, saving text, cut_min real, cut_mb real, end_min real, made real, started real, ended real, state text, note text, clock int);
+create table if not exists pieces(camera text, key text, study int, t real, seconds real, gaps text, step real, model text, video int, bytes int, primary key(camera, key));
+create table if not exists redesigns(camera text primary key, at real, note text, made real);
 create index if not exists p1 on passes(camera, t); create index if not exists s1 on stops(camera, key); create index if not exists e1 on events(camera, first);
 """
 def tracks(cam, key):
@@ -61,6 +67,32 @@ def lanes_for(cam, v=None):
         p = ROOT / f"data/lanes/{where}/{cam}_{v}.json"
         if p.exists(): j = json.loads(p.read_text()); return j["lanes"], where
     return None, None
+
+
+AFTER = 100               # lanes of a redesigned street have numbers above this
+
+
+def redesign(cam):
+    """When the street was rebuilt: dict(at, note), or None."""
+    d = db(); r = d.execute("select at,note,made from redesigns where camera=?", (cam,)).fetchone(); d.close(); return dict(r) if r else None
+
+
+def base(i):
+    """A street that was rebuilt has two sides, asked for as <camera>.before and <camera>.after. Returns (camera, side or None)."""
+    for s in ("before", "after"):
+        if i.endswith("." + s): return i[:-len(s) - 1], s
+    return i, None
+
+
+def after_file(cam): return ROOT / f"data/lanes/after/{cam}.json"
+
+
+def sides(cam):
+    """The periods with lanes of their own: [(side, from, to, view, lanes, where the lanes come from)]. One period when the street wasn't rebuilt."""
+    v = main_view(cam)[0]; ln, src = lanes_for(cam, v); r = None if os.environ.get("LANES_FROM") else redesign(cam)
+    if not r: return [(None, -math.inf, math.inf, v, ln, src)]
+    f = after_file(cam); j = json.loads(f.read_text()) if f.exists() else {}
+    return [("before", -math.inf, r["at"], v, ln, src), ("after", r["at"], math.inf, str(j.get("view", v)), j.get("lanes"), j.get("by"))]
 
 
 def still(cam, key):
@@ -126,33 +158,84 @@ def moment(cam, key, t):
 def paint(box, pic, H, bg, over, weak=False):
     """True if a 'standing vehicle' is really the bare road: it looks like the empty-road picture and others have driven right over it.
     weak: the detector was in doubt, and the empty-road picture comes from hours of footage, so no vehicle is in it."""
+    return driven_there(box, over, weak) and bare(box, pic, H, bg)
+
+
+def driven_there(box, over, weak=False):
     b = np.clip(np.round(box).astype(int), 0, None); f = over[max(b[3] - max(3, (b[3] - b[1]) // 4), 0):b[3], b[0] + (b[2] - b[0]) // 4:b[2] - (b[2] - b[0]) // 4]
-    if pic is None or not f.size or np.median(f) < 2 and not weak: return False
+    return bool(f.size) and bool(np.median(f) >= 2 or weak)
+
+
+def bare(box, pic, H, bg):
+    """Does this place look like the empty road?"""
+    if pic is None: return False
+    b = np.clip(np.round(box).astype(int), 0, None)
     A = cv2.warpAffine(pic, np.float32(H).reshape(2, 3), pic.shape[1::-1]) if H else pic; p = A[b[1]:b[3], b[0]:b[2]].astype("f4"); q = bg[max(b[1] - 2, 0):b[3] + 2, max(b[0] - 2, 0):b[2] + 2].astype("f4")
     if min(p.shape[:2]) < 4 or q.shape[0] < p.shape[0] or q.shape[1] < p.shape[1]: return False
     return float(cv2.matchTemplate(q, p, cv2.TM_CCOEFF_NORMED).max()) > .82 or float(np.abs(p - cv2.resize(q, p.shape[1::-1])).mean()) < 7
 
 
+def side_picture(cam, side, v, C):
+    """The empty road of one side of a redesign, from its own recordings: the markings may have changed."""
+    f = ROOT / f"data/views/{cam}/{side}.png"; K = sorted(k for k, c in C.items() if str(c.get("view")) == str(v)); K = K[::max(1, len(K) // 30)]
+    S = [cv2.warpAffine(x, np.float32(C[k]["H"]).reshape(2, 3), x.shape[1::-1], borderMode=cv2.BORDER_REPLICATE) if C[k].get("H") else x for k in K if (x := cv2.imread(str(tracks(cam, k).with_suffix(".jpg")))) is not None]
+    if not S: return ROOT / f"data/views/{cam}/{v}.png"
+    cv2.imwrite(str(f), np.median(np.stack([x for x in S if x.shape == S[0].shape]), 0).astype(np.uint8)); return f
+
+
+class Road:
+    """What a stand looked like in the video, so that the log stays the same once the video is gone. Kept only for analyses (study.py)."""
+    def __init__(s, cam): s.f = ROOT / f"data/state/road/{cam}.json"; s.on = cam.startswith("own_s_"); s.d = json.loads(s.f.read_text()) if s.on and s.f.exists() else {}; s.new = False
+    def look(s, key, box, a, b, see):
+        """see(): is it the bare road, at up to three moments. Asked once, as long as the video exists."""
+        if not s.on: return see()
+        for q in s.d.get(key, []):
+            if abs(q[0] - a) < 1 and abs(q[1] - b) < 1 and max(abs(x - y) for x, y in zip(q[2], box)) < 3: return q[3]
+        r = see()
+        if r is None: return [False]
+        s.d.setdefault(key, []).append([a, b, [round(float(x), 1) for x in box], [bool(x) for x in r]]); s.new = True; return r
+    def keep(s):
+        if s.new: s.f.parent.mkdir(parents=True, exist_ok=True); t = s.f.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(s.d)); os.replace(t, s.f)
+
+
 def rebuild(cam, v=None):
-    """Judge every processed clip of a camera again with the lanes in use, and join stops into events."""
-    t0 = time.time(); m, C = main_view(cam); v = v or m; ln, src = lanes_for(cam, v)
-    if not ln: return cam, "no lanes"
-    vd = ROOT / f"data/views/{cam}"; gf = ground_file(cam, v); q = json.loads(gf.read_text()) if gf.exists() else None; looks = []; cf = ROOT / ("data/state/judged_test" if os.environ.get("LANES_FROM") else "data/state/judged") / f"{cam}.json"; sig = hashlib.md5((json.dumps([ln, q]) + CODE).encode()).hexdigest(); old = json.loads(cf.read_text()) if cf.exists() else {}; old = old["r"] if old.get("sig") == sig else {}; new = {}
+    """Judge every processed clip of a camera again with the lanes in use, and join stops into events. Each side of a redesign with its own lanes."""
+    if v or os.environ.get("LANES_FROM"): return rebuild_side(cam, v or main_view(cam)[0], *lanes_for(cam, v))
+    S = sides(cam); d = db()
+    if len(S) == 2 or d.execute("select 1 from pieces where camera=? limit 1", (cam,)).fetchone():
+        with d: [d.execute(f"delete from {t} where camera=?", (cam,)) for t in ("looks", "passes", "stops", "events")]          # a side without lanes must not keep what was logged with other ones
+    d.close()
+    if len(S) == 1: return rebuild_side(cam, S[0][3], S[0][4], S[0][5])
+    return cam, "; ".join(f"{s}: " + str(rebuild_side(cam, w, ln, src, s, a, b)[-1]) for s, a, b, w, ln, src in S)
+
+
+def rebuild_side(cam, v, ln, src, side=None, since=-math.inf, until=math.inf):
+    t0 = time.time(); C = {k: c for k, c in main_view(cam)[1].items() if side is None or tracks(cam, k).exists() and since <= when(k, cam) < until}
+    if not ln:
+        if cam.startswith("own_s_"):          # what was filmed is listed all the same, so that the user can draw the lanes over it
+            d = db(); R = [(k, c, json.loads(tracks(cam, k).read_text())["seconds"]) for k, c in C.items() if tracks(cam, k).exists()]
+            with d: d.executemany("insert or replace into looks values(?,?,?,?,?,?,?,?)", [(cam, k, when(k, cam), n, "ok" if str(c.get("view")) == str(v) else "turned", c.get("view"), 1, "{}") for k, c, n in R])
+            d.close()
+        return cam, "no lanes"
+    road = Road(cam); bg_file = side_picture(cam, side, v, C) if side else ROOT / f"data/views/{cam}/{v}.png"
+    if not bg_file.exists(): return cam, "no picture of this view yet"
+    vd = ROOT / f"data/views/{cam}"; gf = ground_file(cam, v); q = json.loads(gf.read_text()) if gf.exists() else None; looks = []; cf = ROOT / ("data/state/judged_test" if os.environ.get("LANES_FROM") else "data/state/judged") / f"{cam}{'.' + side if side else ''}.json"; sig = hashlib.md5((json.dumps([ln, q]) + CODE).encode()).hexdigest(); old = json.loads(cf.read_text()) if cf.exists() else {}; old = old["r"] if old.get("sig") == sig else {}; new = {}
     for key, c in C.items():
         p = tracks(cam, key)
         if not p.exists() and c.get("status") in ("ok", "poor"): continue                  # not processed yet
         t = when(key, cam); usable = p.exists() and str(c.get("view")) == str(v)
-        r = dict(status=c.get("status") if c.get("view") is None else "turned") if not usable else None
+        r = dict(status=c.get("status") if c.get("view") is None and c.get("status") != "ok" else "turned") if not usable else None
         ck = f"{key} {c.get('H')} {p.stat().st_mtime if p.exists() else 0}"
         if usable and ck in old: r = new[ck] = old[ck]
         elif usable:
             sz = json.loads(p.read_text()).get("size"); G = Ground(q["f"], q["a"], q["h"], *sz, **{k: q[k] for k in ("roll", "err", "n", "scale_sd", "marks", "after", "marks_sd") if k in q}) if q and sz else None; r = E.one(p, c, ln, G, cam[:2] == "00"); r = new[ck] = json.loads(json.dumps(r, default=float))
         looks.append((t, key, c, r))
     cf.parent.mkdir(parents=True, exist_ok=True); cf.write_text(json.dumps(dict(sig=sig, r=new)))
-    bg = cv2.imread(str(vd / f"{v}.png")); over = driven(cam, v, C, bg.shape[:2]); looks.sort(key=lambda x: x[0]); d = db(); kind = {l["id"]: l["type"] for l in ln}
+    bg = cv2.imread(str(bg_file)); over = driven(cam, v, C, bg.shape[:2]); looks.sort(key=lambda x: x[0]); d = db(); kind = {l["id"]: l["type"] for l in ln}
     ts = [when(k, cam) for k, c in C.items() if str(c.get("view")) == str(v)]; hours = len(ts) >= 10 and max(ts) - min(ts) > 3 * 3600 or cam == "street_scene" and len(ts) >= 3
     with d:
-        for tb in ("looks", "passes", "stops", "events"): d.execute(f"delete from {tb} where camera=?", (cam,))
+        if side is None:
+            for tb in ("looks", "passes", "stops", "events"): d.execute(f"delete from {tb} where camera=?", (cam,))
         open_, done = [], []; prev = None
         for t, key, c, r in looks:
             ok = r["status"] in ("ok", "poor") and "stops" in r; long = r.get("long", False)
@@ -163,10 +246,18 @@ def rebuild(cam, v=None):
             for s in r["stops"]:
                 short = s["b"] - s["a"] < .6 * (r.get("seconds") or 1)
                 if s["verdict"] != "allowed" and not s["facts"].get("thing"):          # a passing car can hide the paint for a moment, so a short stand is looked at three times
-                    I = [moment(cam, key, s["a"] + q * (s["b"] - s["a"])) for q in (.2, .5, .8)] if short else [pic]
-                    if sum(paint(np.array(s["box"]), x, c.get("H"), bg, over, hours and s["score"] < .6 and kind[s["lane"]] not in ("parking", "loading")) for x in I) > len(I) / 2: continue
-                best = (0, None)
+                    bx = np.array(s["box"])
+                    def see():
+                        I = [moment(cam, key, s["a"] + q * (s["b"] - s["a"])) for q in (.2, .5, .8)] if short else [pic]
+                        return [bare(bx, x, c.get("H"), bg) for x in I] if any(x is not None for x in I) else None
+                    if driven_there(bx, over, hours and s["score"] < .6 and kind[s["lane"]] not in ("parking", "loading")) or road.on:
+                        I = road.look(key, bx, s["a"], s["b"], see) or [False]
+                        if sum(I) > len(I) / 2 and driven_there(bx, over, hours and s["score"] < .6 and kind[s["lane"]] not in ("parking", "loading")): continue
+                best = (0, None); on = long and prev is not None and t - prev < 5 and s["a"] < 5          # recorded without a break: what stood at the end of one piece still stands at the start of the next
                 for e in open_:
+                    if on and id(e) not in used and e["long"] and prev - e["last"] < 5 and bool(s["facts"].get("thing")) == e["thing"]:
+                        a = E.overlap(s["box"], e["box"])
+                        if a > max(.5, best[0]): best = (a, e); continue
                     if id(e) in used or bool(s["facts"].get("thing")) != e["thing"] or s["type"] in ("motorcycle", "bus") or t - e["last"] > GAP or s["facts"]["moved_before"] or e["end_seen"]: continue
                     a = alike(e["pic"], e["box"], e["H"], pic, s["box"], c.get("H"))
                     if s["facts"]["roof"] and a < .8: a = 0
@@ -195,6 +286,7 @@ def rebuild(cam, v=None):
                             (cam, s["lane"], json.dumps(e["lanes"]), s["type"], e["verdict"], e["why"], e["conf"], e["first"], e["last"], e["begin"], e["end"], e["n"], e["same"], s["key"], json.dumps(s["box"]), json.dumps(s["facts"])))
             d.executemany("insert into stops(camera,key,a,b,lane,lanes,type,box,verdict,why,conf,facts,cover,event,raw) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                           [(cam, x["key"], x["a"], x["b"], x["lane"], json.dumps(e["lanes"]), s["type"], json.dumps(x["box"]), e["verdict"], x["why"] if x["verdict"] == e["verdict"] else e["why"], x["conf"], json.dumps(x["facts"]), json.dumps(x["cover"]), cur.lastrowid, json.dumps(np.round(E.unwarp(x["box"], C[x["key"]].get("H")), 1).tolist())) for x in e["stops"]])
+    road.keep()
     return cam, src, f"{len(looks)} looks, {len(done)} stands, {sum(e['verdict'] == 'blocking' for e in done)} blockages, {time.time()-t0:.1f}s"
 
 
