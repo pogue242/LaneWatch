@@ -38,7 +38,7 @@ def main(folds, out=None):
             for k, net in (("current", old), ("new", new)):
                 ln = [l for l in find(net, cam, v, bg, drive, hint) if (q := L.raster([l], sh, 1) > 0).any() and (q & ok).sum() > .5 * q.sum()]; res[k][0].append(nl.match(ln, j["lanes"], sh)); row.append(L.draw(bg, ln, 1.4))
                 for t in L.TYPES:
-                    A, B = (np.any([L.raster([l], sh, 1.5) > 0 for l in q if l["type"] == t] or [np.zeros((1, 1), bool)], 0) for q in (ln, j["lanes"])); p = res[k][1][t]; A, B = A & ok, B & ok; p[0] += (A & B).sum(); p[1] += A.sum(); p[2] += B.sum()
+                    A, B = (np.any([L.raster([l], sh, 1) > 0 for l in q if l["type"] == t] or [np.zeros((1, 1), bool)], 0) for q in (ln, j["lanes"])); p = res[k][1][t]; A, B = A & ok, B & ok; p[0] += (A & B).sum(); p[1] += A.sum(); p[2] += B.sum()
             if len({x.shape for x in row}) == 1: ims.append(np.hstack(row))
         if out:
             Path(out).mkdir(parents=True, exist_ok=True)
