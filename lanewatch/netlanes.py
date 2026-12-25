@@ -12,10 +12,16 @@ from .lanenet import MAIN, OVER
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def both(net, bg, ground=None, drive="left", driven=None, plate=True):
+def saved(cam, v):
+    """What the street model saw in this picture, if that was kept and the picture is no newer. Running the model again takes minutes without a graphics card."""
+    f, g = ROOT / f"data/views/{cam}/{v}_street.npz", ROOT / f"data/views/{cam}/{v}.png"
+    return np.load(f)["bg"].astype("f4") if f.exists() and f.stat().st_mtime >= g.stat().st_mtime - 60 else None
+
+
+def both(net, bg, ground=None, drive="left", driven=None, plate=True, hint=None):
     """Bands for the lanes, plain shapes for bus stops, crosswalks and keep-clear boxes."""
     from .lanenet import predict
-    return from_maps(predict(net, bg, drive=drive), bg.shape[:2], ground, driven, plate)
+    return from_maps(predict(net, bg, drive=drive, hint=hint), bg.shape[:2], ground, driven, plate)
 
 
 def from_maps(m, shape, ground=None, driven=None, plate=True):

@@ -1,0 +1,172 @@
+{
+ "video": "data/continuous/montreal/20241205.mp4",
+ "source": "Rue de Terrebonne at King-Edward, Montréal, Internet Archive, CC BY 4.0",
+ "when": "2024-12-05 08:02:19",
+ "covered": [
+  0,
+  44211
+ ],
+ "view": "te1205",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [
+  {
+   "start": 585,
+   "end": 715,
+   "box": [
+    645,
+    90,
+    803,
+    193
+   ],
+   "type": "truck",
+   "allowed": "no",
+   "proof": "work pickup with a snow plow stops in the mouth of the side street, across the bike lane. People get out and shovel the sidewalk",
+   "note": "snow hides the paint at this time"
+  },
+  {
+   "start": 0,
+   "end": 11472,
+   "box": [
+    141,
+    168,
+    346,
+    245
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "proof": "stands in the strip between the bike lane and the traffic. Everything else drives by in its own lane",
+   "note": "under snow at first"
+  },
+  {
+   "start": 14803,
+   "end": 15658,
+   "box": [
+    47,
+    166,
+    213,
+    250
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "proof": "stands in the strip between the bike lane and the traffic. Everything else drives by in its own lane",
+   "note": ""
+  },
+  {
+   "start": 20753,
+   "end": 26705,
+   "box": [
+    148,
+    168,
+    350,
+    245
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "proof": "stands in the strip between the bike lane and the traffic. Everything else drives by in its own lane",
+   "note": ""
+  },
+  {
+   "start": 30727,
+   "end": 39225,
+   "box": [
+    0,
+    200,
+    28,
+    255
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "proof": "stands in the strip between the bike lane and the traffic. Everything else drives by in its own lane",
+   "note": "only its front shows at the left edge"
+  },
+  {
+   "start": 41847,
+   "end": 44211,
+   "box": [
+    0,
+    225,
+    26,
+    252
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "proof": "stands in the strip between the bike lane and the traffic. Everything else drives by in its own lane",
+   "note": "only its front shows at the left edge, its lights are on until 42305"
+  },
+  {
+   "start": 0,
+   "end": 21140,
+   "box": [
+    650,
+    48,
+    720,
+    100
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "parked along the side street, where many cars stand all day. No sign can be read",
+   "note": ""
+  },
+  {
+   "start": 0,
+   "end": 34766,
+   "box": [
+    630,
+    34,
+    680,
+    78
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "parked along the side street, where many cars stand all day. No sign can be read",
+   "note": "the first car hides part of it until 21140"
+  },
+  {
+   "start": 42885,
+   "end": 44211,
+   "box": [
+    660,
+    56,
+    720,
+    104
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "parked along the side street, where many cars stand all day. No sign can be read",
+   "note": ""
+  },
+  {
+   "start": 0,
+   "end": 44211,
+   "box": [
+    600,
+    20,
+    650,
+    62
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "parked along the side street, where many cars stand all day. No sign can be read",
+   "note": "cars farther up the same side, one after another, badly visible"
+  },
+  {
+   "start": 0,
+   "end": 44211,
+   "box": [
+    672,
+    5,
+    722,
+    42
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "parked along the side street, where many cars stand all day. No sign can be read",
+   "note": "cars on the other side of the side street, not there all the time"
+  }
+ ],
+ "queues": "none",
+ "notes": "The clock in the picture jumps by 35 s at 15:00:37 and by 48 s at 17:26:34; the times here are seconds of the video. Snow hides the paint until about 10:30, and it is dark from about 16:45 on."
+}
