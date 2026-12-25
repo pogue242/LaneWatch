@@ -59,21 +59,26 @@ To keep recording the London cameras and add new footage to the log, run these t
 
 Checking starts when you open the page and stops about 2 minutes after you close it. It uses the graphics card meanwhile. Nothing is saved or added to the log: Seattle pictures stay in memory, and London clips are deleted when it stops. How accurate it is on the Seattle cameras hasn't been measured.
 
-Where a car stands on the road depends on the size of the street in the picture. Five of the eight Seattle cameras learned it from 90 seconds of traffic at night. 2nd Ave & Clay St, 2nd Ave & Spring St and 7th Ave & Bell St had too few cars, so mistakes about which lane a car is in are more likely there. To improve all of them, run this by day and open the page again:
+Where a car stands on the road depends on the size of the street in the picture. All eight Seattle cameras learned it from a few minutes of traffic at night. 7th Ave & Bell St fits less well. To learn it again by day:
 
 ```powershell
 .venv\Scripts\python.exe tools\stream_size.py 300
 ```
 
-## Add a camera
+## Analyze a street
 
-Press "Add a camera" on the page and give it a video file or a stream address. Or use the command:
+"Analyze" on the page does everything from the start to the report:
 
-```powershell
-.venv\Scripts\python.exe -m lanewatch.add "Main St at 5th Ave" C:\videos\monday.mp4 --right --start "2026-12-20 08:00"
-```
+1. **Pick what to watch**: a video file, a New York or Seattle camera, your own stream, or your own camera that sends single pictures. Say when a file starts, or time of day and before and after don't work.
+2. **Pick what to keep**: results only, or results and video. Saving video ends when you press the button, after the minutes or megabytes you set, or when the space for video is used up (5 GB, changeable). The analysis goes on. Saved video can be deleted later, the results stay.
+3. **Check the lanes.** LaneWatch looks for them by itself and is often wrong, most of all at night. Press "Check lanes" and drag, add or delete them. The numbers are only as good as the lanes.
+4. **Export** a report, or CSV files with the lanes, every blockage, or the hours.
 
-Use `--left` where people drive on the left. LaneWatch finds the lanes by itself. Check them, and press "Fix lanes" to drag any that are wrong. Only use cameras you are allowed to record.
+Two videos or four picture cameras can run at the same time, if 6 GB of memory are free. Everything goes on when you close the page, but not when you close the program. Only use cameras you are allowed to record.
+
+**New York**: the public pictures of webcams.nyctmc.org (NYC DOT). In December 2026 three of five cameras sent a new picture every 2 seconds, two about every 4. In a test on labeled hours from another New York street, one picture every 2 seconds found 5 of 12 blockages, full video 4 of 12, and one every 16 seconds 2 of 12. With 2 seconds, start and end are off by 13 seconds in the middle case. When a camera is turned, its pictures aren't judged until it shows the known view again.
+
+**Before and after a redesign**: set the date on the street's page. Each side then has lanes of its own. Only half hours of the day filmed on both sides are compared, weekdays and weekends apart. The page warns when there is too little footage, when the view, the detector or the time between pictures differs, and when "can't tell" could turn the result around. It shows what changed, not why.
 
 ## How to read the log
 
