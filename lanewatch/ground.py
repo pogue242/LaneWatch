@@ -66,6 +66,20 @@ def _warp(B, M):
     return warp(B, M)
 
 
+def steady(r):
+    """Hours of video have more than enough vehicles, so only the well-followed ones measure the street: a clear type, more than 2 s, without gaps.
+    Short pieces of half-hidden vehicles once made a street twice as wide as it is."""
+    f = r.get("frames", 0) / max(r.get("seconds", 0), 1); return [k for k in r["tracks"] if k["score"] >= .6 and k["t"][-1] - k["t"][0] > 2 and len(k["t"]) >= .7 * f * (k["t"][-1] - k["t"][0])] if r.get("long") else r["tracks"]
+
+
+def measure(S, W, H, lanes=None):
+    """Fit for continuous video: once with everything, then again without the third of the boxes that fits worst."""
+    g = fit(S, W, H, lanes=lanes)
+    if g is None or len(S) < 300: return g
+    if len(S) > 6000: S = S[np.random.default_rng(0).choice(len(S), 6000, False)]
+    e = np.abs(_err([np.log(g.f), g.a, np.log(g.h), g.roll], S, W, H)).reshape(-1, 2).max(1); return fit(S[e <= np.percentile(e, 65)], W, H, lanes=lanes)
+
+
 def samples(tracks, W=352, H=288, M=None):
     """Boxes of clearly moving vehicles, fully inside the picture, with the direction they move in the picture."""
     R = []
@@ -205,17 +219,17 @@ def fit(S, W=352, H=288, seed=0, lanes=None, marks=None, period=6.0):
 def for_view(cam, v=None, save=True):
     """Fit from all processed clips of a view."""
     from .background import main_view
-    m, C = main_view(cam); v = v or m; S = []; W, H = 352, 288
+    m, C = main_view(cam); v = v or m; S = []; W, H = 352, 288; long = False
     for key, c in C.items():
         p = ROOT / f"data/tracks/{cam}/{key}.json"
         if str(c.get("view")) == str(v) and p.exists():
             r = json.loads(p.read_text())
-            if "tracks" in r: W, H = r["size"]; S.append(samples(r["tracks"], W, H, c.get("H")))
+            if "tracks" in r: W, H = r["size"]; long |= r.get("long", False); S.append(samples(steady(r), W, H, c.get("H")))
     S = np.concatenate(S) if S else np.zeros((0, 12)); L = None
     for d in ("fixed", "auto"):
         f = ROOT / f"data/lanes/{d}/{cam}_{v}.json"
         if L is None and f.exists(): L = json.loads(f.read_text())["lanes"]
-    g = fit(S, W, H, lanes=L); pic = ROOT / f"data/views/{cam}/{v}.png"
+    g = (measure if long else fit)(S, W, H, lanes=L); pic = ROOT / f"data/views/{cam}/{v}.png"
     if g and L and pic.exists() and cam[:2] == "00":                 # British broken lines repeat every 6 m on streets up to 40 mph
         import cv2
         bg = cv2.imread(str(pic)); D = dashes(bg, L, g)

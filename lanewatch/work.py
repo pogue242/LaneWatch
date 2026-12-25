@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def setup(cam, net=None):
     """From the traffic seen so far: size of the street, then its lanes, then the size again with the lanes' help. Lanes fixed by hand stay."""
-    from . import lanenet, netlanes
+    from . import lanenet, netlanes, paths
     v, C = background.main_view(cam); n = sum((ROOT / f"data/tracks/{cam}/{k}.json").exists() for k in C); pic = ROOT / f"data/views/{cam}/{v}.png"
     if not pic.exists(): return
-    ground.for_view(cam); f = ROOT / "data/own.json"; own = next((x for x in json.loads(f.read_text(encoding="utf8")) if x["id"] == cam), None) if f.exists() else None; bg = cv2.imread(str(pic))[:, :, ::-1].copy(); net = net or lanenet.get(); ln, _ = netlanes.both(net, bg, netlanes.ground_of(cam, v, bg.shape), own["drive"] if own else "left", store.driven(cam, v, C, bg.shape[:2]), cam[:2] == "00", netlanes.saved(cam, v)); ln = netlanes.curb(netlanes.refine(ln, cam, bg.shape[:2]), cam, bg.shape[:2])
+    ground.for_view(cam); f = ROOT / "data/own.json"; own = next((x for x in json.loads(f.read_text(encoding="utf8")) if x["id"] == cam), None) if f.exists() else None; bg = cv2.imread(str(pic))[:, :, ::-1].copy(); net = net or lanenet.get(); ln, _ = netlanes.both(net, bg, netlanes.ground_of(cam, v, bg.shape), own["drive"] if own else "left", store.driven(cam, v, C, bg.shape[:2]), cam[:2] == "00", netlanes.saved(cam, v)); ln = netlanes.refine(ln, cam, bg.shape[:2]); ln = netlanes.curb(paths.add(cam, v, C, bg, netlanes.ground_of(cam, v, bg.shape), ln), cam, bg.shape[:2])
     o = ROOT / "data/lanes/auto"; o.mkdir(parents=True, exist_ok=True); (o / f"{cam}_{v}.json").write_text(json.dumps(dict(lanes=ln, clips=n))); ground.for_view(cam)
 
 

@@ -24,11 +24,51 @@ def both(net, bg, ground=None, drive="left", driven=None, plate=True, hint=None)
     return from_maps(predict(net, bg, drive=drive, hint=hint), bg.shape[:2], ground, driven, plate)
 
 
+def outline(m, W, H):
+    """The two edges of one region of the map, from near to far, as smooth curves. None if it is too small to tell."""
+    h, w = m.shape; y, x = np.nonzero(m); wide = np.median(m.sum(1)[m.any(1)]); high = np.median(m.sum(0)[m.any(0)]); side = np.ptp(x) > np.ptp(y) and high < .6 * wide; M = m.T if side else m; r = np.nonzero(M.any(1))[0]; n = M.shape[1]; E = []
+    if len(r) < 8: return None
+    t = (r - r.mean()) / np.ptp(r)
+    for e, end in ((M[r].argmax(1).astype(float), 0), (n - M[r][:, ::-1].argmax(1).astype(float), n)):
+        ok = (e > 1) & (e < n - 1); k = ok          # where the region runs out of the picture its edge isn't the lane's
+        if ok.sum() < 6: E.append(np.full(len(r), float(end))); continue
+        for _ in range(4):
+            q = np.polyfit(t[k], e[k], 2 if k.sum() > 12 else 1); d = np.abs(np.polyval(q, t) - e); c = ok & (d < max(1, 2 * np.median(d[k])))
+            if c.sum() < 6: break
+            k = c
+        E.append(np.clip(np.polyval(q, t), -.2 * n, 1.2 * n))
+    i = np.arange(len(r)) if side else np.arange(len(r))[::-1]; A, B = (np.stack([e, r + .5], 1)[i][:, ::-1 if side else 1] * [W / w, H / h] for e in (np.minimum(*E), np.maximum(*E))); return A, B
+
+
+def clear(maps, ln, shape):
+    """Bike and bus lanes that the network sees clearly but that no band fits, mostly because nothing measured the camera: take their outline from the map itself."""
+    from .bands import thin
+    a, _, d = maps; H, W = shape; best = a.argmax(0); h, w = best.shape; mask = lambda l: cv2.resize((L.raster([l], shape, 1) > 0).astype("u1"), (w, h), interpolation=cv2.INTER_NEAREST) > 0; ln = list(ln)
+    for ty in ("bike", "bus"):
+        j = MAIN.index(ty); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((best == j).astype("u1"), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), connectivity=4)
+        for i in sorted(range(1, n), key=lambda i: -st[i, 4]):
+            m = lab == i; p = float(a[j][m].mean())
+            if st[i, 4] < 250 * (w / 352) ** 2 or p < .75 or (o := outline(m, W, H)) is None: continue
+            long = np.hypot(*np.diff((o[0] + o[1]) / 2, axis=0).T).sum()
+            if long < .35 * min(H, W) or long < np.median(np.hypot(*(o[1] - o[0]).T)): continue          # a patch, not a lane
+            q = dict(type=ty, left=thin(o[0], W), right=thin(o[1], W), conf=round(p, 2), by="found"); g = mask(q)
+            if (g & m).sum() < .75 * (g | m).sum(): continue
+            F = [(l, f) for l in ln if l["type"] in MAIN and (f := mask(l)).any()]; both_ = lambda f: (f & g).sum(); same = [(l, f) for l, f in F if l["type"] == ty]
+            if any(both_(f) > .6 * (f | g).sum() for _, f in same) or ty == "bus" and sum(both_(f) > .25 * g.sum() for _, f in same) > 1: continue
+            out = [l for l, f in F if both_(f) > (.5 * min(f.sum(), g.sum()) if l["type"] == ty else .6 * f.sum())]; rest = np.zeros_like(g)
+            for l, f in F:
+                if l not in out: rest |= f
+            if (rest & g).sum() > .35 * g.sum(): continue
+            way = d[:, m].mean(1); q["dir"] = "away" if way[1] >= way[2] else "toward"; ln = [l for l in ln if l not in out] + [q]
+    return ln
+
+
 def from_maps(m, shape, ground=None, driven=None, plate=True):
     """plate: the picture has London's name plate along its lower border, so there is no street there."""
     from . import bands
     ln, info = bands.find(m, shape, ground, driven=driven, foot=bands.FOOT if plate else 1); k = shape[1] / 352
     M = lambda l: L.raster([l], shape, 1) > 0; ln = [l for l in ln if M(l).sum() > bands.COST["area"] * k * k and l["conf"] > bands.COST["conf"]]
+    ln = clear(m, ln, shape)
     x = lambda l: (l["type"] in OVER, np.mean([l["left"][0][0], l["right"][0][0]])); ln.sort(key=x)
     for i, l in enumerate(ln, 1): l["id"] = i; l.pop("area", None)
     return ln, info

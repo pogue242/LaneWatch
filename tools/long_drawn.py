@@ -40,8 +40,8 @@ def measure(job):
     import numpy as np
     from lanewatch import ground as G
     cam, v = job; S = []
-    for f in sorted((R / f"data/tracks/{cam}/long").glob("*.json")): r = json.loads(f.read_text()); S.append(G.samples(r["tracks"], *r["size"], None))
-    g = G.fit(np.concatenate(S), *r["size"], lanes=json.loads((O / f"{cam}_{v}.json").read_text())["lanes"]); (O / f"ground_{cam}_{v}.json").write_text(json.dumps(g.json())); return cam, g.json()
+    for f in sorted((R / f"data/tracks/{cam}/long").glob("*.json")): r = json.loads(f.read_text()); S.append(G.samples(G.steady(r), *r["size"], None))
+    g = G.measure(np.concatenate(S), *r["size"], lanes=json.loads((O / f"{cam}_{v}.json").read_text())["lanes"]); (O / f"ground_{cam}_{v}.json").write_text(json.dumps(g.json())); return cam, g.json()
 
 
 def main():

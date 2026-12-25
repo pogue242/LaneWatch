@@ -1,4 +1,4 @@
-"""Find and follow the vehicles again in stored long videos, with another detector. Nothing in data/tracks changes.
+"""Find and follow the vehicles again in stored long videos, with another detector. Nothing in data/tracks changes. People are blurred in the stored videos, so bicycles are hardly seen here: take those from the first pass.
   python tools/redetect.py MODEL OUT CAMERA [part of a video name]
 Raw detections go to data/state/OUT/CAMERA/long/*.npz, so a change to the tracker needs no graphics card, and the tracks to *.json beside them.
   python tools/redetect.py link OUT CAMERA           only follow again, from the stored detections"""

@@ -222,7 +222,7 @@ def habits(done, kind, times=(), lanes=(), against=lambda e: False, watched=0):
         b = e["best"]["box"]; near = [(q, k) for q, k, x, y in P if np.hypot(x - (b[0] + b[2]) / 2, y - b[3]) < .5 * (b[2] - b[0])]
         n, o = len({k for q, k in near if q}), len({k for q, k in near if not q})
         if n >= 3 and o <= .35 * n: e.update(verdict="bus_stop", why=f"buses stood here in {n} looks and other vehicles in {o}, so this is probably a bus stop", conf=.7)
-    guess = {l["id"] for l in lanes if l.get("by") in ("found", "traffic")}
+    guess = {l["id"] for l in lanes if l.get("by") in ("found", "traffic", "paths")}
     for e in cars:          # the system's own guess that a strip is for parking is no proof that parking is allowed there
         if e["verdict"] == "allowed" and kind[e["best"]["lane"]] in ("parking", "loading") and (e["best"]["facts"].get("doubt") or e["best"]["lane"] in guess): e.update(verdict="regular", why="it stands in what looks like a parking strip. Whether parking is allowed there isn't certain", conf=.5)
     # a lane that is probably a bike lane, but not for certain: the log must say so, or a lane blocked all day would disappear in "can't tell"
