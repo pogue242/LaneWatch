@@ -2,4 +2,4 @@
 *.pt binary
 *.xz binary
 *.tar binary
-*.mp4 binary
+*.mp4 binary -delta

@@ -8,6 +8,13 @@ __pycache__/
 !/data/own.json
 !/data/lanes/
 !/data/views/
+# London footage of these two days, one folder per camera; newer recordings stay on the computer
+!/data/clips/
+/data/clips/*
+!/data/clips/0000*/
+/data/clips/0000*/*
+!/data/clips/0000*/20261223/
+!/data/clips/0000*/20261224/
 /data/views/**/*.npz
 /data/views/**/*_look_*.jpg
 # the short clips that were labeled by eye are added by name (git add -f)
