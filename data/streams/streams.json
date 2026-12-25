@@ -1,0 +1,66 @@
+[
+ {
+  "id": "sea_7_denny_2",
+  "name": "7th Ave N & Denny Way",
+  "file": "7_Denny_2",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/7_Denny_2.stream/playlist.m3u8",
+  "lat": 47.6185610623416,
+  "lon": -122.343644599302
+ },
+ {
+  "id": "sea_dexter_n_denny_ew",
+  "name": "Dexter Ave & Denny Way",
+  "file": "Dexter_N_Denny_EW",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/Dexter_N_Denny_EW.stream/playlist.m3u8",
+  "lat": 47.6185501653,
+  "lon": -122.342401852188
+ },
+ {
+  "id": "sea_westlake_n_highland",
+  "name": "Westlake Ave N & Highland Dr",
+  "file": "Westlake_N_Highland",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/Westlake_N_Highland.stream/playlist.m3u8",
+  "lat": 47.6297029610002,
+  "lon": -122.341044509462
+ },
+ {
+  "id": "sea_westlake_n_ward",
+  "name": "Westlake Ave N & Ward St",
+  "file": "Westlake_N_Ward",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/Westlake_N_Ward.stream/playlist.m3u8",
+  "lat": 47.6286594704797,
+  "lon": -122.340735366703
+ },
+ {
+  "id": "sea_2_clay_ns",
+  "name": "2nd Ave & Clay St",
+  "file": "2_Clay_NS",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/2_Clay_NS.stream/playlist.m3u8",
+  "lat": 47.617018707768,
+  "lon": -122.350690506999
+ },
+ {
+  "id": "sea_2_spring",
+  "name": "2nd Ave & Spring St",
+  "file": "2_Spring",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/2_Spring.stream/playlist.m3u8",
+  "lat": 47.60588105361,
+  "lon": -122.335771135375
+ },
+ {
+  "id": "sea_7_bell",
+  "name": "7th Ave & Bell St",
+  "file": "7_Bell",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/7_Bell.stream/playlist.m3u8",
+  "lat": 47.6173823444784,
+  "lon": -122.341394218927
+ },
+ {
+  "id": "sea_1_n_denny_ew",
+  "name": "1st Ave & Denny Way",
+  "file": "1_N_Denny_EW",
+  "url": "https://61e0c5d388c2e.streamlock.net/live/1_N_Denny_EW.stream/playlist.m3u8",
+  "lat": 47.6186020668845,
+  "lon": -122.355453142208
+ }
+]

@@ -7,6 +7,8 @@ const WHAT = {stood:'Something stands in the lane', stayed:'The same vehicle sta
 const GROUPS = [['blocking','Blocked'],['maybe','Perhaps blocked'],['regular','Regularly parked'],['unsure',"Can't tell"],['waiting','Waiting'],['ok','In its place']];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cap = s => s[0].toUpperCase() + s.slice(1);
+// a camera's name, linked to its place on Google Maps when that is known
+const place = c => { const q = c.lat != null && c.lon != null ? c.lat + ',' + c.lon : c.map && encodeURIComponent(c.map); return q ? `<a class="map" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" title="Open in Google Maps">${esc(c.name)}</a>` : esc(c.name) };
 const pct = p => p === 0 ? '0%' : p < .01 ? 'under 1%' : Math.round(p * 100) + '%';
 const store = {get: (k, d) => { try { return JSON.parse(localStorage[k]) ?? d } catch { return d } }, set: (k, v) => { try { localStorage[k] = JSON.stringify(v) } catch {} }};
 let stop = () => {}, turn = 0;
@@ -24,15 +26,20 @@ function clock(c, t, o = {hour:'numeric', minute:'2-digit'}) {
 const day = (c, t) => clock(c, t, {weekday:'long', month:'long', day:'numeric'});
 const lasted = s => s < 90 ? Math.max(1, Math.round(s)) + ' s' : Math.round(s / 60) + ' min';
 
+// where a vehicle is at one moment of a clip, and whether two boxes show the same one
+const at = (k, t) => { const T = k.t; if (t < T[0] - .1 || t > T.at(-1) + .15) return null; let a = 0, b = T.length - 1; while (b - a > 1) { const m = a + b >> 1; T[m] <= t ? a = m : b = m }
+  const f = Math.min(1, Math.max(0, (t - T[a]) / (T[b] - T[a] || 1))); return k.box[a].map((v, i) => v + (k.box[b][i] - v) * f) };
+const same = (p, q) => { const w = Math.min(p[2], q[2]) - Math.max(p[0], q[0]), y = Math.min(p[3], q[3]) - Math.max(p[1], q[1]); return w > 0 && y > 0 && w * y > .5 * (p[2] - p[0]) * (p[3] - p[1]) };
+
 // ---------- streets
-async function streets() {
-  const L = await api('cameras'); document.title = 'LaneWatch';
+async function streets(my) {
+  const L = await api('cameras'); if (my !== turn) return; document.title = 'LaneWatch';
   main.innerHTML = `<div class="top"><div><h1>Streets</h1><p class="soft">${L.length} cameras. Pick one to see its lanes and what blocks them.</p></div><div class="row"><input type="search" id="find" placeholder="Find a street" aria-label="Find a street"><button id="new">Add a camera</button></div></div><form class="edit add" id="add" hidden><div><label>Name<input type="text" id="an" placeholder="Main St at 5th Ave" required></label><label>Video file or stream address<input type="text" id="as" placeholder="C:\\videos\\monday.mp4 or rtsp://..." required></label></div><div><label>People drive on the<select id="ad"><option value="right">right</option><option value="left">left</option></select></label><label>When the file starts, if you know<input type="datetime-local" id="at"></label></div><div class="row"><button class="main">Add</button><button type="button" id="ax">Cancel</button><span class="soft small">Use only cameras you are allowed to record. Reading a file takes about as long as the video.</span></div></form><div class="streets"></div>`;
   $('#new').onclick = () => { $('#add').hidden = false; $('#an').focus() }; $('#ax').onclick = () => $('#add').hidden = true;
   $('#add').onsubmit = async e => { e.preventDefault(); try { await api('add', {name:$('#an').value, source:$('#as').value, drive:$('#ad').value, start:$('#at').value || null, tz:Intl.DateTimeFormat().resolvedOptions().timeZone}); toast('Added. It shows up here in a moment.'); setTimeout(route, 4000) } catch (x) { toast(x.message) } };
   const draw = () => {
     const q = $('#find').value.toLowerCase(), R = L.filter(c => c.name.toLowerCase().includes(q));
-    $('.streets').innerHTML = R.map(c => c.busy ? `<div class="street"><div class="pic busy"><span>${esc(c.state)}</span></div><b>${esc(c.name)}</b><span class="soft small">Just added</span></div>` : `<a class="street" href="#/c/${encodeURIComponent(c.id)}"><div class="pic"><img loading="lazy" alt="" src="/media/empty/${encodeURIComponent(c.id)}">${c.now ? `<span class="flag">${c.now === 1 ? 'Blocked' : c.now + ' blockages'} at last look</span>` : ''}</div><b>${esc(c.name)}</b><span class="soft small">${c.blockages ? c.blockages + (c.blockages === 1 ? ' blockage' : ' blockages') + ' logged' : 'No blockage logged'}${c.regular ? ', regular parking' : ''}</span></a>`).join('') || '<p class="soft">No street by that name.</p>';
+    $('.streets').innerHTML = R.map(c => c.busy ? `<div class="street"><div class="pic busy"><span>${esc(c.state)}</span></div><b>${place(c)}</b><span class="soft small">Just added</span></div>` : `<div class="street"><a class="go" href="#/c/${encodeURIComponent(c.id)}" aria-label="${esc(c.name)}"><div class="pic"><img loading="lazy" alt="" src="/media/empty/${encodeURIComponent(c.id)}">${c.now ? `<span class="flag">${c.now === 1 ? 'Blocked' : c.now + ' blockages'} at last look</span>` : ''}</div></a><b>${place(c)}</b><span class="soft small">${c.blockages ? c.blockages + (c.blockages === 1 ? ' blockage' : ' blockages') + ' logged' : 'No blockage logged'}${c.regular ? ', regular parking' : ''}</span></div>`).join('') || '<p class="soft">No street by that name.</p>';
   };
   $('#find').oninput = draw; draw();
 }
@@ -47,7 +54,7 @@ async function street(id, my) {
   const good = l => l.status === 'ok' || l.status === 'poor';
   const lane = i => c.lanes.find(l => l.id === i);
 
-  main.innerHTML = `<div class="top" style="margin:0"><div><h1>${esc(c.name)}</h1><p class="soft" id="sub"></p></div><div class="row"><button id="fix">Fix lanes</button><select id="save" aria-label="Export"><option value="">Export</option><option value="events">What stood in the road (CSV)</option><option value="passes">Vehicles passed (CSV)</option><option value="hours">Time blocked per hour (CSV)</option></select></div></div>
+  main.innerHTML = `<div class="top" style="margin:0"><div><h1>${place(c)}</h1><p class="soft" id="sub"></p></div><div class="row"><button id="fix">Fix lanes</button><select id="save" aria-label="Export"><option value="">Export</option><option value="events">What stood in the road (CSV)</option><option value="passes">Vehicles passed (CSV)</option><option value="hours">Time blocked per hour (CSV)</option></select></div></div>
   <div class="view"><div><div class="stage" style="aspect-ratio:${c.width}/${c.height}"><video muted playsinline loop autoplay></video><img alt="The road without traffic" hidden><svg viewBox="0 0 ${c.width} ${c.height}" preserveAspectRatio="none"><g id="glanes"></g><g id="gbox"></g><g id="gedit"></g></svg><div class="msg" hidden></div></div>
   <div class="controls" id="ctl"><button id="prev" aria-label="Earlier look">‹</button><button id="play">Pause</button><button id="next" aria-label="Later look">›</button><input type="range" id="scrub" aria-label="Look" min="0"><span id="when"></span></div>
   <div class="key" id="key"></div></div><aside id="side"></aside></div>
@@ -84,13 +91,10 @@ async function street(id, my) {
     G.innerHTML = (S.lanes || hot || S.edit) ? (S.edit?.lanes || c.lanes).map(l => `<polygon class="lane ${hot === l.id || S.edit?.sel === l.id ? 'hot' : on && !on.includes(l.id) || S.edit?.sel != null ? 'dim' : ''}" data-l="${l.id}" points="${pts(l)}" fill="${COLOR[l.type]}" stroke="${COLOR[l.type]}"><title>${esc(l.name || TYPE[l.type])}</title></polygon>`).join('') : '';
   }
   // vehicles over the video
-  const at = (k, t) => { const T = k.t; if (t < T[0] - .1 || t > T.at(-1) + .15) return null; let a = 0, b = T.length - 1; while (b - a > 1) { const m = a + b >> 1; T[m] <= t ? a = m : b = m }
-    const f = Math.min(1, Math.max(0, (t - T[a]) / (T[b] - T[a] || 1))); return k.box[a].map((v, i) => v + (k.box[b][i] - v) * f) };
   const back = b => { const H = S.tr?.H; if (!H) return b; const [a, h, e, d, f, g] = H, D = a * f - h * d, X = (x, y) => [(f * (x - e) - h * (y - g)) / D, (a * (y - g) - d * (x - e)) / D]; return [...X(b[0], b[1]), ...X(b[2], b[3])] };
   function frame() {
     raf = requestAnimationFrame(frame); if (!S.tr || S.edit || !vid.videoWidth) return; const t = vid.currentTime; let h = '';
     const st = S.tr.stops.filter(s => t >= s.a - .2 && t <= s.b + .2).map(s => ({...s, box:back(s.box)}));
-    const same = (p, q) => { const w = Math.min(p[2], q[2]) - Math.max(p[0], q[0]), y = Math.min(p[3], q[3]) - Math.max(p[1], q[1]); return w > 0 && y > 0 && w * y > .5 * (p[2] - p[0]) * (p[3] - p[1]) };
     const R = (b, k) => `<rect class="box ${k}" x="${b[0]}" y="${b[1]}" width="${Math.max(0, b[2] - b[0])}" height="${Math.max(0, b[3] - b[1])}" rx="1.5"/>`;
     for (const k of S.tr.tracks) { const b = at(k, t); if (b && !st.some(s => same(b, s.box))) h += R(b, '') }
     for (const s of st) h += R(s.box, s.verdict);
@@ -106,7 +110,11 @@ async function street(id, my) {
     for (const x of document.querySelectorAll('#tls .cur')) x.style.left = pos(l.t + t0) + '%';
     try { const r = cache[l.key] ??= await api('tracks/' + id + '/' + l.key); if (S.look === l) { S.tr = r; B.setAttribute('transform', `scale(${c.width / r.size[0]} ${c.height / r.size[1]})`); lanes() } } catch {}
   }
-  vid.onerror = () => { if (vid.src && !S.edit) { msg.hidden = false; msg.textContent = 'This recording is no longer kept. The log entry and one still picture remain.'; } };
+  vid.onerror = async () => {                // is the recording gone, or does the page's program not answer?
+    if (!vid.src || S.edit) return; const l = S.look, r = await fetch(media(l.key), {method:'HEAD'}).catch(() => null); if (S.look !== l || my !== turn) return; msg.hidden = false;
+    if (r?.status === 404) return msg.textContent = 'This recording is no longer kept. The log entry and one still picture remain.';
+    msg.textContent = r ? "This recording can't be played." : "LaneWatch isn't running right now. The recording is still there and loads by itself once LaneWatch is back."; if (!r) setTimeout(() => { if (S.look === l && my === turn && !S.edit) show(l) }, 4000);
+  };
 
   const perhaps = e => group(e) === 'maybe';
   const answered = e => e.why.startsWith('you said that parking') ? (e.verdict === 'allowed' ? 'allowed' : 'blocked') : null;
@@ -213,6 +221,88 @@ async function street(id, my) {
     if (S.edit || document.hidden) return; try { const n = await api('camera/' + id); if (n.looks.at(-1).key === c.looks.at(-1).key) return; const at_end = S.look === seg().ok.at(-1) && S.seg === segs.length - 1 && !S.ev; fresh(n); if (at_end) { S.seg = segs.length - 1; timelines(); side(); show(seg().ok.at(-1)) } } catch {} }, 30000);
 }
 
+// ---------- live: Seattle cameras that play without a break, and the newest clip of every London camera
+const JUDGED = {blocking:'Blocked', regular:'Regularly parked', unsure:"Can't tell", waiting:'Waiting', bus_stop:'Bus at its stop', allowed:'In its place'};
+const VEHICLE = {car:'Car', van:'Van', truck:'Truck', bus:'Bus', motorcycle:'Motorcycle', bicycle:'Bicycle'};
+const ago = t => { const m = Math.round((Date.now() / 1000 - t) / 60); return m < 1 ? 'just now' : m < 90 ? m + ' min ago' : Math.round(m / 60) + ' hours ago' };
+const OFF = {offline:'This camera is off right now', frozen:'The picture is frozen', corrupt:"This clip can't be read", missing:'No clip from this camera right now'};
+async function live(one, my) {
+  const V = await api('streams'), L = (await api('cameras')).filter(c => c.place === 'London' && !c.busy); if (my !== turn) return; if (one && ![...V, ...L].some(c => c.id === one)) throw Error('There is no such camera.');
+  document.title = 'Live · LaneWatch'; const T = new Map(), S = {cams:{}, only:false, lanes:store.get('lanes', true)}; let raf, timer, io, off = false;
+  stop = () => { off = true; cancelAnimationFrame(raf); clearTimeout(timer); io?.disconnect(); clearTimeout(pull.t); for (const t of T.values()) if (t.vid) { t.vid.removeAttribute('src'); t.vid.load() } };
+  const flow = V.find(c => c.id === one), tile = c => V.includes(c) ? `<div class="stage" style="aspect-ratio:352/${one ? 230 : 198}"><canvas style="background:url(/media/road/${encodeURIComponent(c.id)}) center/100% 100%"></canvas><svg viewBox="0 0 704 396" preserveAspectRatio="none"><g class="gl"></g><g class="gb"></g></svg><span class="flag" hidden></span></div>` : `<div class="stage" style="aspect-ratio:352/288"><video muted playsinline loop poster="/media/empty/${encodeURIComponent(c.id)}"></video><svg viewBox="0 0 352 288" preserveAspectRatio="none"><g class="gl"></g><g class="gb"></g></svg><span class="flag" hidden></span></div>`;
+  const about = flow ? 'Live video. It runs a few seconds late, because the system checks it on the way.' : 'Each camera sends about 10 seconds of video roughly every 5 minutes. You see the newest clip in a loop, with what the system found in it.';
+  if (one) { const c = flow || L.find(c => c.id === one); document.title = c.name + ' · Live · LaneWatch';
+    main.innerHTML = `<div class="top" style="margin:0"><div><h1>${place(c)}</h1><p class="soft">${about}</p></div><div class="row"><a class="btn" href="#/live">All live cameras</a>${flow ? '' : `<a class="btn" href="#/c/${encodeURIComponent(one)}">Open the log</a>`}</div></div><div class="view"><div class="cam" data-id="${esc(one)}">${tile(c)}<div class="controls"><button id="play">Pause</button><button id="tg"></button><span class="soft when">${flow ? 'Connecting' : 'Getting the newest clip'}</span></div><div class="key" id="key"></div></div><aside><h2>Standing in the road</h2><div class="list" id="found"></div></aside></div>${foot(c)}`;
+    const name = () => $('#tg').textContent = S.lanes ? 'Hide lanes' : 'Show lanes'; name(); $('#tg').onclick = () => { S.lanes = !S.lanes; store.set('lanes', S.lanes); name(); draw(T.get(one)) };
+    $('#play').hidden = !!flow; $('#play').onclick = () => { const v = T.get(one).vid; v.paused ? v.play().catch(() => {}) : v.pause(); $('#play').textContent = v.paused ? 'Play' : 'Pause' };
+  } else {
+    main.innerHTML = `<div class="top"><div><h1>Live</h1><p class="soft" id="note" role="status">Starting</p></div><div class="row"><input type="search" id="find" placeholder="Find a street" aria-label="Find a street"><button id="only" aria-pressed="false">Blocked now</button></div></div>${V.length ? `<section><h2>Seattle, continuous</h2><p class="soft gap">Live video with detection. It runs a few seconds late, because the system checks it on the way.</p><div class="streets wide">${V.map(card).join('')}</div></section>` : ''}<section><h2>London, newest clips</h2><p class="soft gap" style="max-width:80ch">${about}</p><div class="streets">${L.map(card).join('')}</div></section><p class="soft" id="none" hidden></p>${foot(L[0] || {})}`;
+    $('#find').oninput = sift; $('#only').onclick = () => { S.only = !S.only; $('#only').classList.toggle('on', S.only); $('#only').setAttribute('aria-pressed', S.only); sift() };
+  }
+  function card(c) { return `<div class="street cam" data-id="${esc(c.id)}"><a class="go" href="#/live/${encodeURIComponent(c.id)}" aria-label="${esc(c.name)}">${tile(c)}</a><b>${place(c)}</b><span class="soft small when">${V.includes(c) ? 'Connecting' : 'Getting the newest clip'}</span></div>` }
+  function foot(c) { return `<p class="foot">Red is judged blocked, dashed can't be told, yellow is waiting, blue is in its place, orange is regularly parked, thin white is moving. One short clip often can't show whether a vehicle is waiting or parked, and the system makes mistakes. The three streets with recorded US video are only under Streets. What you see here isn't saved or added to the log. ${esc(one ? c.credit || '' : [V[0]?.credit, c.credit].filter(Boolean).join('. '))}</p>` }
+  const blocked = i => S.cams[i]?.stands?.blocking || T.get(i)?.stands?.filter(s => s.verdict === 'blocking').length || 0;
+  function sift() { const q = $('#find').value.toLowerCase(); let n = 0; for (const c of [...V, ...L]) { const h = !c.name.toLowerCase().includes(q) || S.only && !blocked(c.id); T.get(c.id).el.hidden = h; n += !h } for (const s of document.querySelectorAll('#main section')) s.hidden = !s.querySelector('.cam:not([hidden])'); $('#none').hidden = !!n; $('#none').textContent = S.only ? 'No camera shows a blocked lane right now.' : 'No street by that name.' }
+  io = new IntersectionObserver(E => { let more = false; for (const e of E) { const t = T.get(e.target.dataset.id); t.on = e.isIntersecting; more ||= t.on; if (!t.vid) { if (!t.on) { t.buf = []; t.zero = null } } else if (t.on) fill(t); else t.vid.pause() } if (more) { clearTimeout(timer); timer = setTimeout(poll, 250) } }, {rootMargin:'120px'});
+  for (const el of document.querySelectorAll('.cam')) { const t = {id:el.dataset.id, el, vid:$('video', el), gl:$('.gl', el), gb:$('.gb', el), on:false}; T.set(t.id, t); io.observe(el); if (!t.vid) { Object.assign(t, {can:$('canvas', el), n:0, buf:[], zero:null, stands:[]}); continue } t.vid.onerror = () => { if (t.vid.getAttribute('src')) { t.key = t.r = null; t.gl.innerHTML = t.gb.innerHTML = t.last = '' } } }
+  function draw(t) {
+    const r = t.r; t.gl.innerHTML = r && S.lanes ? r.lanes.map(l => `<polygon class="lane" points="${l.points.map(p => p.join()).join(' ')}" fill="${COLOR[l.type]}" stroke="${COLOR[l.type]}"><title>${esc(l.name)}</title></polygon>`).join('') : '';
+    if (r) $('svg', t.el).setAttribute('viewBox', `0 0 ${r.size[0]} ${r.size[1]}`);
+    if (!one) return; const has = r ? [...new Set(r.lanes.map(l => l.type))] : []; $('#key').innerHTML = has.map(k => `<span><i style="border-color:${COLOR[k]};background:${COLOR[k]}55"></i>${TYPE[k]}</span>`).join('');
+    const order = Object.keys(JUDGED), lane = i => r.lanes.find(l => l.id === i)?.name || ''; $('#found').innerHTML = !r ? '<p class="empty">Not checked yet.</p>' : !r.lined && !OFF[r.status] ? "<p class=\"empty\">The picture can't be lined up with this camera's lanes, because it is turned or too dark. Vehicles are marked, but not judged.</p>" : r.stops.slice().sort((a, b) => order.indexOf(a.verdict) - order.indexOf(b.verdict)).map(s => `<div class="ev still"><i class="mark ${s.verdict}"></i><span><b>${JUDGED[s.verdict]}: ${VEHICLE[s.type] || s.type}, ${esc(s.lanes.map(lane).filter(Boolean).join(' and ') || lane(s.lane))}</b><span class="soft small">${esc(cap(s.why))}${s.since ? `. There for ${lasted(Date.now() / 1000 - s.since)}` : ''}</span></span></div>`).join('') || `<p class="empty">Nothing stands in a lane ${flow ? 'right now' : 'in this clip'}.</p>`;
+  }
+  // continuous cameras: about a second of pictures at a time, played from a short buffer so that the picture doesn't stutter
+  async function pull() {
+    clearTimeout(pull.t); if (off) return; const Q = [...T.values()].filter(t => t.can && t.on && !t.el.hidden);
+    if (Q.length && !document.hidden) try {
+      const x = await api('stream/' + Q.map(t => t.id + ':' + t.n).join()); if (off) return;
+      for (const t of Q) { const r = x[t.id]; if (!r) continue; const key = JSON.stringify([r.lanes, r.size]);
+        if (r.size && key !== t.shape) { t.shape = key; t.r = {...r, stops:t.stands, status:'ok'}; t.can.width = r.size[0]; t.can.height = r.size[1]; if (one) t.can.parentNode.style.aspectRatio = r.size.join('/'); draw(t) }
+        for (const b of r.batches) { if (b.n <= t.n) continue; t.n = b.n; for (const f of b.frames) t.buf.push({...f, stands:b.stands}) }
+        t.info = r.note || (!r.lined ? 'Live, but this camera is turned, so no lanes' : 'Live' + (r.sure ? '' : ', lanes may be off')); if (!t.buf.length && t.zero === null && r.note) $('.when', t.el).textContent = r.note + (t.drawn ? '' : '. This is an old still picture') }
+    } catch {}
+    if (!off) pull.t = setTimeout(pull, 400);
+  }
+  function play(t, now) {
+    const B = t.buf; if (!B.length) { t.zero = null; return }
+    if (t.zero === null) { if (B.at(-1).t - B[0].t < 2.5) return; t.zero = now / 1000 - B[0].t }
+    if (B.at(-1).t - (now / 1000 - t.zero) > 14) t.zero = now / 1000 - B.at(-1).t + 5;            // too far behind: jump ahead
+    let f; while (B.length && B[0].t <= now / 1000 - t.zero) f = B.shift(); if (!f || t.decoding) return; t.decoding = true;
+    const im = new Image(); im.onload = () => { t.decoding = false; if (off) return; t.drawn = true; t.can.getContext('2d').drawImage(im, 0, 0, t.can.width, t.can.height);
+      t.gb.innerHTML = f.b.filter(b => !f.stands.some(s => same(b, s.box))).map(b => rect(b, '')).join('') + f.stands.map(s => rect(s.box, s.verdict)).join('');
+      if (f.stands !== t.stands) { t.stands = f.stands; if (t.r) t.r.stops = f.stands; told(t) } else if (t.info !== t.said) told(t) }; im.onerror = () => t.decoding = false; im.src = 'data:image/jpeg;base64,' + f.j;
+  }
+  const rect = (b, k) => `<rect class="box ${k}" x="${b[0]}" y="${b[1]}" width="${Math.max(0, b[2] - b[0])}" height="${Math.max(0, b[3] - b[1])}" rx="1.5"/>`;
+  function told(t) { const n = {}, f = $('.flag', t.el); for (const s of t.stands) n[s.verdict] = (n[s.verdict] || 0) + 1; t.said = t.info; $('.when', t.el).textContent = t.info + (one || !tally(n) ? '' : ', ' + tally(n)); f.hidden = !n.blocking; f.textContent = n.blocking === 1 ? 'Blocked' : n.blocking + ' blockages'; if (one) draw(t) }
+  const tally = n => Object.entries(n).filter(([k]) => k !== 'blocking').sort((a, b) => Object.keys(JUDGED).indexOf(a[0]) - Object.keys(JUDGED).indexOf(b[0])).slice(0, 2).map(([k, v]) => v + ' ' + ({regular:'regularly parked', unsure:'unclear', waiting:'waiting', bus_stop:'at a bus stop', allowed:'in place'})[k]).join(', ');
+  async function fill(t) {                       // put the newest clip and its boxes on a tile
+    const s = S.cams[t.id]; if (!s) return; const w = $('.when', t.el), f = $('.flag', t.el), n = s.stands || {};
+    const more = tally(n); w.textContent = OFF[s.status] || `Filmed ${ago(s.t)}` + (!s.ready ? ', not checked yet' : !s.lined ? ', camera turned or too dark for lanes' : more && !one ? ', ' + more : '');
+    f.hidden = !n.blocking; f.textContent = n.blocking === 1 ? 'Blocked' : n.blocking + ' blockages';
+    if (!t.on || !s.key) return;
+    if (t.key !== s.key) { t.key = s.key; t.r = null; t.gb.innerHTML = t.last = ''; draw(t); t.vid.src = `/media/live/${t.id}/${s.key}.mp4` }
+    if (t.vid.paused && !(one && $('#play').textContent === 'Play')) t.vid.play().catch(() => {});
+    if (s.ready && !t.r && t.asking !== s.key) { const k = t.asking = s.key; try { const r = await api(`live/${t.id}/${k}`); if (t.key === k) { t.r = r; draw(t) } } catch {} finally { t.asking = null } }
+  }
+  async function poll() {
+    clearTimeout(timer); if (off) return;
+    if (!document.hidden) try {
+      const see = [...T.values()].filter(t => t.on && !t.el.hidden).map(t => t.id), x = await api('live?see=' + see.join()); if (off) return; S.cams = x.cams;
+      if (!one) { const C = Object.values(S.cams), done = C.filter(s => s.ready).length, b = [...V, ...L].filter(c => blocked(c.id)).length; $('#note').textContent = x.note ? x.note + '. This can take a minute.' : done < L.length ? `${done} of ${L.length} London cameras checked so far. The ones on screen go first.` : `All ${L.length} London cameras checked.`; $('#only').textContent = `Blocked now (${b})`; if (S.only) sift() }
+      else if (x.note) $('.when').textContent = x.note + '. This can take a minute.';
+      for (const t of T.values()) if (!t.vid) { if (x.note && !t.stands.length && !t.info) $('.when', t.el).textContent = x.note } else if (!(one && x.note && !S.cams[one])) fill(t);
+    } catch (e) { const w = one ? $('.when') : $('#note'); if (w && !off) w.textContent = "LaneWatch doesn't answer. Is it still running?" }
+    clearTimeout(timer); if (!off) timer = setTimeout(poll, 3000);
+  }
+  let tick = 0; (function frame(now) { raf = requestAnimationFrame(frame); if (tick++ % 3) return; for (const t of T.values()) if (t.can && t.on) play(t, now ?? performance.now());       // boxes follow the video about 20 times a second
+    for (const t of T.values()) { if (!t.vid || !t.on || !t.r || t.el.hidden) continue; const s = t.vid.currentTime; let h = '';
+      const st = t.r.stops.filter(x => s >= x.a - .2 && s <= x.b + .2); const R = rect;
+      for (const k of t.r.tracks) { const b = at(k, s); if (b && !st.some(x => same(b, x.box))) h += R(b, '') } for (const x of st) h += R(x.box, x.verdict);
+      if (h !== t.last) t.gb.innerHTML = t.last = h } })();
+  poll(); pull();
+}
+
 // ---------- before and after
 async function compare(my) {
   document.title = 'Before and after · LaneWatch'; const L = (await api('cameras')).filter(c => c.clock !== false); if (my !== turn) return; const cams = {}, get = async i => cams[i] ??= await api('camera/' + i);
@@ -244,7 +334,7 @@ async function compare(my) {
 }
 
 async function route() {
-  stop(); stop = () => {}; const my = ++turn, h = decodeURIComponent(location.hash.slice(2)); $('#nav-compare').classList.toggle('on', h === 'compare'); $('#nav-streets').classList.toggle('on', h !== 'compare'); scrollTo(0, 0);
-  try { if (h === 'compare') await compare(my); else if (h.startsWith('c/')) await street(h.slice(2), my); else await streets() } catch (e) { main.innerHTML = `<h1>That didn't work</h1><p class="soft">${esc(e.message)}</p>` }
+  stop(); stop = () => {}; const my = ++turn, h = decodeURIComponent(location.hash.slice(2)); $('#nav-compare').classList.toggle('on', h === 'compare'); const lv = h === 'live' || h.startsWith('live/'); $('#nav-live').classList.toggle('on', lv); $('#nav-streets').classList.toggle('on', h !== 'compare' && !lv); scrollTo(0, 0);
+  try { if (h === 'compare') await compare(my); else if (lv) await live(h.slice(5), my); else if (h.startsWith('c/')) await street(h.slice(2), my); else await streets(my) } catch (e) { main.innerHTML = `<h1>That didn't work</h1><p class="soft">${esc(e.message)}</p>` }
 }
 addEventListener('hashchange', route); route();

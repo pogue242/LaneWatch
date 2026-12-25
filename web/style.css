@@ -23,7 +23,7 @@ select,input[type=text],input[type=search],input[type=datetime-local]{background
 /* streets */
 .top{display:flex;gap:16px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
 .streets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px 18px}
-.street{color:inherit;text-decoration:none;display:block}.street .pic{border-radius:8px;overflow:hidden;background:var(--road);aspect-ratio:352/250;position:relative}
+.street{display:block}.street .go{display:block;color:inherit;text-decoration:none;border-radius:8px}.map{color:inherit;text-decoration:underline 1px var(--line);text-underline-offset:3px}.map:hover,.map:focus-visible{text-decoration-color:currentColor}.street .pic{border-radius:8px;overflow:hidden;background:var(--road);aspect-ratio:352/250;position:relative}
 .street img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .3s}.street:hover img{transform:scale(1.03)}
 .street b{display:block;font-weight:600;margin-top:8px;line-height:1.25}
 .flag{position:absolute;left:8px;bottom:8px;background:#d32f1e;color:#fff;border-radius:4px;padding:4px 8px 2px;font-size:14px;font-weight:600}
@@ -77,3 +77,18 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;mar
 .oth { margin-top: 20px; border-collapse: collapse; width: 100%; max-width: 640px }
 .oth th { text-align: left; font-weight: 400; color: var(--soft) }
 .oth td, .oth th { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line, #ddd) }
+/* live */
+.street .stage img, .street .stage video { transform: none }
+.cam .flag { line-height: 1.4 }
+.street .lane { pointer-events: none }
+.ev.still { cursor: default; grid-template-columns: 14px 1fr }
+.mark { width: 14px; height: 14px; margin-top: 3px; border: 2px solid var(--soft); border-radius: 2px }
+.mark.blocking { border-color: #ff3b26; background: #ff3b26 }
+.mark.unsure { border-style: dashed }
+.mark.waiting { border-color: #d9b310; background: #f4d03f }
+.mark.bus_stop, .mark.allowed { border-color: #3f9fd6; background: #7fd0ff }
+.mark.regular { border-color: #c98a00; background: #f0b429 }
+@media (max-width: 480px) { header { gap: 16px } nav { gap: 14px } }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.gap { margin: 2px 0 14px } #main section + section, .foot { margin-top: 36px }
+.streets.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)) }

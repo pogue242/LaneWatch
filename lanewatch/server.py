@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 from zoneinfo import ZoneInfo
-from . import events, stats, store, lanes as L
+from . import events, live, stats, store, stream, lanes as L
 from .background import main_view
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,14 +87,7 @@ def tracks(i, key):
     """Boxes to draw over a clip, with what the system decided about each vehicle."""
     p = ROOT / f"data/tracks/{i}/{key}.json"; r = json.loads(p.read_text()); C = main_view(i)[1].get(key, {}); d = store.db()
     S = [dict(a=s["a"], b=s["b"], box=json.loads(s["box"]), verdict=s["verdict"], event=s["event"]) for s in d.execute("select * from stops where camera=? and key=?", (i, key))]
-    T = []; import cv2, numpy as np
-    from .events import warp
-    ln, _ = store.lanes_for(i); W, H_ = r.get("size", (352, 288)); road = cv2.dilate((L.raster(ln, (H_, W)) > 0).astype("uint8"), np.ones((5, 5)))
-    for k in r.get("tracks", []):
-        if k["score"] < .35: continue
-        q = warp(np.array(k["box"]), C.get("H")); x = np.clip((q[:, 0] + q[:, 2]) / 2, 0, W - 1).astype(int); y = np.clip(q[:, 3] - .15 * (q[:, 3] - q[:, 1]), 0, H_ - 1).astype(int)
-        if road[y, x].mean() < .3: continue                       # not on the road
-        n = max(1, len(k["t"]) // (900 if r.get("long") else 80)); T.append(dict(type=k["type"], t=k["t"][::n], box=k["box"][::n]))
+    T = live.boxes(r, store.lanes_for(i)[0], C.get("H"))
     return dict(size=r.get("size"), H=C.get("H"), seconds=r.get("seconds"), tracks=T, stops=S)
 
 
@@ -174,6 +167,11 @@ class Web(BaseHTTPRequestHandler):
         except Exception as e: s.send(dict(error=f"{type(e).__name__}: {e}"), code=500)
 
     def media(s, P):
+        if P[0] == "live":
+            if len(P) != 3 or not SAFE.match(P[1]) or ".." in P[1] or not re.match(r"^\d+\.mp4$", P[2]): return s.send(dict(error="bad address"), code=400)
+            return s.file(live.DIR / P[1] / P[2])
+        if P[0] == "road":
+            x = next((x for x in stream.listed() if x["id"] == P[1]), None); return s.file(stream.DIR / f"{x['file']}.png") if x else s.send(dict(error="bad address"), code=400)
         kind, i = P[0], P[1]; key = "/".join(P[2:]).rsplit(".", 1)[0]
         if not SAFE.match(i) or ".." in i or key and not KEY.match(key): return s.send(dict(error="bad address"), code=400)
         if kind == "empty": return s.file(ROOT / f"data/views/{i}/{main_view(i)[0]}.png")
@@ -182,8 +180,16 @@ class Web(BaseHTTPRequestHandler):
 
     def api(s, P, q):
         if P[0] == "cameras": return s.send(overview())
+        if P[0] == "live" and len(P) == 1: return s.send(live.look([x for x in q.get("see", "").split(",") if SAFE.match(x)][:60]))
+        if P[0] == "streams": return s.send([dict(id=x["id"], name=x["name"], place=x.get("place", "Seattle"), lat=x.get("lat"), lon=x.get("lon"), credit=x.get("credit", "Video: Seattle Department of Transportation")) for x in stream.listed()])
+        if P[0] == "stream":
+            if len(P) != 2 or not re.match(r"^[a-z0-9_]+:\d+(,[a-z0-9_]+:\d+)*$", P[1]): return s.send(dict(error="bad address"), code=400)
+            return s.send(live.stream(P[1]))
         if P[1] not in cams(): raise KeyError(P[1])
         if P[0] == "camera": return s.send(camera(P[1]))
+        if P[0] == "live":                           # what was found in the newest clip
+            if len(P) != 3 or not re.match(r"^\d+$", P[2]): return s.send(dict(error="bad address"), code=400)
+            r = live.read(live.DIR / P[1] / f"{P[2]}.json", None); return s.send(r) if r else s.send(dict(error="There is a newer clip."), code=404)
         if P[0] == "tracks":
             k = "/".join(P[2:])
             if not KEY.match(k): return s.send(dict(error="bad address"), code=400)
