@@ -4,7 +4,7 @@ LaneWatch watches a street camera and logs what blocks each lane: which lane, wh
 
 ## Set up a new copy
 
-You need Python 3.14, Git and about 5 GB of space. An NVIDIA card with 4 GB is enough. On the original computer this is already done.
+You need Python 3.14, Git and about 30 GB of free space, because the repository holds all the footage. An NVIDIA card with 4 GB is enough. On the original computer this is already done.
 
 ```powershell
 python -m venv .venv
@@ -22,13 +22,13 @@ python -m venv .venv
 .venv\Scripts\python.exe tools\setup.py
 ```
 
-The last one unpacks the log and the vehicle tracks and downloads two public models, about 1 GB. Check that it works:
+The last one unpacks the log and the vehicle tracks, puts the long videos back together and downloads two public models, about 1 GB. Check that it works:
 
 ```powershell
 .venv\Scripts\python.exe tests\test_parking_rule.py
 ```
 
-It should print `ok`. Most video isn't included, so older entries in the log have no clip to play.
+It should print `ok`. What footage is included, and what else to download, is in [footage/README.md](footage/README.md).
 
 To continue the project with a Claude agent, use [PROMPT.md](PROMPT.md).
 
@@ -146,14 +146,14 @@ How much of a lane is left free isn't scored, because nearly every label had the
 
 ## Privacy
 
-It doesn't read plates or faces and doesn't follow anyone from one street to another. People on foot leave no record. In continuous video, people are blurred in the copy that is kept. Clips are deleted after 14 days, or 30 days if a blockage or an open question depends on them. The short clips that were labeled by eye are kept for checking and are part of this repository.
+It doesn't read plates or faces and doesn't follow anyone from one street to another. People on foot leave no record. In continuous video, people are blurred in the copy that is kept. Clips are deleted after 14 days, or 30 days if a blockage or an open question depends on them. The footage in this repository is the exception: it is kept for training and checking, so keep the repository private.
 
 ## Licenses
 
 | What | Source | Terms |
 |---|---|---|
 | London clips and pictures | Transport for London | Powered by TfL Open Data. Contains OS data © Crown copyright and database rights |
-| New York pictures | WSBJ.com 24 hour street webcam, Internet Archive | CC BY-NC-SA 4.0, non-commercial |
+| New York video and pictures | WSBJ.com 24 hour street webcam, Internet Archive | CC BY-NC-SA 4.0, non-commercial |
 | Street Scene | Mitsubishi Electric Research Laboratories | CC BY-SA 4.0 |
 | Vehicle detector | D-FINE | Apache 2.0 |
 | Road marking model | Mask2Former, trained on Mapillary Vistas | Weights are for research and non-commercial use |

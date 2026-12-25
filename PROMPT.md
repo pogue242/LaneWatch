@@ -18,10 +18,9 @@ A lot works already, but it isn't good enough at its main job yet. Your task is 
 ## Set it up
 Follow "Set up a new copy" in the README. Then run the test and open the page before you change anything.
 
-Not in this repository, because it's too big: about 6 GB of London clips, 2 GB of Street Scene video and 9 GB of New York video. The clips that were labeled by eye are here, and so are the vehicle tracks of all clips. If you work on the original computer, the full set is still in its LaneWatch folder. Otherwise:
-- **London:** `python -m lanewatch.record` records new clips. They can't be downloaded later, so start it early.
-- **Street Scene:** `tools/street_scene.py` fetches it (CC BY-SA 4.0).
-- **New York (Astoria webcam):** Internet Archive, https://archive.org/details/july-23-2022-24-hour-webcam-stream-astoria-queens-nyc (CC BY-NC-SA 4.0). Put the files in `data/continuous/astoria_ia/`. The January 14, 2023 file used here was an incomplete download. `tools/astoria.py` has the code that reads it.
+The footage is in this repository. `footage/README.md` says what is there, which labels go with it, and what else to download. Everything LaneWatch was scored on is included: the London clips in `data/clips`, one folder per camera, and the long videos in `footage/`, one folder of parts per video. Setup joins the parts again.
+
+All of it has been used, so get new footage for the final test. Start `python -m lanewatch.record` early if you want new London clips, because old ones can't be downloaded later.
 
 ## Where it stands
 All labels were made by AI agents. No person has checked them.
@@ -49,10 +48,19 @@ Full printouts are in `results/`.
 6. **Test once on streets nobody has used,** labeled before the system runs on them. Include real blockages this time: the 40 streets had no certain one.
 7. **Update the README** with the new numbers, good or bad.
 
+## Get the best footage for the job
+Don't stop at the footage in this repository. **Find, download and use whatever footage helps this project most,** and combine it with any existing vision models that help. You choose, without asking about each one.
+- Start with the list in `footage/README.md`. The full-quality New York videos and the SLICE cameras are the best first picks. Then search for more: public street webcams, traffic camera archives and research sets.
+- Prefer fixed cameras, hours without breaks, a clear view of the lanes, and streets where vehicles really do block bike, bus and travel lanes. Aim for many different streets, not many hours of one.
+- Look at sampled pictures before you download a whole set. Drop footage that adds nothing new.
+- Read the terms first and only use footage that allows it. Don't create accounts, sign in, or get around a site's checks. If something good needs an account or money, tell the user.
+- Put some streets aside as the final test before you train on anything, and don't look at the system's results on them until the end.
+- Keep downloads in `data/continuous/`, outside Git, because this repository is close to GitHub's recommended size. Add each source to `footage/README.md` with its link, license and what it was used for.
+
 ## Existing models worth using
 In use now: D-FINE small (Objects365) for vehicles, Mask2Former Swin-L (Mapillary Vistas) for road markings and surfaces, and a small lane network trained here (`models/lanenet2_all.pt`).
 
-Worth trying. Look up the current version, license and memory use of each before you pick one:
+Use any existing model that makes the result better, alone or together. These are worth trying first. Look up the current version, license and memory use of each, and compare on the labels here before you switch:
 - **SAM 2 or SAM 3:** outlines, and following one object through a video. Good for drafting labels and for vehicles that get partly hidden. SAM 3 also takes a text prompt.
 - **Grounding DINO or OWLv2:** finds things by name, such as "dumpster" or "traffic cone". Good for drafting labels of rare objects.
 - **RF-DETR, a larger D-FINE, or YOLO:** a stronger detector, or one fine-tuned on the labels here. Ultralytics YOLO is AGPL.

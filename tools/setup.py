@@ -1,6 +1,6 @@
 """After cloning: put the packed data back in its place and fetch the two public models.
   python tools/setup.py            everything
-  python tools/setup.py data       only the data
+  python tools/setup.py data       only the data and videos
 Files that are already there are left alone."""
 import lzma, sys, tarfile
 from collections import defaultdict
@@ -35,6 +35,11 @@ def data():
     print(len(V), "camera views ready for training")
 
 
+def videos():
+    import footage
+    for d in sorted(p.parent for p in footage.F.glob("*/*/parts.json")): print(footage.join(d), flush=True)
+
+
 def models():
     from huggingface_hub import snapshot_download
     for n, r in MODELS: print(snapshot_download(n, revision=r, cache_dir=str(R / "models/hf"), allow_patterns=["*.json", "*.safetensors"]))
@@ -45,5 +50,5 @@ def models():
 
 
 if __name__ == "__main__":
-    data()
+    data(); videos()
     if "data" not in sys.argv: models()
