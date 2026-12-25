@@ -70,10 +70,37 @@ def test_stop_line():
     assert says(stay(5000, 60, lane=2, cover=.5)) == "unsure"
 
 
+def test_shared():
+    """A narrow road that both directions share: room to squeeze past a parked pickup doesn't make it allowed."""
+    f = lambda **k: E.verdict(type("C", (), dict(type="car", p=[0] * 6))(), {1: "travel"}, 1, {1: (.6, .5)}, {1: .5}, 400, dict(dict(strip=False, found=True, doubt=False, ahead=0, behind=0, beside=0, passed=5, flow=5, around=0, single=False, small=False, room=3.2, still_share=0, moved_before=True, moved_after=False), **k), 0, 0, True)[0]
+    assert f(shared=False) == "allowed" and f(shared=True) == "blocking"
+
+
 def test_strip():
     """A strip where vehicles keep standing, of unknown use, beside a bike lane."""
     L = [dict(lane(1, "travel", 100), by="traffic", conf=.3), lane(2, "bike", 180), lane(3, "travel", 260)]; st = E.Street(L, (396, 704)); f = lambda box, kind: [x["verdict"] for x in E.judge([E.Car(k, st) for k in [car(1, 100, 700, box, come=200, go=200, kind=kind)]], st, 900, True)]
     assert f([102, 200, 172, 260], "car") == ["unsure"] and f([110, 200, 250, 330], "truck") == ["blocking"]
 
 
-if __name__ == "__main__": test(); test_cut_off(); test_stop_line(); test_strip(); print("ok")
+def test_green():
+    """Cars that wait at a light while the lane beside them drives (Los Angeles), against a car that really blocks the lane."""
+    from lanewatch.store import green
+    kind = {2: "bike", 3: "travel"}
+    def stay(a, b, lane=3, key="x", verdict="waiting", end=True): return dict(first=a, last=b, key=key, long=True, verdict=verdict, lanes=[lane], end_seen=end, best=dict(type="car", facts={}))
+    def says(e, others, watched=3600): green(others + [e], kind, watched); return e["verdict"]
+    queue = lambda b: [stay(b - 60, b - 3), stay(b - 50, b + 4), stay(b - 40, b + 6)]
+    assert says(stay(100, 180, verdict="blocking"), queue(180)) == "unsure"                     # left with the others
+    assert says(stay(100, 180, verdict="blocking"), queue(140)) == "blocking"                   # the others left, it stood on
+    assert says(stay(100, 180, verdict="blocking"), queue(180)[:1]) == "blocking"               # one other can be chance
+    assert says(stay(100, 180, 2, verdict="blocking"), queue(180)) == "blocking"                # in the bike lane
+    assert says(stay(100, 600, verdict="blocking"), queue(600)) == "blocking"                   # far longer than any light
+    assert says(stay(100, 180, key="y", verdict="blocking"), queue(180)) == "blocking"          # another recording
+    rounds = [s for t in range(200, 1200, 120) for s in queue(t)]
+    assert says(stay(100, 160, verdict="blocking"), rounds, 1200) == "unsure"                   # a light every two minutes
+    assert says(stay(100, 420, verdict="blocking"), rounds, 1200) == "blocking"
+    assert says(stay(100, 200, verdict="unsure"), rounds, 1200) == "waiting"                    # left at green with the others
+    assert says(stay(100, 200, end=False, verdict="unsure"), rounds, 1200) == "unsure"          # nobody saw it leave
+    assert says(stay(100, 160, verdict="blocking"), rounds[:6], 1200) == "blocking"             # two waves don't make a light
+
+
+if __name__ == "__main__": test(); test_cut_off(); test_stop_line(); test_strip(); test_green(); test_shared(); print("ok")

@@ -103,7 +103,7 @@ Labeled first, scored once.
 - **Montréal:** it noticed the pickup with the snow plow across the bike lane, but said "can't tell".
 - It said "can't tell" for 393 of the 609 stays of 20 seconds or more that it logged.
 
-The full list is in `results/new_videos.txt`.
+The full list is in `results/new_videos.txt`. The mistakes were fixed afterwards, see the next section. A new clean test hasn't been done since.
 
 **13 US street photos** (lanes only, December 25)
 
@@ -134,6 +134,17 @@ None of these streets had a vehicle that was certain to be blocking, so they can
 
 These numbers show what changed. Expect less on a new street.
 
+**The 17 hours of video from the failed test, after fixing what went wrong there**
+
+| | In the test | After the fixes |
+|---|---|---|
+| Blockages found | 0 of 7 | 5 of 7 (4 of them cones, all 5 at the staged site in Indiana) |
+| False alarms | 84 | 1 |
+| "Can't tell", of the logged stays of 20 seconds or more | 393 of 609 | 117 of 633 |
+| Lanes with the right place and type | 44 of 70 | 45 of 70 |
+
+Vehicles that drive off together at a light now count as waiting. Roads without lines get one lane along the way most cars take. The other videos on this page gave the same results as before.
+
 **14 hours of New York video** (one street with a curbside bike lane, two camera angles, 12 blockages of 20 seconds or more)
 
 | | Blockages found | Logged blockages that were right |
@@ -156,7 +167,7 @@ How much of a lane is left free isn't scored, because nearly every label had the
 - **Things that aren't vehicles.** Cones, barrels, dumpsters, trash cans, carts and boxes are detected in continuous video only. Trash bags aren't. Small or blurred things often stay "can't tell".
 - **Buses at stops.** Many are missed or logged as "can't tell".
 - **Vehicles that reach only partly into a bike lane.** Where their side is can be off by a few decimeters, so many of these stay "can't tell".
-- **Short stops near a light.** Where many vehicles stop at the same place, a short blockage is logged as "can't tell".
+- **Short stops near a light.** A vehicle that blocks a lane near a light for less than about two and a half minutes is logged as "can't tell" or as waiting.
 - **Vans.** It often calls a van a car.
 - **Bicycles in groups.** It misses some.
 - **Speeds.** On London cameras they are shown only where the painted lines confirm the scale. They haven't been checked against a measured speed.

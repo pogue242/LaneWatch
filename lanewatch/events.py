@@ -186,7 +186,7 @@ def judge(cars, st, seconds, long=False, london=False):
             cross = max([sh[i][0] for i in sh if kind[i] == "crosswalk"], default=0); f["no_stop"] = round(max([cross] + [sh[i][0] for i in sh if kind[i] == "junction"]), 2)
             wide = {i: round(v[1], 2) for i, v in mine.items() if v[1] >= .2 and v[0] >= .12}
             f["room"] = st.room(main, foot, mine[main][1]); L0 = next(l for l in st.lanes if l["id"] == main); f["doubt"] = doubt(L0)
-            f["single"] = bool(london and not long); f["found"] = L0.get("by") in ("found", "paths"); f["strip"] = L0.get("by") == "traffic"
+            f["single"] = bool(london and not long); f["found"] = L0.get("by") in ("found", "paths"); f["strip"] = L0.get("by") == "traffic"; f["shared"] = L0.get("by") == "paths" and L0.get("dir") == "none"          # one lane for both directions: who passes drives toward the others
             # the system isn't sure that this is a bike lane; would the vehicle block it if it is one?
             f["maybe"] = bool(kind[main] == "bike" and f["doubt"] and c.type in MOTOR and c.type != "bus" and f["still_share"] != 1 and (dur >= 6 or f["passed"]) and (f["passed"] or f["flow"] or not f["beside"]))
             v, why, conf = verdict(c, kind, main, mine, wide, dur, f, stopbox, cross, long)
@@ -230,7 +230,7 @@ def verdict(c, kind, main, mine, wide, dur, f, stopbox, cross, long):
     if c.type == "bus" and (k == "bike" or bike) and dur < 90 and not f["around"] and c.p[3] > .6: return "unsure", "a bus standing partly in the bike lane, perhaps at a stop or in a queue", .45
     if k == "bike" and f["found"] and (f["ahead"] or f["behind"] or f["beside"]) and (f["doubt"] or f["beside"] and not f["passed"] and not f["flow"]): return "unsure", "several vehicles stand in line, so this may not be a bike lane", .4
     if k in ("bike", "loading") and f["doubt"]: return "unsure", "not sure what this lane is for", .35
-    if k == "travel" and f["room"] is not None and f["room"] >= 2.8 and not bike and not f["ahead"] and (f["passed"] or f["flow"]) and stopbox < .3 and not (f["moved_before"] and f["moved_after"]): return "allowed", "stands at the side and leaves room to pass", .5
+    if k == "travel" and not f["shared"] and f["room"] is not None and f["room"] >= 2.8 and not bike and not f["ahead"] and (f["passed"] or f["flow"]) and stopbox < .3 and not (f["moved_before"] and f["moved_after"]): return "allowed", "stands at the side and leaves room to pass", .5
     if (k == "bike" or bike) and motor and f["still_share"] != 1:
         if dur >= 6 or f["passed"]: return "blocking", "a motor vehicle standing in the bike lane", .8 if k == "bike" else .6
     if c.type == "bus" and k in ("travel", "bus") and dur < 90: return "unsure", "a bus standing, perhaps at a stop that isn't marked", .45

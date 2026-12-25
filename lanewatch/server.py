@@ -43,7 +43,7 @@ def cams():
 
 def lane_name(l):
     t = dict(travel="Travel lane", bus="Bus lane", bike="Bike lane", parking="Parking", bus_stop="Bus stop", loading="Loading bay", crosswalk="Crosswalk", junction="Keep-clear box")[l["type"]]
-    return t
+    return "Strip, use unknown" if l.get("by") == "traffic" else t
 
 
 def names(ln):

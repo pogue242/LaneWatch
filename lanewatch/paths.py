@@ -120,6 +120,38 @@ def find(D, g, bg, W):
     return out
 
 
+def corridor(D, g, k=1.0):
+    """The ways most cars take, each as one lane, for roads that bend too much to be straightened and have no lines. Only used where no other lane was found."""
+    T = []; out = []
+    for b, Y in D:
+        s = np.r_[0, np.cumsum(np.hypot(*np.diff(Y, axis=0).T))]
+        if not b and s[-1] > 8: T.append(np.stack([np.interp(np.linspace(0, s[-1], 30), s, Y[:, i]) for i in (0, 1)], 1))
+    if len(T) < CARS: return []
+    gap = lambda a, B: np.hypot(*(a[:, None] - B[None]).transpose(2, 0, 1)).min(1)          # from each place of a to the nearest one of B
+    size = np.array([np.hypot(*np.diff(t, axis=0).T).sum() for t in T]); N = np.array([[np.median(gap(t, o)) < 2.5 for t in T] for o in T]); left = np.ones(len(T), bool)
+    while len(out) < 3:
+        n = (N & left).sum(1) * left; m = int((n * np.minimum(size, np.percentile(size, 80))).argmax())
+        if n[m] < max(CARS, .15 * len(T)): break
+        G = N[m] & left; left &= ~G; l = way(T[m], np.concatenate([T[i] for i in np.nonzero(G)[0]]), g, k)
+        if l: out.append({**l, "why": f"{n[m]} vehicles took this way", "drove": int(n[m])})
+    return out
+
+
+def way(c, A, g, k):
+    """One lane along the drive c, as wide as the places A of all drives like it."""
+    mid, half = [], []
+    for i in range(len(c)):
+        u = c[min(i + 1, len(c) - 1)] - c[max(i - 1, 0)]; u = u / max(np.hypot(*u), 1e-6); near = A[np.abs((A - c[i]) @ u) < 2.0] - c[i]; o = near @ np.array([u[1], -u[0]]); o = o[np.abs(o) < 5]; a, b = np.percentile(o, [10, 90]) if len(o) >= 5 else (np.nan, np.nan); mid.append((a + b) / 2); half.append(min((b - a) / 2 + .9, 3.5))
+    x = np.arange(len(c)); ok = np.isfinite(mid)
+    if ok.sum() < 15: return None
+    mid, half = (np.convolve(np.pad(np.interp(x, x[ok], np.array(z)[ok]), 2, "edge"), np.ones(5) / 5, "valid") for z in (mid, half)); U = np.gradient(c, axis=0); U /= np.maximum(np.hypot(*U.T), 1e-6)[:, None]; Q = np.stack([U[:, 1], -U[:, 0]], 1)
+    e = [g.to_picture(c + (mid + s * half)[:, None] * Q) * k for s in (-1, 1)]
+    if not np.isfinite(e).all(): return None
+    if e[0][0, 1] < e[0][-1, 1]: e = [p[::-1] for p in e]          # from near to far
+    if np.median(e[0][:, 0] - e[1][:, 0]) > 0: e = e[::-1]
+    return dict(type="travel", dir="none", left=e[0].round(1).tolist(), right=e[1].round(1).tolist(), conf=.5, by="paths")
+
+
 def add(cam, v, C, bg, g, ln):
     """Lanes the network missed, filled in from the traffic of a camera with long videos. What the network found stays, unless it is weak or the drives contradict it."""
     from .events import warp
@@ -130,7 +162,9 @@ def add(cam, v, C, bg, g, ln):
             r = json.loads(p.read_text())
             if r.get("long"): R.append((r, c.get("H")))
     if g is None or not R or sum(r["seconds"] for r, _ in R) < 900: return ln
-    new = find(drives(R, g, warp), g, bg, R[0][0]["size"][0]); shape = bg.shape[:2]; M = lambda l: L.raster([l], shape, 1) > 0; ln = list(ln)
+    D = drives(R, g, warp); W = R[0][0]["size"][0]; new = find(D, g, bg, W)
+    if not new and not any(l["type"] in ("travel", "bus", "bike") for l in ln): new = corridor(D, g, bg.shape[1] / W)
+    shape = bg.shape[:2]; M = lambda l: L.raster([l], shape, 1) > 0; ln = list(ln)
     for q in sorted(new, key=lambda q: q["type"] != "bike"):
         a = M(q); have = [(l, M(l)) for l in ln if l["type"] in ("travel", "bus", "bike", "parking", "loading")]
         if not a.any(): continue

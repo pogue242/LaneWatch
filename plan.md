@@ -117,3 +117,13 @@ What changed, in this order:
 - **Strips where vehicles keep standing** and nobody knows what for: judged like a parking lane beside a bike lane, never called blocked for standing there, and never "allowed" either.
 - **Cones and the like** need a score of .5. Below that they are "can't tell".
 - Tried and taken out: in the travel lane, ignore a car that covers less than half of the bike lane. New York didn't change, but Street Scene fell from 2 of 3 found to 0 of 3.
+
+### The one-time video test (Dec 25) and what followed
+The system was frozen (`labels/v3_video/SYSTEM.json`), then run and scored once on 17.2 hours: 0 of 7 blockages found, 84 false alarms, lanes 44 of 70. Raw result: `results/new_videos.txt`. These videos are spent now.
+
+- **84 false alarms, all in Los Angeles:** the rules took "others went past while it stood" as proof. At a junction the lane beside has green while this one waits. In 71 of the 84, four or more others drove off within 12 s of the "blocking" car.
+- **Fix, `store.green`:** a stay up to 300 s that ends within 12 s of two others that stood there with it is "can't tell". Where waves of three or more vehicles keep leaving together there is a light: then it is "waiting" up to 150 s, and any other short stay is "can't tell". Not for vehicles in a bike lane. False alarms 84 -> 0 in Los Angeles. New York (4 of 12 and 6 of 9, drawn lanes 7 of 12 and 9 of 15), Street Scene (2 of 3) and London set A (5 of 19, 5 of 5) didn't change.
+- **Indiana, no lanes:** the road bends in an S and has no paint. Fix, `paths.corridor`: only where no travel, bus or bike lane was found, the way most cars take becomes a lane for both directions. Room to squeeze past on such a lane doesn't make a stay allowed. 0 -> 5 of 6 found, 1 false alarm (looked at: a real cone standing in the road before the work begins, which the labels miss; it still counts as wrong).
+- **Still open there:** the pickup of the first staged work (106 to 1328 s) isn't logged, and the pickup with the plow in Montréal stays "can't tell", because the network calls its bike lanes bus lanes.
+- The price: a real blockage shorter than about 150 s near a light is no longer called one.
+- Next: a new clean test needs new streets. Label before running.

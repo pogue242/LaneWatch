@@ -41,4 +41,14 @@ def test():
     two = [l for l in find(cars + drives(120, -4.4, back=True, seed=3), picture()) if l["type"] == "travel"]; assert sorted(l["dir"] for l in two) == ["away", "toward"]
 
 
-if __name__ == "__main__": test(); print("ok")
+def test_corridor():
+    """A road that bends in an S and has no lines: the way the cars take is the lane."""
+    from lanewatch.paths import corridor
+    s = np.linspace(0, 60, 40); R = np.random.default_rng(0); road = lambda o: np.stack([12 * np.sin(s / 10) + o, 12 + s], 1)
+    D = [(False, road(o)[::1 if i % 2 else -1]) for i, o in enumerate(R.normal(0, .5, 60))]; l = corridor(D, G); assert len(l) == 1 and l[0]["type"] == "travel" and l[0]["dir"] == "none"
+    a, b = (G.to_street(np.array(l[0][e])) for e in ("left", "right")); w = np.hypot(*(a - b).T); assert 2 < np.median(w) < 5
+    m = (a + b) / 2; assert np.median(np.abs(m[:, 0] - 12 * np.sin((m[:, 1] - 12) / 10))) < 1
+    assert corridor(D[:20], G) == []                                                          # too few cars
+
+
+if __name__ == "__main__": test(); test_corridor(); print("ok")

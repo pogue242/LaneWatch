@@ -229,7 +229,7 @@ def habits(done, kind, times=(), lanes=(), against=lambda e: False, watched=0):
     M = [e for e in cars if e["best"]["facts"].get("maybe") and e["verdict"] in ("blocking", "unsure") and not e["long"]]
     for e in M:
         if e["n"] > 1 or len({o["key"] for o in M if o["best"]["lane"] == e["best"]["lane"]} - {e["key"]}) >= 3: e.update(verdict="regular", why="this looks like a bike lane, but that isn't certain. If it is one, this vehicle blocks it", conf=.5, lanes=[e["best"]["lane"]])
-    regular(cars, kind, times, lanes, against); regular_long(cars, kind, watched, lanes, against); stop_line(cars, kind, watched)
+    regular(cars, kind, times, lanes, against); regular_long(cars, kind, watched, lanes, against); stop_line(cars, kind, watched); green(cars, kind, watched)
     for e in cars:
         if e["verdict"] != "blocking" or e["long"]: continue
         s = e["best"]; l = s["lane"]; w = e["box"][2] - e["box"][0]; f = np.array([(e["box"][0] + e["box"][2]) / 2, e["box"][3]])
@@ -248,6 +248,27 @@ def stop_line(cars, kind, watched):
         if e["verdict"] != "blocking" or T[i] > 300 or kind[l] == "bike" and e["best"]["cover"].get(l, e["best"]["cover"].get(str(l), 1)) >= .7: continue
         w = np.minimum(B[:, 2], B[i, 2]) - np.maximum(B[:, 0], B[i, 0]); h = np.minimum(B[:, 3], B[i, 3]) - np.maximum(B[:, 1], B[i, 1]); o = w.clip(0) * h.clip(0); a = (B[:, 2] - B[:, 0]) * (B[:, 3] - B[:, 1]); N = T[(o > .4 * (a + a[i] - o)) & (T < 200) & (np.arange(len(T)) != i)]
         if len(N) >= max(8, watched / 3600) and T[i] < max(90, 2 * np.percentile(N, 90)): e.update(verdict="unsure", why=f"{len(N)} other vehicles made a short stop at this place, so there may be a light", conf=.4)
+
+
+def green(cars, kind, watched):
+    """In long video: vehicles that wait at a light drive off together. Whoever leaves within seconds of two others that stood there with it was probably waiting,
+    also when the lane beside it had green and drove past. Where such waves keep coming there is a light, and a stay shorter than a round of the light can't be told
+    from a wait. Vehicles in a bike lane are not excused: nobody waits for the light there."""
+    long_ = [e for e in cars if e["long"] and e["last"] - e["first"] >= 5]; Z = np.array([e["last"] for e in long_]); A = np.array([e["first"] for e in long_]); K = np.array([e["key"] for e in long_])
+    off = sorted((e["last"], n) for n, e in enumerate(long_) if e.get("end_seen") and 8 <= e["last"] - e["first"] <= 200); waves = 0; i = 0
+    while i < len(off):          # three or more that drive off within 12 s
+        j = i
+        while j < len(off) and off[j][0] - off[i][0] <= 12: j += 1
+        waves += j - i >= 3; i = j if j - i >= 3 else i + 1
+    light = waves >= 4 and waves >= 6 * watched / 3600
+    for i, e in enumerate(long_):
+        T = e["last"] - e["first"]
+        if e["verdict"] not in ("blocking", "unsure") or T > 300 or any(kind.get(l) == "bike" for l in e["lanes"]): continue
+        n = int(((np.abs(Z - Z[i]) <= 12) & (K == K[i]) & (np.minimum(Z, Z[i]) - np.maximum(A, A[i]) >= 5)).sum()) - 1
+        if n >= 2 and light and T <= 150 and e.get("end_seen") and e["best"]["type"] != "bus" and not e["best"]["facts"].get("strip"): e.update(verdict="waiting", why=f"there is a light here, and it left together with {n} others", conf=.7)
+        elif e["verdict"] == "unsure": continue
+        elif n >= 2: e.update(verdict="unsure", why=f"{n} others that stood there left at the same moment, like at a light that turns green", conf=.4)
+        elif light and T <= 150: e.update(verdict="unsure", why="there is a light here, and it stood no longer than others wait for it", conf=.4)
 
 
 def curb_line(bg, lane, least=8):
