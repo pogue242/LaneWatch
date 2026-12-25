@@ -8,6 +8,11 @@ Continue building LaneWatch. Point it at any street camera and it logs what bloc
 
 A lot works already, but it isn't good enough at its main job yet. Your task is to get it to **annotate a load of street footage properly (lanes, vehicles and other things in the road) and to detect reliably when something blocks a lane.** Keep labeling, building and reviewing until it does that on streets it has never seen.
 
+## Work in the branch `agent2`
+Do all your work in the branch `agent2`, and commit and push only there. It started as an exact copy of `main`. Leave `main` as it is, so there is always a version to compare with or go back to. Don't merge into `main` unless the user asks.
+
+Before you change anything, run `git switch agent2` and check with `git branch --show-current`. Push with `git push origin agent2`. GitHub refuses pushes over 2 GB and files over 100 MB.
+
 ## Read first
 1. `goal.md`: what it should become.
 2. `README.md`: how to start it, how accurate it is, what it gets wrong.
