@@ -4,7 +4,7 @@
 The first form learns only from the 129 build cameras (labels/lanes). The 45 held-out cameras and 40 later streets were tests until December 2026.
 They are spent, so the second form learns from them, too. A test on unseen streets needs new ones.
 """
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 
@@ -155,7 +155,11 @@ def train(fold="all", minutes=20, batch=2, seed=0):
     torch.manual_seed(seed); rng = np.random.default_rng(seed); net = Net().to(dev); back = list(net.b.parameters()); ids = {id(p) for p in back}
     opt = torch.optim.AdamW([dict(params=back, lr=1e-4), dict(params=[p for p in net.parameters() if id(p) not in ids], lr=6e-4)], weight_decay=.03)
     base = [g["lr"] for g in opt.param_groups]; ema = Net(False).to(dev); ema.load_state_dict(net.state_dict()); t0, n, tot = time.time(), 0, 0.0
-    torch.cuda.set_per_process_memory_fraction(.62); print("start", flush=True)
+    torch.cuda.set_per_process_memory_fraction(.62); out = ROOT / f"models/lanenet2_{fold}.pt"; out.parent.mkdir(exist_ok=True); half = ROOT / f"data/state/train_{fold}.pt"; what = [[Path(f).stem for f in files], minutes, batch, seed]
+    if half.exists() and (h := torch.load(half, map_location=dev, weights_only=False))["what"] == what:          # stopped halfway by a crash: go on from there
+        net.load_state_dict(h["net"]); ema.load_state_dict(h["ema"]); opt.load_state_dict(h["opt"]); n = h["n"]; t0 -= h["spent"]; rng = np.random.default_rng([seed, n]); print("going on at step", n, flush=True)
+    else: print("start", flush=True)
+    kept = time.time()
     while (p := (time.time() - t0) / (60 * minutes)) < 1:
         for g, b in zip(opt.param_groups, base): g["lr"] = b * min(1, (n + 1) / 100) * (.02 + .98 * .5 * (1 + np.cos(np.pi * p)))
         b = [sample(D, rng) for _ in range(batch)]; x, m, o, d, e = (torch.from_numpy(np.stack(a)).to(dev) for a in zip(*b))
@@ -166,12 +170,15 @@ def train(fold="all", minutes=20, batch=2, seed=0):
             k = min(.997, (n / 2 + 1) / (n / 2 + 12))
             for a, c in zip(ema.parameters(), net.parameters()): a.lerp_(c, 1 - k)
         if n % 100 == 0: print(n, round(tot / 100, 3), f"{(time.time()-t0)/60:.1f} min", score(ema.eval(), V) if V and n % 600 == 0 else "", f"{torch.cuda.max_memory_allocated()/1e6:.0f} MB", flush=True); tot = 0
-    out = ROOT / f"models/lanenet2_{fold}.pt"; out.parent.mkdir(exist_ok=True); torch.save({k: v.half() if v.is_floating_point() else v for k, v in ema.state_dict().items()}, out)
+        if time.time() - kept > 90:
+            spent = time.time() - t0; torch.save(dict(what=what, net=net.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(), n=n, spent=spent), half.with_suffix(".part")); os.replace(half.with_suffix(".part"), half); kept = time.time()
+    torch.save({k: v.half() if v.is_floating_point() else v for k, v in ema.state_dict().items()}, out)
+    half.unlink(missing_ok=True)
     if V: print("left-out cameras:", score(ema.eval(), V))
 
 
 def get(fold="all"):
-    n = Net(False); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(ROOT / f"models/lanenet2_{fold}.pt", map_location="cpu").items()}); import os; return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
+    n = Net(False); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(ROOT / f"models/lanenet2_{fold}.pt", map_location="cpu").items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
 
 
 if __name__ == "__main__": train(sys.argv[2] if len(sys.argv) > 2 else "all", float(sys.argv[3]) if len(sys.argv) > 3 else 20)
