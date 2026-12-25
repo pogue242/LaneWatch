@@ -1,6 +1,6 @@
 """Draw lanes by writing down lines. Neighbors share a line, so there are no gaps.
   python tools/draw_label.py grid OUT.jpg ID [ID ...]     the pictures with a ruler, to read off places
-  python tools/draw_label.py put FILE.json                {ID: {"lines": {"a": [[x,y],...]}, "lanes": [[type, dir, left line, right line, type_from, [paint]]], "skip": [[[x,y],...]], "notes": "", "usable": true}}
+  python tools/draw_label.py put FILE.json                {ID: {"lines": {"a": [[x,y],...]}, "lanes": [[type, dir, left line, right line, type_from, [paint]]], "skip": [[[x,y],...]], "scale": 1, "notes": "", "usable": true}}
   python tools/draw_label.py show OUT.jpg ID [ID ...]     the pictures with the lanes that were drawn
 skip: areas where nobody can tell (hidden by vehicles, too far); training ignores them, shown in pink. Points from near to far. Rules: labels/v2/LANES.md. Everything put this way is marked as drawn by an agent, and a label checked by a person is never replaced."""
 import json, sys
@@ -38,9 +38,10 @@ def put(f):
     for i, x in json.loads(Path(f).read_text(encoding="utf8")).items():
         p = label.V3 / f"lanes/{i}_0.json"
         if p.exists() and json.loads(p.read_text(encoding="utf8")).get("by") == "person": print(i, "was checked by a person, left alone"); continue
+        k = x.get("scale", 1); w, h = cv2.imread(str(label.picture(i))).shape[1::-1]; at = lambda A: [[min(w - 1, max(0, u * k)), min(h - 1, max(0, v * k))] for u, v in A]
         ln = []
-        for ty, way, a, b, *more in x.get("lanes", []): ln.append(dict(type=ty, dir=way, left=x["lines"][a], right=x["lines"][b], type_from=more[0] if more else "guess", paint=more[1] if len(more) > 1 else []))
-        try: label.save(i, dict(lanes=ln, usable=x.get("usable", True), skip=x.get("skip", []), notes=x.get("notes", "")), by="agent"); print(i, len(ln), "lanes")
+        for ty, way, a, b, *more in x.get("lanes", []): ln.append(dict(type=ty, dir=way, left=at(x["lines"][a]), right=at(x["lines"][b]), type_from=more[0] if more else "guess", paint=more[1] if len(more) > 1 else []))
+        try: label.save(i, dict(lanes=ln, usable=x.get("usable", True), skip=[at(a) for a in x.get("skip", [])], notes=x.get("notes", "")), by="agent"); print(i, len(ln), "lanes")
         except (ValueError, KeyError) as e: print(i, "NOT SAVED:", e)
 
 
