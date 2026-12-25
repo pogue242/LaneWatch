@@ -219,13 +219,14 @@ def verdict(c, kind, main, mine, wide, dur, f, stopbox, cross, long):
     k = kind[main]; motor = c.type in MOTOR
     if c.type == "bus" and (stopbox > .3 or k == "bus" and stopbox > .1): return "bus_stop", "bus at its stop", .85
     over = [i for i in wide if kind[i] in ("bike", "bus", "travel") and i != main and wide[i] >= .3]
-    if k in ("parking", "loading"):
+    strip = long and f["strip"]          # vehicles keep standing here: judged like a parking lane, but never called allowed
+    if k in ("parking", "loading") or strip:
         bike = [i for i in over if kind[i] == "bike"]
         if bike and dur > 8 and c.type in ("car", "van") and max(wide[i] for i in bike) < .5: return "unsure", "parked beside the bike lane, perhaps partly in it", .4          # where a car's side is can be off by a few decimeters
         if bike and dur > 8: return "blocking", "parked so that it covers the bike lane", .6
+        if strip: return "unsure", "vehicles keep standing in this strip, and what it is for isn't known", .4
         return "allowed", "in a parking space" if k == "parking" else "in a loading bay", .8 if not over else .6
-    bike = [i for i in wide if kind[i] == "bike" and mine[i][0] > .3 and (not long or k == "bike" or c.type not in ("car", "van") or wide[i] >= .5)]          # in long video a car that only reaches over the line of the bike lane is judged by its own lane
-    if long and f["strip"] and not bike: return "unsure", "vehicles keep standing in this strip, and what it is for isn't known", .4
+    bike = [i for i in wide if kind[i] == "bike" and mine[i][0] > .3]
     if c.type == "bus" and (k == "bike" or bike) and dur < 90 and not f["around"] and c.p[3] > .6: return "unsure", "a bus standing partly in the bike lane, perhaps at a stop or in a queue", .45
     if k == "bike" and f["found"] and (f["ahead"] or f["behind"] or f["beside"]) and (f["doubt"] or f["beside"] and not f["passed"] and not f["flow"]): return "unsure", "several vehicles stand in line, so this may not be a bike lane", .4
     if k in ("bike", "loading") and f["doubt"]: return "unsure", "not sure what this lane is for", .35

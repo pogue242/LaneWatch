@@ -58,4 +58,22 @@ def test_cut_off():
     assert st.visible([293, 328, 546, 396], "car") < .7 < st.visible([244, 211, 583, 393], "truck")
 
 
-if __name__ == "__main__": test(); test_cut_off(); print("ok")
+def test_stop_line():
+    from lanewatch.store import stop_line
+    def stay(a, dur, box=(60, 220, 100, 255), lane=3, cover=.6): return dict(first=a, last=a + dur, box=list(box), long=True, verdict="blocking", best=dict(lane=lane, type="car", cover={str(lane): cover}))
+    def says(e, n=12): Q = [stay(100 * i, 30 + i, (60 + i % 3, 220, 100 + i % 3, 255)) for i in range(n)]; stop_line(Q + [e], {2: "bike", 3: "travel"}, 4 * 3600); return e["verdict"]
+    assert says(stay(5000, 60)) == "unsure"                                         # one more car at the light
+    assert says(stay(5000, 60), n=4) == "blocking"                                  # hardly anyone else stopped there
+    assert says(stay(5000, 250)) == "blocking"                                      # much longer than the others
+    assert says(stay(5000, 60, (160, 220, 200, 255))) == "blocking"                 # somewhere else
+    assert says(stay(5000, 60, lane=2, cover=.9)) == "blocking"                     # squarely in the bike lane, however many do it
+    assert says(stay(5000, 60, lane=2, cover=.5)) == "unsure"
+
+
+def test_strip():
+    """A strip where vehicles keep standing, of unknown use, beside a bike lane."""
+    L = [dict(lane(1, "travel", 100), by="traffic", conf=.3), lane(2, "bike", 180), lane(3, "travel", 260)]; st = E.Street(L, (396, 704)); f = lambda box, kind: [x["verdict"] for x in E.judge([E.Car(k, st) for k in [car(1, 100, 700, box, come=200, go=200, kind=kind)]], st, 900, True)]
+    assert f([102, 200, 172, 260], "car") == ["unsure"] and f([110, 200, 250, 330], "truck") == ["blocking"]
+
+
+if __name__ == "__main__": test(); test_cut_off(); test_stop_line(); test_strip(); print("ok")

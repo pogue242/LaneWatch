@@ -229,13 +229,25 @@ def habits(done, kind, times=(), lanes=(), against=lambda e: False, watched=0):
     M = [e for e in cars if e["best"]["facts"].get("maybe") and e["verdict"] in ("blocking", "unsure") and not e["long"]]
     for e in M:
         if e["n"] > 1 or len({o["key"] for o in M if o["best"]["lane"] == e["best"]["lane"]} - {e["key"]}) >= 3: e.update(verdict="regular", why="this looks like a bike lane, but that isn't certain. If it is one, this vehicle blocks it", conf=.5, lanes=[e["best"]["lane"]])
-    regular(cars, kind, times, lanes, against); regular_long(cars, kind, watched, lanes, against)
+    regular(cars, kind, times, lanes, against); regular_long(cars, kind, watched, lanes, against); stop_line(cars, kind, watched)
     for e in cars:
         if e["verdict"] != "blocking" or e["long"]: continue
         s = e["best"]; l = s["lane"]; w = e["box"][2] - e["box"][0]; f = np.array([(e["box"][0] + e["box"][2]) / 2, e["box"][3]])
         if kind[l] not in ("travel", "bus") or e["last"] - e["first"] > 900: continue
         same = {o["key"] for o in cars if o is not e and o["key"] not in {x["key"] for x in e["stops"]} and o["last"] - o["first"] < 400 and np.hypot(*(np.array([(o["box"][0] + o["box"][2]) / 2, o["box"][3]]) - f)) < .5 * w}
         if len(same) >= 3: e.update(verdict="unsure", why=f"other vehicles stopped at this spot in {len(same)} other looks, so there may be a light", conf=.4)
+
+
+def stop_line(cars, kind, watched):
+    """In long video: where many different vehicles make short stops at the very same place, there is a light or a stop line, so one more short stop there is
+    probably a wait. A stay much longer than theirs, and a vehicle that stands squarely in a bike lane, are not excused."""
+    if watched < 900: return
+    long_ = [e for e in cars if e["long"]]; T = np.array([e["last"] - e["first"] for e in long_]); B = np.array([e["box"] for e in long_], float).reshape(-1, 4)
+    for i, e in enumerate(long_):
+        l = e["best"]["lane"]
+        if e["verdict"] != "blocking" or T[i] > 300 or kind[l] == "bike" and e["best"]["cover"].get(l, e["best"]["cover"].get(str(l), 1)) >= .7: continue
+        w = np.minimum(B[:, 2], B[i, 2]) - np.maximum(B[:, 0], B[i, 0]); h = np.minimum(B[:, 3], B[i, 3]) - np.maximum(B[:, 1], B[i, 1]); o = w.clip(0) * h.clip(0); a = (B[:, 2] - B[:, 0]) * (B[:, 3] - B[:, 1]); N = T[(o > .4 * (a + a[i] - o)) & (T < 200) & (np.arange(len(T)) != i)]
+        if len(N) >= max(8, watched / 3600) and T[i] < max(90, 2 * np.percentile(N, 90)): e.update(verdict="unsure", why=f"{len(N)} other vehicles made a short stop at this place, so there may be a light", conf=.4)
 
 
 def curb_line(bg, lane, least=8):

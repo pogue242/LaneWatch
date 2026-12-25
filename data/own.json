@@ -28,5 +28,65 @@
   "drive": "right",
   "about": "Continuous video from a public street webcam.",
   "credit": "Video: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_me436",
+  "name": "Test: me436 morning",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: MEVA data set, Kitware and IARPA, CC BY 4.0, joined, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_sr107_222",
+  "name": "Test: SR107 222 late",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_sr107_223",
+  "name": "Test: SR107 223 late",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_sr1_224",
+  "name": "Test: SR1 224 day",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_sr1_224_late",
+  "name": "Test: SR1 224 late",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_test_sr1_225",
+  "name": "Test: SR1 225 day",
+  "place": "Test",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Held-out test video.",
+  "credit": "Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred."
  }
 ]

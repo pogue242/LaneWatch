@@ -97,3 +97,23 @@ Both. Same vehicle tracks, only the lanes swapped for the ones drawn by eye (too
   - 3 are large trucks (July 18:11 garbage truck, January 9:54 and 14:09 box trucks). The detector sees them, but weakly (.33 to .49) and in short pieces, and nothing is left after the pieces are joined.
   - 3 are followed the whole time but logged as "in a parking space" (July 16:16 car, January 9:26 and 11:27 vans). The estimated footprint stays inside the parking lane, though by eye they reach over the bike lane line. The July one is borderline in the labels, too.
 - Next: large trucks (a stronger detector, or joining weak pieces better), then the footprint of vans, then the lane finder.
+
+### Later on Dec 25: from "the lanes are the problem" to lanes the system finds itself
+All numbers here are from spent videos. They explain errors and are no test.
+
+| New York, 14 hours | Blockages found | Logged ones right |
+|---|---|---|
+| system's lanes, at the start of the day | 0 of 12 | 0 of 18 |
+| system's lanes, now | 4 of 12 | 6 of 9 |
+| drawn lanes, at the start of the day | 6 of 12 | 7 of 40 |
+| drawn lanes, now | 7 of 12 | 9 of 15 |
+
+What changed, in this order:
+- **Stronger detector for continuous video** (D-FINE large; the short London clips keep the small one). It follows large trucks better. People are blurred in the stored New York videos, so it sees no cyclists there; those come from the first pass.
+- **Lanes from traffic** (`lanewatch/paths.py`, `tests/test_paths.py`). In hours of video the drives themselves show the lanes: a travel lane where cars keep driving, a bike lane where bicycles ride and hardly a car does. The street is laid flat, and painted lines beside the paths give the edges. Overlap with the lanes drawn by eye: bike lanes .82 (July) and .81 (January), where the network finds none or a wrong one. Street Scene .57 and .67. Without painted lines a bike lane found this way stays uncertain.
+- **Outlines from the network's map** for bike and bus lanes that no straight band fits (`netlanes.clear`). 140 left-out streets: bike lanes right 16 -> 23 of 66, bus lanes 28 -> 33 of 63.
+- **Street size** only from vehicles followed without gaps, worst third of the boxes dropped, then measured again. In July one row came out as 16 to 22 m or 10.5 m wide, depending on chance.
+- **Stop lines** (`store.stop_line`): where eight or more vehicles made short stops at the very same place, one more short stop is "can't tell". Not for a vehicle that stands squarely in a bike lane.
+- **Strips where vehicles keep standing** and nobody knows what for: judged like a parking lane beside a bike lane, never called blocked for standing there, and never "allowed" either.
+- **Cones and the like** need a score of .5. Below that they are "can't tell".
+- Tried and taken out: in the travel lane, ignore a car that covers less than half of the bike lane. New York didn't change, but Street Scene fell from 2 of 3 found to 0 of 3.

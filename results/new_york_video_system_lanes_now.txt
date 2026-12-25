@@ -1,0 +1,40 @@
+own_astoria_july test 5 looks, 508 stands, 3 blockages, 152.0s
+own_astoria_january test 9 looks, 568 stands, 9 blockages, 196.5s
+J: lanes drawn by eye 7, by the system 4, matching 2: bike as bike, travel as travel
+   bike lane 2: a vehicle stays there 12.0% of 5 h by eye, 29.9% by the system
+   travel lane 3: a vehicle stays there 2.8% of 5 h by eye, 97.8% by the system
+W: lanes drawn by eye 6, by the system 4, matching 3: bike as bike, parking as travel, travel as travel
+   bike lane 2: a vehicle stays there 17.0% of 9 h by eye, 36.5% by the system
+   travel lane 3: a vehicle stays there 0.1% of 9 h by eye, 5.4% by the system
+
+stays of 20 s or more (lane, by eye, system):
+   bike blocks blocking 4
+   bike blocks not seen 4
+   bike blocks regular 1
+   bike blocks unsure 3
+   travel can't tell unsure 2
+   travel can't tell waiting 3
+blockages found 4 of 12 (33%, likely 14 to 61%)
+logged as blocking for 20 s or more: 9 {'nothing labeled': 3, 'blocks': 6}
+right 6 of 9 (67%, likely 35 to 88%) (entries nobody can settle left out)
+start and end off by 5 s in the middle case, at most 8 s
+   J 20220723_1400-1500.mp4 525 723 van bike blocks -> not seen 0% of its time followed
+   J 20220723_1400-1500.mp4 2501 2537 van bike blocks -> not seen 0% of its time followed
+   J 20220723_1500-1600.mp4 3511 3533 car travel can't tell -> unsure 45% of its time followed
+   J 20220723_1600-1700.mp4 1005 2712 car bike blocks -> unsure 95% of its time followed
+   J 20220723_1700-1800.mp4 2426 2730 car travel can't tell -> waiting 10% of its time followed
+   J 20220723_1800-1900.mp4 585 663 truck travel can't tell -> unsure 95% of its time followed
+   J 20220723_1800-1900.mp4 671 746 truck bike blocks -> not seen 0% of its time followed
+   J 20220723_1800-1900.mp4 1056 1199 car bike blocks -> blocking 85% of its time followed
+   J 20220723_1800-1900.mp4 1596 1624 car travel can't tell -> waiting 100% of its time followed
+   J long/20220723_1700_1800 2306.2 2464.3 car lane 1 WRONG stood 158 s while others went past
+   W 20230114.mp4 33964 34654 van bike blocks -> regular 100% of its time followed
+   W 20230114.mp4 35668 35891 truck bike blocks -> unsure 186% of its time followed
+   W 20230114.mp4 41222 44214 van bike blocks -> unsure 82% of its time followed
+   W 20230114.mp4 41753 42437 truck bike blocks -> blocking 98% of its time followed
+   W 20230114.mp4 46466 46957 truck bike blocks -> blocking 98% of its time followed
+   W 20230114.mp4 50963 51443 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 51447 52074 truck bike blocks -> blocking 100% of its time followed
+   W 20230114.mp4 68292 68339 truck travel can't tell -> waiting 82% of its time followed
+   W long/20230114_1400 370.2 527.9 car lane 2 WRONG 5 went around it
+   W long/20230114_1500 1064.4 1279.1 car lane 1 WRONG 7 went around it
