@@ -88,7 +88,7 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;mar
 .mark.waiting { border-color: #d9b310; background: #f4d03f }
 .mark.bus_stop, .mark.allowed { border-color: #3f9fd6; background: #7fd0ff }
 .mark.regular { border-color: #c98a00; background: #f0b429 }
-@media (max-width: 480px) { header { gap: 16px } nav { gap: 14px } }
+@media (max-width: 480px) { header { gap: 0; height: auto; flex-wrap: wrap } header .logo { width: 100%; height: 40px } nav { gap: 16px; font-size: 15px; white-space: nowrap } nav a { height: 40px } }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .gap { margin: 2px 0 14px } #main section + section, .foot { margin-top: 36px }
 .streets.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)) }

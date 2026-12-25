@@ -128,6 +128,9 @@ def export(i, what):
     return "\ufeff" + f.getvalue()
 
 
+class Server(ThreadingHTTPServer): request_queue_size = 128          # a page asks for many pictures at once; with the usual 5, Windows refuses some of them
+
+
 class Web(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(s, *a): pass
@@ -252,4 +255,4 @@ class Web(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790
     threading.Thread(target=redoer, daemon=True).start()
-    print(f"LaneWatch: http://localhost:{port}", flush=True); ThreadingHTTPServer(("127.0.0.1", port), Web).serve_forever()
+    print(f"LaneWatch: http://localhost:{port}", flush=True); Server(("127.0.0.1", port), Web).serve_forever()
