@@ -8,7 +8,7 @@ The recording is worked on in pieces of a few minutes. A piece ends early when t
 and when no picture came for a minute. So each piece is either saved or not, and shows one view.
 Results only: the video of a piece exists until the piece is judged, then it is deleted. One picture of the road without traffic stays for each piece, to line the lanes up.
 """
-import collections, hashlib, json, os, re, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
+import collections, contextlib, hashlib, json, os, re, shutil, subprocess, sys, threading, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -28,7 +28,16 @@ WORKING = ("starting", "running", "stopping")
 def streets(): return json.loads(STREETS.read_text(encoding="utf8")) if STREETS.exists() else []
 
 
+def memory():
+    """Free memory in GB, or None when it can't be told."""
+    if os.name != "nt": return None
+    import ctypes
+    class M(ctypes.Structure): _fields_ = [("n", ctypes.c_ulong), ("load", ctypes.c_ulong), *[(x, ctypes.c_ulonglong) for x in ("all", "free", "a", "b", "c", "d", "e")]]
+    m = M(); m.n = ctypes.sizeof(m); return m.free / 2**30 if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) else None
+
+
 def room(L, kind):
+    if (g := memory()) is not None and g < 6: raise ValueError(f"This computer has only {g:.0f} GB of memory free, and an analysis needs 6. Close a program or stop another analysis first.")
     if sum(.5 if x["kind"] == "stills" else 1 for x in L if x["state"] in WORKING) + (.5 if kind == "stills" else 1) > MOST: raise ValueError(f"Too much is running already. This computer manages {MOST} videos or {2 * MOST} picture cameras at a time. Stop one first.")
 
 
@@ -460,27 +469,46 @@ def run(n):
     finally: r.end.set(); time.sleep(.1)
 
 
+def alive(pid):
+    if os.name != "nt":
+        try: os.kill(pid, 0); return True
+        except PermissionError: return True
+        except OSError: return False
+    import ctypes
+    k = ctypes.WinDLL("kernel32", use_last_error=True); k.OpenProcess.restype = ctypes.c_void_p; h = k.OpenProcess(0x1000, False, int(pid))
+    if not h: return False
+    c = ctypes.c_ulong(); k.GetExitCodeProcess(ctypes.c_void_p(h), ctypes.byref(c)); k.CloseHandle(ctypes.c_void_p(h)); return c.value == 259
+
+
+@contextlib.contextmanager
+def alone(name):
+    """One process at a time. The others wait. A lock whose process has died is taken over."""
+    f = DIR / f"{name}.lock"; DIR.mkdir(parents=True, exist_ok=True)
+    while True:
+        try: h = os.open(f, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.write(h, str(os.getpid()).encode()); os.close(h); break
+        except (FileExistsError, PermissionError):
+            try:
+                p = f.read_text()
+                if not alive(int(p)) if p else time.time() - f.stat().st_mtime > 30: f.unlink(missing_ok=True); continue
+            except (OSError, ValueError): pass
+            time.sleep(1)
+    try: yield
+    finally: f.unlink(missing_ok=True)
+
+
 def judge(cam):
     from . import store, work, background
-    lock = DIR / f"judge_{cam}.lock"; DIR.mkdir(parents=True, exist_ok=True)
-    for _ in range(600):                                        # one at a time per street
-        try: os.close(os.open(lock, os.O_CREAT | os.O_EXCL)); break
-        except FileExistsError:
-            try:
-                if time.time() - lock.stat().st_mtime > 1800: lock.unlink(missing_ok=True)
-            except OSError: pass
-            time.sleep(1)
-    try:
+    with alone(f"judge_{cam}"):
         d = store.db(); K = [r["key"] for r in d.execute("select key from pieces where camera=? and video=0", (cam,))]; v = background.main_view(cam)[0]; n = len(list((ROOT / f"data/tracks/{cam}").rglob("*.jpg"))); f = ROOT / f"data/state/setup/{cam}_{v}"; had = int(f.read_text()) if f.exists() else 0
         if (n >= 2 * had or not had) and had < 20 and n:                # lanes and the size of the street, again whenever there is twice as much traffic
             os.environ.setdefault("LANE_DEVICE", "cpu")
             if (ROOT / f"data/lanes/fixed/{cam}_{v}.json").exists():
                 if n >= 4: from . import ground; ground.for_view(cam)
-            else: work.setup(cam)
+            else:
+                with alone("lanes"): work.setup(cam)                    # the lane finder needs 4 GB of memory and every core, so streets take turns
             f.parent.mkdir(parents=True, exist_ok=True); f.write_text(str(n))
         print(*store.rebuild(cam), flush=True)
         for k in K: (ROOT / f"data/clips/{cam}/{k}.mp4").unlink(missing_ok=True)
-    finally: lock.unlink(missing_ok=True)
 
 
 def redoing(cam):

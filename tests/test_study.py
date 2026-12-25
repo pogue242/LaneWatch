@@ -180,6 +180,15 @@ def test_rules():
     for b in (dict(source=""), dict(source="C:/none.mp4", name="a"), dict(source="--help", name="a"), dict(source="ftp://a/b.jpg", kind="stills", name="a"), dict(source="http://a/b.jpg", name=""), dict(source="http://a/b.jpg", name="a", end_min=-1)):
         try: begin(**b); assert 0, b
         except ValueError: pass
+    assert study.alive(os.getpid()) and not study.alive(999999); f = study.DIR / "x.lock"; study.DIR.mkdir(parents=True, exist_ok=True); f.write_text("999999"); t = time.time()
+    with study.alone("x"): assert f.read_text() == str(os.getpid()) and time.time() - t < 1          # a dead one's lock is taken over
+    assert not f.exists(); now = []; 
+    def turn():
+        with study.alone("x"): now.append(1); assert len(now) == 1; time.sleep(.2); now.pop()
+    P = [threading.Thread(target=turn) for _ in range(3)]; [p.start() for p in P]; [p.join() for p in P]; assert not now and time.time() - t > .6
+    assert study.memory() is None or 0 < study.memory() < 5000; study.memory = lambda: 3.0
+    try: study.room([], "file"); assert 0
+    except ValueError: study.memory = lambda: 20.0
     W = lambda *k: [dict(kind=x, state="running") for x in k] + [dict(kind="file", state="done")]; study.room(W("stills", "stills", "stills"), "stills"); study.room(W("file", "stills"), "stills"); study.room(W("stream"), "file")
     for L, k in ((W("file", "stream"), "stills"), (W(*["stills"] * 4), "stills"), (W("file", "stills"), "file")):
         try: study.room(L, k); assert 0, k
