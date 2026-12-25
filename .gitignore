@@ -22,6 +22,7 @@ __pycache__/
 # models: only the lane networks that were trained here
 /models/*
 !/models/lanenet2_moreall.pt
+!/models/folds_more.json
 !/models/lanenet2_all.pt
 !/models/lanenet2_0.pt
 

@@ -1,0 +1,1 @@
+{"lanes": [{"type": "crosswalk", "dir": "none", "left": [[344.6, 518.3], [406.4, 459.4]], "right": [[564.4, 518.3], [586.0, 459.4]], "conf": 0.82, "by": "found", "id": 1}, {"type": "junction", "dir": "none", "left": [[440.5, 484.6], [479.7, 434.1]], "right": [[576.9, 484.6], [594.8, 434.1]], "conf": 0.73, "by": "found", "id": 2}], "by": "lanenet2_more1"}

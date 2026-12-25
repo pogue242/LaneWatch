@@ -132,8 +132,12 @@ def drawn():
 
 
 def left_out(fold):
-    """The drawn streets that a network of the second form has never seen."""
-    return [] if fold == "moreall" else folds(drawn())[int(fold[4:])]
+    """The drawn streets that a network of the second form has never seen. The split is kept in models/folds_more.json, so it stays the same when streets are
+    added. Streets drawn later are in none of the four parts: none of the four networks has seen them. Delete the file before training more0 to more3 again."""
+    if fold == "moreall": return []
+    f = ROOT / "models/folds_more.json"
+    if not f.exists(): f.write_text(json.dumps([[Path(p).relative_to(ROOT).as_posix() for p in q] for q in folds(drawn())], indent=0))
+    return [str(ROOT / p) for p in json.loads(f.read_text())[int(fold[4:])] if (ROOT / p).exists()]
 
 
 def score(net, D):
