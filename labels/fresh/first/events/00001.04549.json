@@ -1,0 +1,229 @@
+{
+ "looks": {
+  "20261223/151609": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      163,
+      205,
+      222,
+      272
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/152116": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152615": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      187,
+      124,
+      201,
+      142
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/153058": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      108,
+      180,
+      180,
+      272
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      196,
+      124,
+      211,
+      138
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/153612": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      184,
+      126,
+      199,
+      143
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/163100": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/163558": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      134,
+      178,
+      154,
+      195
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      146,
+      168,
+      162,
+      182
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      154,
+      160,
+      168,
+      174
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      161,
+      152,
+      175,
+      163
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      172,
+      143,
+      185,
+      157
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/164604": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      170,
+      145,
+      184,
+      158
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      180,
+      137,
+      194,
+      150
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/165115": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      179,
+      138,
+      192,
+      150
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      188,
+      132,
+      201,
+      144
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

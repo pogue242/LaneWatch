@@ -1,0 +1,198 @@
+{
+ "looks": {
+  "20261223/151609": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/152051": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "yes",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      151,
+      87,
+      169,
+      106
+     ],
+     "type": "car",
+     "lanes": [
+      3
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/152559": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "no",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      135,
+      88,
+      153,
+      104
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/153047": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/163050": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "yes",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      128,
+      97,
+      147,
+      115
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      150,
+      99,
+      171,
+      118
+     ],
+     "type": "car",
+     "lanes": [
+      3
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      165,
+      133,
+      202,
+      171
+     ],
+     "type": "car",
+     "lanes": [],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "can't tell from here",
+     "proof": "keep-clear box"
+    }
+   ]
+  },
+  "20261223/163609": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "can't see",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/164048": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "yes",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      150,
+      89,
+      173,
+      107
+     ],
+     "type": "car",
+     "lanes": [
+      3
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  }
+ }
+}

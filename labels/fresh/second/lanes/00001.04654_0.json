@@ -1,0 +1,8 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[112,272],[112,140],[128,90],[136,45]], "right": [[168,272],[163,140],[148,90],[144,45]], "sure": true, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[168,272],[163,140],[148,90],[144,45]], "right": [[222,272],[205,140],[165,90],[152,45]], "sure": true, "paint": ["lane dashes"]},
+ {"id": 3, "type": "travel", "dir": "away", "left": [[222,272],[212,200],[205,150]], "right": [[278,272],[268,212],[228,150]], "sure": false, "paint": []},
+ {"id": 4, "type": "travel", "dir": "toward", "left": [[280,272],[270,212],[232,150],[180,90],[158,45]], "right": [[352,262],[340,212],[300,170],[200,90],[168,45]], "sure": false, "paint": []},
+ {"id": 5, "type": "travel", "dir": "both", "left": [[110,142],[0,150]], "right": [[110,172],[0,182]], "sure": false, "paint": ["give way dashes"]},
+ {"id": 6, "type": "junction", "dir": "none", "left": [[115,212],[115,142]], "right": [[238,212],[195,142]], "sure": true, "paint": ["yellow box"]}
+], "notes": "A24: away lanes on the left, toward on the right of the island with the no-U-turn sign; side road from the left; yellow box. Bottom-left curved strip not drawn.", "usable": true}

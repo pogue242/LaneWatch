@@ -1,0 +1,255 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus_stop",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     231
+    ],
+    [
+     50,
+     202
+    ],
+    [
+     90,
+     177
+    ],
+    [
+     125,
+     155
+    ],
+    [
+     138,
+     146
+    ]
+   ],
+   "right": [
+    [
+     20,
+     270
+    ],
+    [
+     45,
+     252
+    ],
+    [
+     75,
+     229
+    ],
+    [
+     110,
+     203
+    ],
+    [
+     138,
+     180
+    ],
+    [
+     160,
+     160
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "yellow dashed line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     20,
+     270
+    ],
+    [
+     110,
+     203
+    ],
+    [
+     138,
+     180
+    ],
+    [
+     205,
+     118
+    ],
+    [
+     225,
+     95
+    ],
+    [
+     245,
+     79
+    ]
+   ],
+   "right": [
+    [
+     100,
+     270
+    ],
+    [
+     126,
+     245
+    ],
+    [
+     160,
+     206
+    ],
+    [
+     198,
+     162
+    ],
+    [
+     222,
+     130
+    ],
+    [
+     255,
+     82
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow dashed line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     100,
+     270
+    ],
+    [
+     126,
+     245
+    ],
+    [
+     160,
+     206
+    ],
+    [
+     198,
+     162
+    ],
+    [
+     222,
+     130
+    ],
+    [
+     255,
+     82
+    ]
+   ],
+   "right": [
+    [
+     183,
+     270
+    ],
+    [
+     200,
+     240
+    ],
+    [
+     220,
+     200
+    ],
+    [
+     240,
+     158
+    ],
+    [
+     250,
+     132
+    ],
+    [
+     262,
+     85
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     183,
+     270
+    ],
+    [
+     200,
+     240
+    ],
+    [
+     220,
+     200
+    ],
+    [
+     240,
+     158
+    ],
+    [
+     250,
+     132
+    ],
+    [
+     262,
+     85
+    ]
+   ],
+   "right": [
+    [
+     264,
+     270
+    ],
+    [
+     268,
+     220
+    ],
+    [
+     271,
+     180
+    ],
+    [
+     274,
+     145
+    ],
+    [
+     272,
+     110
+    ],
+    [
+     270,
+     85
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "double red line"
+   ]
+  }
+ ],
+ "notes": "A bus stands in the bus stop in the picture; edges taken from the 08:08 clip. A truck is parked at the left curb past the side road.",
+ "usable": true
+}

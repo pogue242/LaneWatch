@@ -1,0 +1,231 @@
+{
+ "looks": {
+  "20261223/110126": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      263,
+      88,
+      292,
+      147
+     ],
+     "type": "truck",
+     "lanes": [
+      7
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "free",
+     "allowed": "no",
+     "proof": "bus stop"
+    },
+    {
+     "box": [
+      202,
+      148,
+      231,
+      178
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      222,
+      122,
+      248,
+      155
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/110641": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      263,
+      88,
+      292,
+      147
+     ],
+     "type": "truck",
+     "lanes": [
+      7
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "free",
+     "allowed": "no",
+     "proof": "bus stop"
+    }
+   ]
+  },
+  "20261223/111133": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      263,
+      88,
+      292,
+      147
+     ],
+     "type": "truck",
+     "lanes": [
+      7
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "free",
+     "allowed": "no",
+     "proof": "bus stop"
+    },
+    {
+     "box": [
+      188,
+      178,
+      204,
+      218
+     ],
+     "type": "motorcycle",
+     "lanes": [
+      4
+     ],
+     "free": "part",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/111615": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      263,
+      88,
+      292,
+      147
+     ],
+     "type": "truck",
+     "lanes": [
+      7
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "free",
+     "allowed": "no",
+     "proof": "bus stop"
+    },
+    {
+     "box": [
+      200,
+      174,
+      216,
+      210
+     ],
+     "type": "motorcycle",
+     "lanes": [
+      4
+     ],
+     "free": "part",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/112133": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "yes",
+    "4": "no",
+    "5": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      263,
+      88,
+      292,
+      147
+     ],
+     "type": "truck",
+     "lanes": [
+      7
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "none",
+     "ahead": "free",
+     "allowed": "no",
+     "proof": "bus stop"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,29 @@
+looks {'day': 156, 'night': 117} ; set aside or missed by the system 11
+lanes found (place) 169 of 302 (56%, likely 50 to 61%) ; right when it draws one 169 of 259 (65%, likely 59 to 71%) ; direction 144 of 152 (95%, likely 90 to 97%)
+   bike       3 of 8 found, 2 with the right type, the system drew 6
+   travel     144 of 230 found, 135 with the right type, the system drew 185
+   bus_stop   6 of 13 found, 6 with the right type, the system drew 13
+   parking    2 of 7 found, 1 with the right type, the system drew 2
+   bus        3 of 5 found, 2 with the right type, the system drew 16
+   crosswalk  4 of 18 found, 4 with the right type, the system drew 24
+   junction   7 of 19 found, 6 with the right type, the system drew 13
+   loading    0 of 2 found, 0 with the right type, the system drew 0
+
+day: something stands in this lane (915 lane looks, in 379 the lane wasn't found)
+   same answer 498 of 536 (93%, likely 90 to 95%) ; occupied ones found 61 of 81 (75%, likely 65 to 83%) ; with lanes not found 61 of 160 (38%, likely 31 to 46%) ; right when it says occupied 61 of 79 (77%, likely 67 to 85%)
+
+night: something stands in this lane (718 lane looks, in 289 the lane wasn't found)
+   same answer 398 of 429 (93%, likely 90 to 95%) ; occupied ones found 38 of 52 (73%, likely 60 to 83%) ; with lanes not found 38 of 94 (40%, likely 31 to 51%) ; right when it says occupied 38 of 55 (69%, likely 56 to 80%)
+
+all: something stands in this lane (1633 lane looks, in 668 the lane wasn't found)
+   same answer 896 of 965 (93%, likely 91 to 94%) ; occupied ones found 99 of 133 (74%, likely 66 to 81%) ; with lanes not found 99 of 254 (39%, likely 33 to 45%) ; right when it says occupied 99 of 134 (74%, likely 66 to 81%)
+
+share occupied over 143 found lanes: labels 13.8%, system 13.9%, a lane is off by 6.3% on average
+
+day vehicles seen 131 of 222 (59%, likely 52 to 65%) ; kind right 112 of 131 (85%, likely 78 to 91%)
+   stays {'no>no': 121, 'no>not seen': 59, 'no>yes': 2, 'yes>no': 2, 'yes>not seen': 32, 'yes>yes': 6}
+   blocks {'no>blocking': 3, 'no>bus_stop': 2, 'no>not seen': 69, 'no>unsure': 23, 'no>waiting': 99, 'nothing>allowed': 5, 'nothing>unsure': 52, 'nothing>waiting': 109, 'open>not seen': 22, 'open>unsure': 4}
+
+night vehicles seen 79 of 124 (64%, likely 55 to 72%) ; kind right 63 of 79 (80%, likely 70 to 87%)
+   stays {'no>no': 67, 'no>not seen': 27, 'no>yes': 4, 'yes>no': 3, 'yes>not seen': 18, 'yes>yes': 5}
+   blocks {'no>blocking': 1, 'no>bus_stop': 1, 'no>not seen': 36, 'no>unsure': 26, 'no>waiting': 48, 'nothing>allowed': 2, 'nothing>regular': 2, 'nothing>unsure': 38, 'nothing>waiting': 69, 'open>not seen': 9, 'open>unsure': 1, 'open>waiting': 2}

@@ -1,0 +1,185 @@
+{
+ "looks": {
+  "20261223/082544": {
+   "usable": false,
+   "stands": [],
+   "note": "camera has moved, drawn lanes do not fit the road"
+  },
+  "20261223/083047": {
+   "usable": false,
+   "stands": [],
+   "note": "camera has moved, drawn lanes do not fit the road"
+  },
+  "20261223/084543": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      150,
+      70,
+      164,
+      87
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      149,
+      61,
+      162,
+      72
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      171,
+      68,
+      187,
+      85
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/085049": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      126,
+      68,
+      142,
+      88
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      148,
+      67,
+      164,
+      88
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      173,
+      70,
+      187,
+      88
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      170,
+      62,
+      186,
+      84
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/085542": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      126,
+      72,
+      142,
+      87
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      147,
+      73,
+      163,
+      95
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      149,
+      61,
+      162,
+      74
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      149,
+      49,
+      161,
+      61
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      170,
+      64,
+      185,
+      85
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

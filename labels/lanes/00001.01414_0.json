@@ -1,0 +1,279 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     109,
+     270
+    ],
+    [
+     106,
+     215
+    ],
+    [
+     103,
+     200
+    ]
+   ],
+   "right": [
+    [
+     158,
+     272
+    ],
+    [
+     138,
+     192
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     104,
+     161
+    ],
+    [
+     105,
+     128
+    ],
+    [
+     106,
+     90
+    ],
+    [
+     106,
+     60
+    ]
+   ],
+   "right": [
+    [
+     127,
+     153
+    ],
+    [
+     129,
+     150
+    ],
+    [
+     120,
+     110
+    ],
+    [
+     114,
+     74
+    ],
+    [
+     113,
+     60
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     158,
+     272
+    ],
+    [
+     138,
+     192
+    ],
+    [
+     129,
+     150
+    ],
+    [
+     120,
+     110
+    ],
+    [
+     114,
+     74
+    ],
+    [
+     113,
+     60
+    ]
+   ],
+   "right": [
+    [
+     216,
+     270
+    ],
+    [
+     203,
+     242
+    ],
+    [
+     185,
+     206
+    ],
+    [
+     170,
+     173
+    ],
+    [
+     151,
+     134
+    ],
+    [
+     121,
+     64
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "thick solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     216,
+     270
+    ],
+    [
+     203,
+     242
+    ],
+    [
+     185,
+     206
+    ],
+    [
+     170,
+     173
+    ],
+    [
+     151,
+     134
+    ],
+    [
+     121,
+     64
+    ]
+   ],
+   "right": [
+    [
+     283,
+     270
+    ],
+    [
+     268,
+     252
+    ],
+    [
+     239,
+     215
+    ],
+    [
+     183,
+     140
+    ],
+    [
+     160,
+     108
+    ],
+    [
+     130,
+     70
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     283,
+     270
+    ],
+    [
+     268,
+     252
+    ],
+    [
+     239,
+     215
+    ],
+    [
+     183,
+     140
+    ],
+    [
+     160,
+     108
+    ],
+    [
+     130,
+     70
+    ]
+   ],
+   "right": [
+    [
+     342,
+     270
+    ],
+    [
+     268,
+     193
+    ],
+    [
+     213,
+     134
+    ],
+    [
+     173,
+     104
+    ],
+    [
+     153,
+     82
+    ],
+    [
+     141,
+     66
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  }
+ ],
+ "notes": "The bus lane on the left is broken at the side road (y=161 to 192); that gap is left out.",
+ "usable": true
+}

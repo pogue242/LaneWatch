@@ -1,0 +1,416 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     31,
+     270
+    ],
+    [
+     31,
+     200
+    ],
+    [
+     33,
+     160
+    ],
+    [
+     35,
+     131
+    ]
+   ],
+   "right": [
+    [
+     117,
+     270
+    ],
+    [
+     83,
+     197
+    ],
+    [
+     62,
+     148
+    ],
+    [
+     56,
+     131
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "thick solid line",
+    "double red line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     117,
+     270
+    ],
+    [
+     83,
+     197
+    ],
+    [
+     62,
+     148
+    ],
+    [
+     56,
+     131
+    ]
+   ],
+   "right": [
+    [
+     179,
+     270
+    ],
+    [
+     149,
+     235
+    ],
+    [
+     118,
+     192
+    ],
+    [
+     97,
+     165
+    ],
+    [
+     70,
+     131
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "thick solid line",
+    "dashed divider"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     179,
+     270
+    ],
+    [
+     149,
+     235
+    ],
+    [
+     118,
+     192
+    ],
+    [
+     97,
+     165
+    ],
+    [
+     70,
+     131
+    ]
+   ],
+   "right": [
+    [
+     261,
+     270
+    ],
+    [
+     190,
+     202
+    ],
+    [
+     150,
+     177
+    ],
+    [
+     105,
+     145
+    ],
+    [
+     90,
+     131
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dashed divider"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     322,
+     284
+    ],
+    [
+     276,
+     257
+    ],
+    [
+     220,
+     218
+    ],
+    [
+     163,
+     180
+    ],
+    [
+     120,
+     150
+    ],
+    [
+     101,
+     134
+    ]
+   ],
+   "right": [
+    [
+     352,
+     264
+    ],
+    [
+     302,
+     237
+    ],
+    [
+     240,
+     203
+    ],
+    [
+     187,
+     177
+    ],
+    [
+     138,
+     148
+    ],
+    [
+     114,
+     134
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed divider"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     352,
+     264
+    ],
+    [
+     302,
+     237
+    ],
+    [
+     240,
+     203
+    ],
+    [
+     187,
+     177
+    ],
+    [
+     138,
+     148
+    ],
+    [
+     114,
+     134
+    ]
+   ],
+   "right": [
+    [
+     352,
+     240
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     252,
+     192
+    ],
+    [
+     200,
+     167
+    ],
+    [
+     160,
+     148
+    ],
+    [
+     131,
+     134
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed divider",
+    "solid line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     352,
+     240
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     252,
+     192
+    ],
+    [
+     200,
+     167
+    ],
+    [
+     160,
+     148
+    ],
+    [
+     131,
+     134
+    ]
+   ],
+   "right": [
+    [
+     352,
+     216
+    ],
+    [
+     305,
+     198
+    ],
+    [
+     268,
+     184
+    ],
+    [
+     200,
+     156
+    ],
+    [
+     170,
+     146
+    ],
+    [
+     143,
+     134
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "solid line that sets it apart",
+    "red line"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "bus_stop",
+   "dir": "both",
+   "left": [
+    [
+     34,
+     205
+    ],
+    [
+     34,
+     180
+    ],
+    [
+     35,
+     158
+    ]
+   ],
+   "right": [
+    [
+     66,
+     205
+    ],
+    [
+     58,
+     180
+    ],
+    [
+     51,
+     158
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dotted box"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "bus_stop",
+   "dir": "both",
+   "left": [
+    [
+     352,
+     240
+    ],
+    [
+     300,
+     214
+    ],
+    [
+     255,
+     193
+    ]
+   ],
+   "right": [
+    [
+     352,
+     216
+    ],
+    [
+     305,
+     198
+    ],
+    [
+     255,
+     178
+    ]
+   ],
+   "type_from": "sign",
+   "paint": [
+    "shelter and stop pole"
+   ]
+  }
+ ],
+ "notes": "The dotted box in the left bus lane is a bus stop. The stop line of the away side is hidden by traffic: lanes end at the signal posts (y 131). Beyond the crossing every lane is under 12 px. Bus stop on the right: no box seen, 20 m of curb at the shelter estimated.",
+ "usable": true
+}

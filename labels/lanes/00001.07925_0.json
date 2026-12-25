@@ -1,0 +1,244 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     107,
+     270
+    ],
+    [
+     108,
+     200
+    ],
+    [
+     109,
+     165
+    ],
+    [
+     111,
+     130
+    ],
+    [
+     115,
+     75
+    ],
+    [
+     118,
+     62
+    ]
+   ],
+   "right": [
+    [
+     198,
+     268
+    ],
+    [
+     187,
+     240
+    ],
+    [
+     161,
+     155
+    ],
+    [
+     148,
+     120
+    ],
+    [
+     135,
+     88
+    ],
+    [
+     129,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "double yellow line",
+    "dashed white line",
+    "20"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     198,
+     268
+    ],
+    [
+     187,
+     240
+    ],
+    [
+     175,
+     200
+    ],
+    [
+     172,
+     187
+    ]
+   ],
+   "right": [
+    [
+     265,
+     270
+    ],
+    [
+     240,
+     233
+    ],
+    [
+     218,
+     200
+    ],
+    [
+     209,
+     187
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     265,
+     270
+    ],
+    [
+     240,
+     233
+    ],
+    [
+     218,
+     200
+    ],
+    [
+     209,
+     187
+    ]
+   ],
+   "right": [
+    [
+     327,
+     268
+    ],
+    [
+     284,
+     220
+    ],
+    [
+     252,
+     187
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "double yellow line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     172,
+     187
+    ],
+    [
+     161,
+     155
+    ],
+    [
+     148,
+     120
+    ],
+    [
+     135,
+     88
+    ],
+    [
+     129,
+     62
+    ]
+   ],
+   "right": [
+    [
+     252,
+     187
+    ],
+    [
+     209,
+     140
+    ],
+    [
+     170,
+     104
+    ],
+    [
+     157,
+     91
+    ],
+    [
+     149,
+     78
+    ],
+    [
+     143,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "away",
+   "left": [
+    [
+     110,
+     147
+    ],
+    [
+     113,
+     104
+    ]
+   ],
+   "right": [
+    [
+     137,
+     147
+    ],
+    [
+     130,
+     104
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "worn white words, probably BUS STOP"
+   ]
+  }
+ ],
+ "notes": "Lane 4 splits into lanes 2 and 3 at y=187. The bus stop box is too worn to place exactly.",
+ "usable": true
+}

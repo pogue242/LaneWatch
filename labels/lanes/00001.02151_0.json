@@ -1,0 +1,279 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     104,
+     270
+    ],
+    [
+     92,
+     205
+    ],
+    [
+     81,
+     152
+    ]
+   ],
+   "right": [
+    [
+     154,
+     270
+    ],
+    [
+     139,
+     230
+    ],
+    [
+     112,
+     170
+    ],
+    [
+     103,
+     148
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line",
+    "double yellow line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     154,
+     270
+    ],
+    [
+     139,
+     230
+    ],
+    [
+     112,
+     170
+    ],
+    [
+     103,
+     148
+    ]
+   ],
+   "right": [
+    [
+     208,
+     270
+    ],
+    [
+     187,
+     238
+    ],
+    [
+     157,
+     193
+    ],
+    [
+     142,
+     170
+    ],
+    [
+     125,
+     147
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     208,
+     270
+    ],
+    [
+     187,
+     238
+    ],
+    [
+     157,
+     193
+    ],
+    [
+     142,
+     170
+    ],
+    [
+     125,
+     147
+    ]
+   ],
+   "right": [
+    [
+     253,
+     270
+    ],
+    [
+     217,
+     220
+    ],
+    [
+     165,
+     147
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bike",
+   "dir": "toward",
+   "left": [
+    [
+     253,
+     270
+    ],
+    [
+     217,
+     220
+    ],
+    [
+     165,
+     147
+    ]
+   ],
+   "right": [
+    [
+     280,
+     270
+    ],
+    [
+     253,
+     238
+    ],
+    [
+     240,
+     227
+    ],
+    [
+     198,
+     178
+    ],
+    [
+     190,
+     162
+    ],
+    [
+     170,
+     147
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "solid white line",
+    "dashed white line",
+    "double yellow line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bike",
+   "dir": "both",
+   "left": [
+    [
+     184,
+     145
+    ],
+    [
+     186,
+     132
+    ],
+    [
+     200,
+     121
+    ],
+    [
+     226,
+     117
+    ]
+   ],
+   "right": [
+    [
+     196,
+     145
+    ],
+    [
+     204,
+     132
+    ],
+    [
+     214,
+     124
+    ],
+    [
+     230,
+     120
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "blue surface"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     81,
+     150
+    ],
+    [
+     74,
+     125
+    ],
+    [
+     90,
+     113
+    ]
+   ],
+   "right": [
+    [
+     160,
+     142
+    ],
+    [
+     164,
+     126
+    ],
+    [
+     180,
+     117
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  }
+ ],
+ "notes": "The road across the junction is not split into lanes.",
+ "usable": true
+}

@@ -1,0 +1,6 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[200,288],[150,200],[120,140],[105,100]], "right": [[290,288],[205,200],[150,140],[125,100]], "sure": false, "paint": []},
+ {"id": 2, "type": "travel", "dir": "toward", "left": [[290,288],[205,200],[150,140],[125,100]], "right": [[352,250],[260,200],[175,140],[140,100]], "sure": false, "paint": []},
+ {"id": 3, "type": "parking", "dir": "none", "left": [[75,288],[92,200],[105,160]], "right": [[118,288],[122,200],[122,160]], "sure": false, "paint": []},
+ {"id": 4, "type": "travel", "dir": "both", "left": [[118,288],[122,200],[122,160]], "right": [[160,288],[140,200],[130,160]], "sure": false, "paint": []}
+], "notes": "Hanger Lane: main carriageway sweeping from far left-centre to near right; on the left a service road in front of shops where cars stand all day (assumed parking).", "usable": true}

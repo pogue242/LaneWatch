@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "JamCams_00001.02151",
+  "name": "Romford Rd / Tennyson Rd",
+  "lat": 51.5421,
+  "lon": 0.00524,
+  "view": "ZOOM WEST-The Grove",
+  "survey": 1,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04235",
+  "name": "Horseferry Rd/Marsham St",
+  "lat": 51.4949,
+  "lon": -0.12891,
+  "view": "North - Marsham St twds P Sq",
+  "survey": 7,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06649",
+  "name": "Goldhawk Rd/Hammersmith Grove",
+  "lat": 51.5021,
+  "lon": -0.22886,
+  "view": "Zoom east - tube station",
+  "survey": 12,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04653",
+  "name": "A24 South of Trevelyan Rd",
+  "lat": 51.424,
+  "lon": -0.17185,
+  "view": "SOUTH - A24 jct Blackshaw Road",
+  "survey": 16,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04331",
+  "name": "Kennington Oval",
+  "lat": 51.483,
+  "lon": -0.11599,
+  "view": "Kennington Oval - N\\/West",
+  "survey": 22,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.06518",
+  "name": "St Georges Sq/Lupus St",
+  "lat": 51.4887,
+  "lon": -0.13477,
+  "view": "West zoom - Clavert Street jct",
+  "survey": 26,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02158",
+  "name": "Romford Rd / Carlton Rd",
+  "lat": 51.5497,
+  "lon": 0.04485,
+  "view": "EAST-A113 Romford Rd twds Ilford",
+  "survey": 91,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.02156",
+  "name": "Romford Rd / Green St",
+  "lat": 51.547,
+  "lon": 0.03182,
+  "view": "EAST-A113 Romford Rd",
+  "survey": 101,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08863",
+  "name": "A4202 Park Lane/North Row",
+  "lat": 51.5127,
+  "lon": -0.15787,
+  "view": "Zoom - Upper Brook St jct",
+  "survey": 102,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03850",
+  "name": "Walworth Rd/Heygate St",
+  "lat": 51.4918,
+  "lon": -0.09814,
+  "view": "Zoom towards Rodney Road",
+  "survey": 104,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03816",
+  "name": "A21 Bromley Rd/Callander Rd",
+  "lat": 51.435,
+  "lon": -0.0178,
+  "view": "South (A21 twds Downham)",
+  "survey": 105,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04528",
+  "name": "A23 Streatham H/Barrhill Rd",
+  "lat": 51.4403,
+  "lon": -0.12581,
+  "view": "South - A23 Streatham Hill",
+  "survey": 113,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08923",
+  "name": "Baker St/S of Park Rd",
+  "lat": 51.5236,
+  "lon": -0.15811,
+  "view": "Zoom - Outer Circle",
+  "survey": 116,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07358",
+  "name": "A501 W of Mabledon Place",
+  "lat": 51.5283,
+  "lon": -0.12807,
+  "view": "Zoom-Eversholt Street jct",
+  "survey": 117,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04511",
+  "name": "Brixton Hill / Elm Park",
+  "lat": 51.4517,
+  "lon": -0.12151,
+  "view": "Zoom - Upper Tulse Hill jct",
+  "survey": 180,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01439",
+  "name": "Shoreditch High St/Batemans Row",
+  "lat": 51.5252,
+  "lon": -0.07732,
+  "view": "Batemans Row",
+  "survey": 182,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07925",
+  "name": "A5 Kilburn High Rd/Willesden Ln",
+  "lat": 51.5417,
+  "lon": -0.19768,
+  "view": "NORTH - A5 twds Cricklewood",
+  "survey": 184,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04606",
+  "name": "Kennington Pk Rd/Braganza St",
+  "lat": 51.4868,
+  "lon": -0.10738,
+  "view": "Kennington Park Rd - Nth",
+  "survey": 191,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04322",
+  "name": "Vauxhall Brd Rd/Stanford St",
+  "lat": 51.4916,
+  "lon": -0.1359,
+  "view": "Zoom west twds Rochester Row jct",
+  "survey": 193,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04343",
+  "name": "Camberwell New Rd/Lotian Rd",
+  "lat": 51.4772,
+  "lon": -0.10062,
+  "view": "S\\/EAST-A202 Camberwell New Rd",
+  "survey": 202,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04542",
+  "name": "London Rd/Craignish Av",
+  "lat": 51.4085,
+  "lon": -0.12186,
+  "view": "NORTH - A23 London Rd twds Streatham",
+  "survey": 205,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02315",
+  "name": "Barking Rd/Green St",
+  "lat": 51.5303,
+  "lon": 0.03772,
+  "view": "EAST - Barking Road twds East Ham",
+  "survey": 207,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02100",
+  "name": "Whitechapel High St/Mansell St",
+  "lat": 51.5144,
+  "lon": -0.0741,
+  "view": "ZOOM - Whitechapel High St corner with Commerical St",
+  "survey": 273,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03803",
+  "name": "A21 North of Davenport Rd",
+  "lat": 51.4498,
+  "lon": -0.01692,
+  "view": "NORTH -  A21 twds Lewisham",
+  "survey": 283,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09612",
+  "name": "Seven Sisters Rd/Woodberry Grove",
+  "lat": 51.5724,
+  "lon": -0.09077,
+  "view": "Seven Sisters Rd - N\\/ East",
+  "survey": 288,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04633",
+  "name": "Battersea Pk Rd/Albert Bridge",
+  "lat": 51.4728,
+  "lon": -0.16235,
+  "view": "NORTH-Albert Bridge Road",
+  "survey": 297,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09732",
+  "name": "A1 Archway Rd/Bakers Ln",
+  "lat": 51.5818,
+  "lon": -0.15644,
+  "view": "NORTH - Great North Road",
+  "survey": 360,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.01426",
+  "name": "A10 High Rd/Forster Rd",
+  "lat": 51.5919,
+  "lon": -0.07001,
+  "view": "SOUTH-Zoom Monument Way Jct",
+  "survey": 364,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03708",
+  "name": "Lee High Rd/Old Rd",
+  "lat": 51.4586,
+  "lon": 0.00287,
+  "view": "EAST-Lee High Rd",
+  "survey": 368,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04609",
+  "name": "A3 Clapham Rd/Handforth Street",
+  "lat": 51.4798,
+  "lon": -0.1145,
+  "view": "SOUTH - Clapham Rd",
+  "survey": 376,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03674",
+  "name": "A2 New Cross Rd/Lewisham Way",
+  "lat": 51.4757,
+  "lon": -0.03625,
+  "view": "West (twds Peckham)",
+  "survey": 383,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03505",
+  "name": "Tooley St/Abbots Lane",
+  "lat": 51.5039,
+  "lon": -0.08136,
+  "view": "Tooley St towards Tower Br",
+  "survey": 387,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03805",
+  "name": "A21 Rushey Grn/Ringstead Rd",
+  "lat": 51.4469,
+  "lon": -0.01896,
+  "view": "North - Towards Lewisham",
+  "survey": 389,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.02339",
+  "name": "High Rd/Ruckholt Rd",
+  "lat": 51.5584,
+  "lon": -0.00707,
+  "view": "Zoom south - Leyton tube station",
+  "survey": 451,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09550",
+  "name": "Camden High St/Mary Tce",
+  "lat": 51.5367,
+  "lon": -0.14074,
+  "view": "North - Camden High St twds Britannia Jct",
+  "survey": 457,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09603",
+  "name": "Camden Rd/Hillmarton Rd",
+  "lat": 51.5533,
+  "lon": -0.12327,
+  "view": "Camden Rd - N\\/East",
+  "survey": 460,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04505",
+  "name": "Brixton Rd/Island Place",
+  "lat": 51.4783,
+  "lon": -0.11223,
+  "view": "SOUTH-Brixton Rd",
+  "survey": 461,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.08963",
+  "name": "Finchley Rd/Goldhurst Terrace",
+  "lat": 51.5463,
+  "lon": -0.1792,
+  "view": "SOUT- A41 twds Swiss Cottage",
+  "survey": 463,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.06552",
+  "name": "Battersea Brdg Rd/Ethelburga St",
+  "lat": 51.4768,
+  "lon": -0.1684,
+  "view": "Zoom-Battersea Bridge",
+  "survey": 470,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03663",
+  "name": "A2 New Cross Rd/St James",
+  "lat": 51.475,
+  "lon": -0.03958,
+  "view": "Zoom - Sainsburys access road",
+  "survey": 476,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09560",
+  "name": "Camden Rd/St Pancras Way",
+  "lat": 51.5427,
+  "lon": -0.13742,
+  "view": "SE - St Pancras Way",
+  "survey": 551,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02307",
+  "name": "Barking Rd / W of Bartle Ave",
+  "lat": 51.5325,
+  "lon": 0.05065,
+  "view": "East zoom - A117 staggered junction (Winter only, not summer)",
+  "survey": 557,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01414",
+  "name": "A10 Stoke Newington Rd/Barretts Grove",
+  "lat": 51.5522,
+  "lon": -0.07486,
+  "view": "Zoom-Shacklewell Lane jct",
+  "survey": 558,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06688",
+  "name": "Uxbridge Rd/Chapel Rd",
+  "lat": 51.5109,
+  "lon": -0.31884,
+  "view": "EAST - A4020 Uxbridge Rd",
+  "survey": 561,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01442",
+  "name": "Stamford Hill/Egerton Rd",
+  "lat": 51.5743,
+  "lon": -0.07221,
+  "view": "North (A10 twds Tottenham)",
+  "survey": 567,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.09726",
+  "name": "Upper St/Theberton St",
+  "lat": 51.538,
+  "lon": -0.10247,
+  "view": "North - Upper Street",
+  "survey": 632,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01433",
+  "name": "Clapton Common/Lewstone Place",
+  "lat": 51.5729,
+  "lon": -0.07074,
+  "view": "West (A107 twds Stamford Hill)",
+  "survey": 643,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09641",
+  "name": "Finchley Rd/Langland Grdns",
+  "lat": 51.5514,
+  "lon": -0.1848,
+  "view": "SOUTH-Finchley Rd twds Swiss Cottage",
+  "survey": 645,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03612",
+  "name": "St Georges Rd/Hayles St",
+  "lat": 51.4958,
+  "lon": -0.10358,
+  "view": "SOUTH-Hayles St",
+  "survey": 653,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01302",
+  "name": "Gt Eastern St/Holywell Ln",
+  "lat": 51.5241,
+  "lon": -0.07984,
+  "view": "Zoom SE-A10 jct",
+  "survey": 654,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01413",
+  "name": "A10 Stoke Newington Rd/Millers Terrace",
+  "lat": 51.5512,
+  "lon": -0.075,
+  "view": "SOUTH - Stoke Newington Rd",
+  "survey": 724,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03704",
+  "name": "A20 Lee High Rd/Marischal Rd",
+  "lat": 51.4613,
+  "lon": -0.0059,
+  "view": "N\\/West - Lee High Rd",
+  "survey": 730,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04608",
+  "name": "A3 Clapham Rd/Elias Place",
+  "lat": 51.4808,
+  "lon": -0.11356,
+  "view": "NORTH - Clapham Rd\\/Kennington Pk Rd",
+  "survey": 733,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02202",
+  "name": "Burdett Rd/Eric St",
+  "lat": 51.5208,
+  "lon": -0.03275,
+  "view": "SOUTH-A1205 Burdett Rd",
+  "survey": 748,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04674",
+  "name": "High St Colliers Wd/Cavendish Rd",
+  "lat": 51.4188,
+  "lon": -0.17743,
+  "view": "SOUTH zoom - Priory Road jct",
+  "survey": 749,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02110",
+  "name": "Bow Rd/Alfred St",
+  "lat": 51.5271,
+  "lon": -0.0255,
+  "view": "Bow Road N\\/B",
+  "survey": 43,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03815",
+  "name": "A21 Bromley Rd/Newquay Rd",
+  "lat": 51.4371,
+  "lon": -0.0185,
+  "view": "South (A21 twds Downham)",
+  "survey": 47,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01441",
+  "name": "Stamford Hill/Dunsmure Road",
+  "lat": 51.5702,
+  "lon": -0.07297,
+  "view": "SOUTH - Stamford Hill",
+  "survey": 50,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03654",
+  "name": "Old Kent Rd/Glengall Rd",
+  "lat": 51.4861,
+  "lon": -0.07211,
+  "view": "N\\/WEST-A2 Old Kent Rd",
+  "survey": 57,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01438",
+  "name": "Stoke Newington Rd/Evering Rd",
+  "lat": 51.5571,
+  "lon": -0.07466,
+  "view": "Evering Rd",
+  "survey": 58,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04530",
+  "name": "A23 Streatham H Rd/Kingscourt Rd",
+  "lat": 51.4344,
+  "lon": -0.12845,
+  "view": "South-A23 twds Croydon",
+  "survey": 60,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01432",
+  "name": "Lr Clapton Rd/Thislewaite Rd",
+  "lat": 51.557,
+  "lon": -0.05594,
+  "view": "North (Lea Bridge Roundabout",
+  "survey": 66,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04655",
+  "name": "A24 Morden Rd/Dorset Road",
+  "lat": 51.4075,
+  "lon": -0.19236,
+  "view": "Zoom - Morden Hall Roundabout",
+  "survey": 77,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04616",
+  "name": "A3 Clapham Rd/Lingham St",
+  "lat": 51.4712,
+  "lon": -0.12362,
+  "view": "North - Clapham Rd twds Stockwell Jct",
+  "survey": 79,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04613",
+  "name": "A3 Clapham Rd/Stockwell Park Rd",
+  "lat": 51.4745,
+  "lon": -0.12035,
+  "view": "NORTH-A3 Clapham Rd",
+  "survey": 81,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04333",
+  "name": "Camberwell New Rd/Foxley Rd",
+  "lat": 51.4799,
+  "lon": -0.10755,
+  "view": "S\\/EAST-Camberwell New Rd",
+  "survey": 84,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09614",
+  "name": "Seven Sisters Rd/Amhurst Pk",
+  "lat": 51.5736,
+  "lon": -0.08793,
+  "view": "North - twds Amhurst Park and Tottenham",
+  "survey": 85,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06716",
+  "name": "A205 Upper Rmond Rd/Carlton Rd",
+  "lat": 51.4643,
+  "lon": -0.2734,
+  "view": "SOUTH-Coval Rd",
+  "survey": 89,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04506",
+  "name": "Acre Lane/Coldharbour Lane",
+  "lat": 51.4614,
+  "lon": -0.11563,
+  "view": "Zoom - St Matthews Road jct",
+  "survey": 121,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02255",
+  "name": "Commercial Rd/Dean Cross St",
+  "lat": 51.5143,
+  "lon": -0.05451,
+  "view": "WEST-A13 Commercial Rd twds Whitechapel",
+  "survey": 125,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02269",
+  "name": "Commercial Rd/Westport St",
+  "lat": 51.5132,
+  "lon": -0.04356,
+  "view": "Zoom - Butcher Row jct",
+  "survey": 139,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.03750",
+  "name": "A205 north of Broad Walk",
+  "lat": 51.4695,
+  "lon": 0.05439,
+  "view": "North (A205 twds Woolwich)",
+  "survey": 145,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04672",
+  "name": "Crown Lane/Grasmere Avenue",
+  "lat": 51.4018,
+  "lon": -0.19698,
+  "view": "Zoom - Links Avenue jct",
+  "survey": 146,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04643",
+  "name": "Battersea Park Rd/Forfar Rd",
+  "lat": 51.4747,
+  "lon": -0.15454,
+  "view": "EAST-Battersea Pk Rd",
+  "survey": 147,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02115",
+  "name": "Mile End Rd/Globe Rd",
+  "lat": 51.5218,
+  "lon": -0.04605,
+  "view": "WEST-A11 Mile End Rd twd Whitechapel Rd",
+  "survey": 151,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04610",
+  "name": "A3 Clapham Rd/Crewdson Rd",
+  "lat": 51.4793,
+  "lon": -0.11531,
+  "view": "IRID - Clapham Rd South",
+  "survey": 162,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04665",
+  "name": "Upper Tooting Rd/Ansell Rd",
+  "lat": 51.4327,
+  "lon": -0.16385,
+  "view": "SOUTH-A24 twds Colliers Wood",
+  "survey": 164,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04605",
+  "name": "Kennington Pk Rd/Penton Pl",
+  "lat": 51.4902,
+  "lon": -0.10411,
+  "view": "S\\/West - A3 Kennington Park Rd",
+  "survey": 167,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09606",
+  "name": "Seven Sisters Rd by Sussex Way",
+  "lat": 51.56,
+  "lon": -0.11566,
+  "view": "Zoom to view the Nags Head Junction",
+  "survey": 170,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03601",
+  "name": "Blackfriars Rd/Stamford St",
+  "lat": 51.5072,
+  "lon": -0.10443,
+  "view": "Zoom-Victoria Embankment jct",
+  "survey": 171,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04667",
+  "name": "Balham Hill/Hazelbourne Road",
+  "lat": 51.452,
+  "lon": -0.14787,
+  "view": "Zoom - The Avenue junction",
+  "survey": 177,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09753",
+  "name": "Green Lanes- St Ann",
+  "lat": 51.5828,
+  "lon": -0.09972,
+  "view": "SOUTH-Green Lanes twds Manor House",
+  "survey": 179,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04507",
+  "name": "Brixton Rd/Stockwell Pk",
+  "lat": 51.466,
+  "lon": -0.11345,
+  "view": "St Johns Walk",
+  "survey": 216,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02105",
+  "name": "Mile End Rd/Cephas Ave",
+  "lat": 51.5212,
+  "lon": -0.04894,
+  "view": "Zoom East- Globe Road jct",
+  "survey": 219,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06923",
+  "name": "Bath Rd / Oxford Ave",
+  "lat": 51.4807,
+  "lon": -0.42447,
+  "view": "WEST-A4 towards M4 Spur",
+  "survey": 221,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07350",
+  "name": "City Road/Old Street",
+  "lat": 51.5262,
+  "lon": -0.08771,
+  "view": "Old Street west of City Road",
+  "survey": 228,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03765",
+  "name": "Stanstead Rd/Blythe Hill Lane",
+  "lat": 51.4422,
+  "lon": -0.03345,
+  "view": "NORTH-Blythe Hill Ln",
+  "survey": 239,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09723",
+  "name": "Holloway Rd Nth Rupert Rd",
+  "lat": 51.5628,
+  "lon": -0.12724,
+  "view": "North (A1 twds Highgate)",
+  "survey": 243,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01422",
+  "name": "A10 Stamford Hill/Lampard Grove",
+  "lat": 51.5669,
+  "lon": -0.07286,
+  "view": "Stamford Hill - South",
+  "survey": 268,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02104",
+  "name": "Mile End Rd/Cleveland Way",
+  "lat": 51.5205,
+  "lon": -0.05217,
+  "view": "EAST-Mile End Rd",
+  "survey": 300,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.05750",
+  "name": "Wandworth Bridge/York Rd",
+  "lat": 51.4629,
+  "lon": -0.18602,
+  "view": "Zoom NORTH Wandsworth Bridge",
+  "survey": 302,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04668",
+  "name": "Tooting High St/Selkirk Rd",
+  "lat": 51.4291,
+  "lon": -0.16703,
+  "view": "Tooting High Street South",
+  "survey": 311,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03700",
+  "name": "A20 Lewisham Way/Parkfield Rd",
+  "lat": 51.4745,
+  "lon": -0.03458,
+  "view": "WEST - Lewisham Way",
+  "survey": 312,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04534",
+  "name": "A23 Brixton Rd/Hillyard St",
+  "lat": 51.4741,
+  "lon": -0.11272,
+  "view": "NORTH-A23 Brixton Road",
+  "survey": 321,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02106",
+  "name": "Mile End Rd/Harford St",
+  "lat": 51.5229,
+  "lon": -0.04004,
+  "view": "WEST-Mile End Rd twd Whitechapel Rd",
+  "survey": 326,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04536",
+  "name": "A23 Brixton Rd/Wynne Rd",
+  "lat": 51.4692,
+  "lon": -0.1125,
+  "view": "NORTH-A23 Brixton Rd",
+  "survey": 329,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01409",
+  "name": "A10 South of St Peters Way",
+  "lat": 51.5406,
+  "lon": -0.07668,
+  "view": "Zoom - Downham Rd jct",
+  "survey": 328,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06683",
+  "name": "The Vale / Eastman Rd",
+  "lat": 51.5064,
+  "lon": -0.26049,
+  "view": "Zoom - Acton town centre",
+  "survey": 392,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04624",
+  "name": "East Hill/Geraldinie Rd",
+  "lat": 51.4575,
+  "lon": -0.18575,
+  "view": "EAST - East Hill",
+  "survey": 394,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09718",
+  "name": "Archway Rd/Gladsmuir Rd",
+  "lat": 51.5686,
+  "lon": -0.13639,
+  "view": "VMS Sign 3\\/706",
+  "survey": 396,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04533",
+  "name": "A23 Streatham H Rd/Heathdene Rd",
+  "lat": 51.4163,
+  "lon": -0.12528,
+  "view": "A23 N\\/B",
+  "survey": 417,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04485",
+  "name": "Stockwell Rd/Stockwell Ln",
+  "lat": 51.4697,
+  "lon": -0.12007,
+  "view": "SOUTH - Stockwell Rd twds Brixton",
+  "survey": 419,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02025",
+  "name": "Leman St / Prescot St",
+  "lat": 51.512,
+  "lon": -0.06927,
+  "view": "SOUTH-Leman St",
+  "survey": 411,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.06740",
+  "name": "A312 south of Rosslyn Av",
+  "lat": 51.4562,
+  "lon": -0.40933,
+  "view": "Zoom - Staines Road jct",
+  "survey": 481,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01605",
+  "name": "Lower Clapton Rd/Rowhill Rd",
+  "lat": 51.5541,
+  "lon": -0.05403,
+  "view": "Rowhill Rd",
+  "survey": 482,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07393",
+  "name": "Baker St/ Marylebone Rd",
+  "lat": 51.522,
+  "lon": -0.1576,
+  "view": "Zoom-Allsop Place (Madame Tussauds)",
+  "survey": 489,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.02102",
+  "name": "Whitechapel Rd / Plumbers Row",
+  "lat": 51.5173,
+  "lon": -0.06668,
+  "view": "WEST-A11 Whitechapel Rd",
+  "survey": 491,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04220",
+  "name": "Stamford St/Broadwall",
+  "lat": 51.5069,
+  "lon": -0.10845,
+  "view": "East (twds Blackfriars Bridge)",
+  "survey": 496,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03611",
+  "name": "London Rd/Thomas Doyle St",
+  "lat": 51.498,
+  "lon": -0.10376,
+  "view": "SOUTH-London Rd",
+  "survey": 497,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07375",
+  "name": "Harrow Rd/Grt Western Rd",
+  "lat": 51.5243,
+  "lon": -0.20166,
+  "view": "South (Great Western Road twds Notting Hill)",
+  "survey": 500,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07390",
+  "name": "Tottenham Court Rd/Grafton Way",
+  "lat": 51.5238,
+  "lon": -0.13724,
+  "view": "Zoom south twds Goodge Street",
+  "survey": 501,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.04659",
+  "name": "Balham High Rd/Caistor Rd",
+  "lat": 51.4468,
+  "lon": -0.14943,
+  "view": "East - Old Devonshire Rd",
+  "survey": 508,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.09640",
+  "name": "Grays Inn Rd / Acton St",
+  "lat": 51.5282,
+  "lon": -0.11917,
+  "view": "North Zoom - Kings Cross Bridge",
+  "survey": 571,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01510",
+  "name": "Balls Pond Rd/Henshall St",
+  "lat": 51.5465,
+  "lon": -0.08591,
+  "view": "Zoom - Essex Road jct",
+  "survey": 572,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03802",
+  "name": "A21 North of Lewisham Pk",
+  "lat": 51.4528,
+  "lon": -0.01641,
+  "view": "North (A21 twds Lewisham)",
+  "survey": 574,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03705",
+  "name": "Lewisham Way/Florence Road",
+  "lat": 51.4722,
+  "lon": -0.03114,
+  "view": "Zoom - Tanners Hill jct",
+  "survey": 577,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07316",
+  "name": "High Rd/Ealing Road",
+  "lat": 51.5519,
+  "lon": -0.299,
+  "view": "Zoom - Wembley Central station",
+  "survey": 585,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06680",
+  "name": "Uxbridge Rd/Askew Rd",
+  "lat": 51.5067,
+  "lon": -0.24443,
+  "view": "Zoom-Second Ave jct",
+  "survey": 598,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03651",
+  "name": "Old Kent Rd/Preston Cls",
+  "lat": 51.4925,
+  "lon": -0.08363,
+  "view": "Zoom - East St jct",
+  "survey": 662,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04622",
+  "name": "Clapham Common/Northside",
+  "lat": 51.4612,
+  "lon": -0.16006,
+  "view": "ZOOM-Battersea rise",
+  "survey": 668,
+  "set": "build",
+  "core": true
+ },
+ {
+  "id": "JamCams_00001.02154",
+  "name": "Romford Rd / Sprowston Rd",
+  "lat": 51.5464,
+  "lon": 0.0236,
+  "view": "WEST-A118 Romford Rd twds Stratford",
+  "survey": 672,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03205",
+  "name": "Shooters Hill Rd/Charlton Pk Ln",
+  "lat": 51.4743,
+  "lon": 0.03774,
+  "view": "East (twds Welling)",
+  "survey": 676,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03701",
+  "name": "A20 Lee High Rd/Lampmead Rd",
+  "lat": 51.4571,
+  "lon": 0.00908,
+  "view": "WEST - Lampmead Rd",
+  "survey": 677,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.05752",
+  "name": "New Kings Rd/Wanworth Brg Rd",
+  "lat": 51.4765,
+  "lon": -0.19286,
+  "view": "Zoom EAST-Harwood Rd jct",
+  "survey": 679,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09725",
+  "name": "Upper St/St Albans Place",
+  "lat": 51.5364,
+  "lon": -0.10364,
+  "view": "North - Upper St",
+  "survey": 680,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09706",
+  "name": "Upper St by Canonbury Lane",
+  "lat": 51.5435,
+  "lon": -0.10316,
+  "view": "A1 Upper St - North",
+  "survey": 682,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04554",
+  "name": "Trinity Road - Dorlcote Road",
+  "lat": 51.4503,
+  "lon": -0.17405,
+  "view": "SOUTH-A214 twds Tooting",
+  "survey": 684,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03556",
+  "name": "Evelyn Street / Bestwood St",
+  "lat": 51.49,
+  "lon": -0.04228,
+  "view": "ZOOM - Evelyn Street (twds Deptford)",
+  "survey": 685,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03609",
+  "name": "Blackfriars Rd/Dolben St",
+  "lat": 51.5049,
+  "lon": -0.10466,
+  "view": "NORTH-230 Entrance",
+  "survey": 687,
+  "set": "build",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02201",
+  "name": "Burdett Rd/Hamlets Way",
+  "lat": 51.523,
+  "lon": -0.03432,
+  "view": "SOUTH-A1205 Burdett Road",
+  "survey": 440,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03604",
+  "name": "Elephant & Castle/Walworth Road",
+  "lat": 51.4934,
+  "lon": -0.1005,
+  "view": "North - Elephant & Castle",
+  "survey": 785,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04562",
+  "name": "Purley Way/Waddon Road",
+  "lat": 51.3708,
+  "lon": -0.11724,
+  "view": "SOUTH (A23 twds Purley)",
+  "survey": 511,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03664",
+  "name": "A2 New Cross Rd/Florence Rd",
+  "lat": 51.4754,
+  "lon": -0.02898,
+  "view": "West - A2 twds New Cross",
+  "survey": 358,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08401",
+  "name": "Woodford Avenue - Beehive Lane",
+  "lat": 51.5814,
+  "lon": 0.05825,
+  "view": "Zoom-Lord Ave jct",
+  "survey": 699,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04575",
+  "name": "A217 / Rose Hill R.bout",
+  "lat": 51.3847,
+  "lon": -0.18932,
+  "view": "Zoom - Reigate Ave jct Sutton Common Rd",
+  "survey": 353,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04632",
+  "name": "Battersea Pk Rd/Prince of Wales Dr",
+  "lat": 51.4779,
+  "lon": -0.14518,
+  "view": "NE- Battersea Park Rd twds Vauxhall",
+  "survey": 613,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06620",
+  "name": "Chalkers Corner",
+  "lat": 51.469,
+  "lon": -0.27702,
+  "view": "SOUTH - Clifford Avenue",
+  "survey": 537,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00422",
+  "name": "Rotherhithe Tunnel Barrier N",
+  "lat": 51.51229,
+  "lon": -0.03911,
+  "view": "A101\\/6268L",
+  "survey": 629,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04519",
+  "name": "A23/Commerce Way",
+  "lat": 51.3743,
+  "lon": -0.11875,
+  "view": "North-Purley Way twds Thornton Heath",
+  "survey": 690,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08303",
+  "name": "A12 Eastern Av/Whalebone Ln",
+  "lat": 51.5812,
+  "lon": 0.14109,
+  "view": "Zoom - Geneva Gardens jct",
+  "survey": 425,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01603",
+  "name": "A107 Upper Clapton Rd/Southwold Rd",
+  "lat": 51.5619,
+  "lon": -0.05748,
+  "view": "NORTH - A107 Upper Clapton Road",
+  "survey": 429,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08950",
+  "name": "Portman Square/Orchard St",
+  "lat": 51.5155,
+  "lon": -0.1546,
+  "view": "Zoom-Gloucester Place jct",
+  "survey": 714,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00821",
+  "name": "A12 Temple Mls 3672B",
+  "lat": 51.55491,
+  "lon": -0.00785,
+  "view": "East Facing (Home)",
+  "survey": 344,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07352",
+  "name": "City Rd/Shepherdess Walk",
+  "lat": 51.5285,
+  "lon": -0.09239,
+  "view": "East (A501 twds Old Street Roundabout)",
+  "survey": 616,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07364",
+  "name": "Marylebone Rd/Osnaburgh St",
+  "lat": 51.5241,
+  "lon": -0.14352,
+  "view": "Zoom - Albany Street jct",
+  "survey": 783,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07312",
+  "name": "A40 /Argyle Rd",
+  "lat": 51.5339,
+  "lon": -0.32962,
+  "view": "ZOOM - WEST - Hoover Building jct",
+  "survey": 791,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09755",
+  "name": "High Rd Wood Grn-Ewart Grove",
+  "lat": 51.5997,
+  "lon": -0.11118,
+  "view": "SOUTH-High Rd (Wood Green)",
+  "survey": 438,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04626",
+  "name": "East Hill/East Of Fairfield St",
+  "lat": 51.4569,
+  "lon": -0.18921,
+  "view": "EAST-East Hill twds Battersea",
+  "survey": 339,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06648",
+  "name": "A4 Chiswick Roundabout",
+  "lat": 51.4912,
+  "lon": -0.2829,
+  "view": "Chiswick High Rd - West",
+  "survey": 539,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08951",
+  "name": "A41 Finchley Rd/Queen Grove",
+  "lat": 51.5369,
+  "lon": -0.17613,
+  "view": "A41 Finchley Rd S\\/B",
+  "survey": 627,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04512",
+  "name": "Brixton Hill/Morrish Rd",
+  "lat": 51.4462,
+  "lon": -0.12421,
+  "view": "SOUTH - Streatham Hill",
+  "survey": 628,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06704",
+  "name": "Upper Richmond Rd/Oxford Rd",
+  "lat": 51.4599,
+  "lon": -0.21293,
+  "view": "Zoom-East  Putney Station",
+  "survey": 431,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04630",
+  "name": "Kingston-Tolworth Roundabout",
+  "lat": 51.3794,
+  "lon": -0.28063,
+  "view": "Tolworth Underpass",
+  "survey": 342,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.05900",
+  "name": "Fulham Rd/Redcliffe Gardens",
+  "lat": 51.4842,
+  "lon": -0.18431,
+  "view": "Zoom - Hollywood Rd jct",
+  "survey": 534,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08860",
+  "name": "Oxford St/Vere St",
+  "lat": 51.5147,
+  "lon": -0.14721,
+  "view": "EAST-Oxford Street",
+  "survey": 700,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01509",
+  "name": "Kland Rd/Balls Pond Rd",
+  "lat": 51.5458,
+  "lon": -0.07567,
+  "view": "Facing North - A10 Dalston Junction",
+  "survey": 692,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00337",
+  "name": "A2 Westmount Road",
+  "lat": 51.45645,
+  "lon": 0.06041,
+  "view": "Facing East (Home)",
+  "survey": 619,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07391",
+  "name": "Marylebone Rd/Great Portland Street",
+  "lat": 51.5239,
+  "lon": -0.1445,
+  "view": "Zoom - Harley St jct",
+  "survey": 427,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04660",
+  "name": "Balham Hill/Yukon Rd",
+  "lat": 51.4491,
+  "lon": -0.1479,
+  "view": "NORTH - A24 Balham Hill",
+  "survey": 755,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04502",
+  "name": "Westminster Bridge/York Rd",
+  "lat": 51.5009,
+  "lon": -0.11762,
+  "view": "Zoom - Bridge Street jct Vic Emb",
+  "survey": 515,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07591",
+  "name": "Theobalds Rd/Boswell St",
+  "lat": 51.5196,
+  "lon": -0.12019,
+  "view": "Zoom-Southampton Row jct",
+  "survey": 790,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00342",
+  "name": "A2 Westhorne Avenue",
+  "lat": 51.4569,
+  "lon": 0.04229,
+  "view": "A2\\/1730M02",
+  "survey": 756,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04676",
+  "name": "Wworth High St/Wworth Plain",
+  "lat": 51.4573,
+  "lon": -0.19502,
+  "view": "A3 facing Battersea direction",
+  "survey": 521,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06741",
+  "name": "Parkway/Cranford High St",
+  "lat": 51.4838,
+  "lon": -0.40773,
+  "view": "NORTH-The Parkway twds M4",
+  "survey": 694,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07400",
+  "name": "Mortimer St/Gt Portland St",
+  "lat": 51.5176,
+  "lon": -0.1415,
+  "view": "West - Mortimer Street",
+  "survey": 343,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00619",
+  "name": "Silvertown Way",
+  "lat": 51.51533,
+  "lon": 0.00814,
+  "view": "East",
+  "survey": 439,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07360",
+  "name": "A501 East of Melton St",
+  "lat": 51.5265,
+  "lon": -0.13356,
+  "view": "Euston - drop off and pick up point",
+  "survey": 610,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01604",
+  "name": "Upper Clapton Rd/Rossington St",
+  "lat": 51.564,
+  "lon": -0.05929,
+  "view": "A107 Upper Clapton Rd jw Rossington St EB",
+  "survey": 445,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03652",
+  "name": "Old Kent Rd/Hendre Rd",
+  "lat": 51.4913,
+  "lon": -0.08167,
+  "view": "NORTH-Flyover and Bricklayers Rbt Zoom",
+  "survey": 348,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07451",
+  "name": "Regent St/Conduit St",
+  "lat": 51.5132,
+  "lon": -0.14091,
+  "view": "Zoom - New Bond Street jct",
+  "survey": 522,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07301",
+  "name": "St Giles Circus",
+  "lat": 51.5165,
+  "lon": -0.13032,
+  "view": "Zoom - Goodge Street jct",
+  "survey": 512,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04614",
+  "name": "A3 Clapham Rd/Stockwell Rd/Landsdowne Way",
+  "lat": 51.475,
+  "lon": -0.11953,
+  "view": "SOUTH - A3 Clapham Rd",
+  "survey": 758,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08953",
+  "name": "A41 Finchley Rd/Boundary Rd E",
+  "lat": 51.5398,
+  "lon": -0.17557,
+  "view": "NORTH-Finchley Rd",
+  "survey": 523,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.01350",
+  "name": "East Road/Vestry Street",
+  "lat": 51.5297,
+  "lon": -0.08708,
+  "view": "Zoom - Provost Street",
+  "survey": 766,
+  "set": "heldout",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03590",
+  "name": "Kings X Rd / Wharton St",
+  "lat": 51.5276,
+  "lon": -0.11548,
+  "view": "Zoom near Calthorpe Street",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04377",
+  "name": "A232 / Sutton Court Road",
+  "lat": 51.3608,
+  "lon": -0.18941,
+  "view": "Sutton Ct Rd",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09088",
+  "name": "Lea Valley/Cabinet Way",
+  "lat": 51.6103,
+  "lon": -0.03041,
+  "view": "IRID - A406 - West (twds Edmonton)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00827",
+  "name": "A12 Dyers Hl E 3830A",
+  "lat": 51.56607,
+  "lon": 0.00594,
+  "view": "North East facing (Home)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02352",
+  "name": "The Highway/Glamis Road",
+  "lat": 51.5097,
+  "lon": -0.05046,
+  "view": "VMS 5\\/742",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.08009",
+  "name": "A406 NCR/Grt Central Way",
+  "lat": 51.5527,
+  "lon": -0.25521,
+  "view": "Great Central Way",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03506",
+  "name": "Tooley St/Boss St",
+  "lat": 51.502,
+  "lon": -0.07681,
+  "view": "EAST-Tooley St",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09722",
+  "name": "Holloway Rd S of Hornsey Rd",
+  "lat": 51.5524,
+  "lon": -0.1119,
+  "view": "Holloway Rd S\\/B",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06744",
+  "name": "A312 Parkway/M4 J3",
+  "lat": 51.4929,
+  "lon": -0.41029,
+  "view": "NORTH - A312 The Parkway",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06605",
+  "name": "A4 Great West Rd/Sutton Crt Rd",
+  "lat": 51.4875,
+  "lon": -0.26709,
+  "view": "West twds M4 J1",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00433",
+  "name": "Rotherhithe Tunnel Barrier S",
+  "lat": 51.49923,
+  "lon": -0.05514,
+  "view": "Home",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03755",
+  "name": "A205 Waldram Pk Rd/Westbourne Dr",
+  "lat": 51.4401,
+  "lon": -0.05056,
+  "view": "EAST-A205 Waldram Pk Rd",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09607",
+  "name": "Seven Sisters Rd by Fonthill Rd",
+  "lat": 51.5631,
+  "lon": -0.10827,
+  "view": "Seven Sisters Rd facing South West",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04675",
+  "name": "Stonecot Hill/Hill Top",
+  "lat": 51.3846,
+  "lon": -0.21282,
+  "view": "Zoom - The Woodstock Junction",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00861",
+  "name": "Waterworks R/B",
+  "lat": 51.5955,
+  "lon": 0.01088,
+  "view": "West Facing (Home)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00881",
+  "name": "A13/A406 Beckton Rb",
+  "lat": 51.52578,
+  "lon": 0.07349,
+  "view": "North Facing (Home)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00327",
+  "name": "A12 Blackwall Tunnel Nthern App/Gillender St",
+  "lat": 51.52123,
+  "lon": -0.01031,
+  "view": "South facing",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09053",
+  "name": "A406/Golders Grn Rd",
+  "lat": 51.5808,
+  "lon": -0.21202,
+  "view": "Zoom-Brent Cross approach",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04521",
+  "name": "A23/Stafford Road",
+  "lat": 51.3648,
+  "lon": -0.11848,
+  "view": "SOUTH-A23 towards Purley",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02433",
+  "name": "Eastern Ave / Gallows Corner",
+  "lat": 51.5934,
+  "lon": 0.21576,
+  "view": "Zoom - Whitelands Way and Tangent Link Jcts",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06520",
+  "name": "Buck Palace Rd/Eccleston Bridge",
+  "lat": 51.4941,
+  "lon": -0.14655,
+  "view": "Zoom - Bridge Place jct",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00620",
+  "name": "Prince Regents Lane W",
+  "lat": 51.51689,
+  "lon": 0.02795,
+  "view": "A13\\/8062A",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00333",
+  "name": "A2 Arbuthnot Lane",
+  "lat": 51.44818,
+  "lon": 0.13535,
+  "view": "East Facing",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06585",
+  "name": "Warwick Rd/Earls Crt Station",
+  "lat": 51.4904,
+  "lon": -0.19621,
+  "view": "Zoom - Old Brompton Road jct",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09054",
+  "name": "A504 Est End Rd/A406 Nth Circ Rd",
+  "lat": 51.5939,
+  "lon": -0.18521,
+  "view": "VMS 30\\/720",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00864",
+  "name": "A406 Fulbourne Road",
+  "lat": 51.60037,
+  "lon": -0.00925,
+  "view": "West Facing (Home)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06581",
+  "name": "Old Brompton Rd/Finboro Rd",
+  "lat": 51.4886,
+  "lon": -0.19275,
+  "view": "East - Old Brompton Rd",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04654",
+  "name": "A24 Morden Rd/Merantun Way",
+  "lat": 51.4135,
+  "lon": -0.19269,
+  "view": "Zoom - South Wimbledon Station Jct",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04549",
+  "name": "Upper Tooting Rd/Topsham Rd",
+  "lat": 51.4346,
+  "lon": -0.1615,
+  "view": "Zoom Tooting Bec Stn",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06714",
+  "name": "A205 Upper Rmond Rd/East Sheen Ave",
+  "lat": 51.465,
+  "lon": -0.26212,
+  "view": "West - Upper Richmond Rd",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.06908",
+  "name": "Great West Rd / Thornbury Rd",
+  "lat": 51.482,
+  "lon": -0.34634,
+  "view": "Zoom - A4 approaching Gillette Corner",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07326",
+  "name": "A40 Westway/Paddington Grn",
+  "lat": 51.5202,
+  "lon": -0.17351,
+  "view": "West (A40 twds White City)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.09743",
+  "name": "Watford Way/Mill Hill Circus",
+  "lat": 51.6154,
+  "lon": -0.24215,
+  "view": "Zoom - towards Apex Corner",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.05828",
+  "name": "Shepherds Bush Rd/Westwick Gdns",
+  "lat": 51.5015,
+  "lon": -0.22201,
+  "view": "NORTH-Shepherds Bush rd",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.02335",
+  "name": "Leyton Rd/Montfichet Rd/Penny Brookes St",
+  "lat": 51.5466,
+  "lon": -0.00091,
+  "view": "WEST - Penny Brookes Street twds Westfield and train station",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.03125",
+  "name": "Pettman Crescent/Western Way",
+  "lat": 51.4926,
+  "lon": 0.08607,
+  "view": "North (twds Thamesmead)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.07311",
+  "name": "Hanger Lane",
+  "lat": 51.5317,
+  "lon": -0.29256,
+  "view": "NW Zoom - Ealing Road jct Alperton Lane",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.04407",
+  "name": "Brighton Road",
+  "lat": 51.3324,
+  "lon": -0.12398,
+  "view": "Zoom twds Stoats Nest Road jct",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00002.00828",
+  "name": "A12 Church Ln 3839A",
+  "lat": 51.56674,
+  "lon": 0.00641,
+  "view": "North East facing (Home)",
+  "set": "fresh",
+  "core": false
+ },
+ {
+  "id": "JamCams_00001.05975",
+  "name": "Kew Rd/Mortlake Rd",
+  "lat": 51.4828,
+  "lon": -0.28693,
+  "view": "North - A205 Kew Road",
+  "set": "fresh",
+  "core": false
+ }
+]

@@ -1,0 +1,4 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[60,288],[45,150],[15,45]], "right": [[340,288],[200,140],[55,45]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "toward", "left": [[352,245],[210,135],[60,45]], "right": [[352,140],[200,75],[70,42]], "sure": false, "paint": ["lane dashes"]}
+], "notes": "Dual carriageway, three lanes each way, barrier in the middle. Only evening looks.", "usable": true}

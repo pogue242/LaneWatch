@@ -1,0 +1,22 @@
+00001.03604  Elephant & Castle/Walworth Road
+00001.03664  A2 New Cross Rd/Florence Rd
+00001.04575  A217 / Rose Hill R.bout
+00001.06620  Chalkers Corner
+00001.04519  A23/Commerce Way
+00001.01603  A107 Upper Clapton Rd/Southwold Rd
+00002.00821  A12 Temple Mls 3672B
+00001.07364  Marylebone Rd/Osnaburgh St
+00001.09755  High Rd Wood Grn-Ewart Grove
+00001.06648  A4 Chiswick Roundabout
+00001.04512  Brixton Hill/Morrish Rd
+00001.04630  Kingston-Tolworth Roundabout
+00001.08860  Oxford St/Vere St
+00002.00337  A2 Westmount Road
+00001.04660  Balham Hill/Yukon Rd
+00001.07591  Theobalds Rd/Boswell St
+00001.04676  Wworth High St/Wworth Plain
+00001.07400  Mortimer St/Gt Portland St
+00001.07360  A501 East of Melton St
+00001.03652  Old Kent Rd/Hendre Rd
+00001.07301  St Giles Circus
+00001.08953  A41 Finchley Rd/Boundary Rd E

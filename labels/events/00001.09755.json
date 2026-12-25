@@ -1,0 +1,183 @@
+{
+ "looks": {
+  "20261223/091700": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      91,
+      130,
+      107,
+      151
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      95,
+      148,
+      118,
+      175
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      100,
+      173,
+      124,
+      222
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      101,
+      216,
+      141,
+      272
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      116,
+      124,
+      135,
+      149
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      126,
+      142,
+      148,
+      171
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      135,
+      163,
+      166,
+      201
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      156,
+      210,
+      195,
+      272
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/092423": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/093143": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      88,
+      110,
+      119,
+      180
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "bus",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      128,
+      128,
+      159,
+      177
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      115,
+      130,
+      131,
+      163
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/093940": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/094710": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      119,
+      128,
+      137,
+      153
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

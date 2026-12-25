@@ -1,0 +1,368 @@
+{
+ "Test010": {
+  "from": 0,
+  "to": 100,
+  "vehicles": [
+   {
+    "t": 0.6,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 5.2,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 6.8,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 8.9,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 9.5,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 11.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 14.8,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 16.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 17.4,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 36.0,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 40.2,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 40.9,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 44.1,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 48.4,
+    "dir": "up",
+    "type": "truck",
+    "sure": true
+   },
+   {
+    "t": 64.2,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 64.3,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 66.2,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 68.2,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 69.4,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 70.5,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 73.4,
+    "dir": "up",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 74.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 76.1,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 78.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 85.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 85.6,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 87.4,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 89.8,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 92.3,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 99.5,
+    "dir": "down",
+    "type": "car",
+    "sure": false
+   },
+   {
+    "t": 99.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   }
+  ]
+ },
+ "Test009": {
+  "from": 100,
+  "to": 200,
+  "vehicles": [
+   {
+    "t": 102.1,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 117.9,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 122.3,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 132.2,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 138.3,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 148.5,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 154.5,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 161.6,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 163.2,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 165.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 170.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 172.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 176.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 177.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 178.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 180.6,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 181.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 183.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 184.3,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 187.4,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 188.2,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 189.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 189.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 190.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 193.5,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 194.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 197.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 199.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   }
+  ]
+ }
+}

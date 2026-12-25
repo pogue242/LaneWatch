@@ -1,0 +1,233 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     74,
+     270
+    ],
+    [
+     71,
+     180
+    ],
+    [
+     69,
+     130
+    ],
+    [
+     66,
+     103
+    ]
+   ],
+   "right": [
+    [
+     145,
+     270
+    ],
+    [
+     142,
+     260
+    ],
+    [
+     128,
+     220
+    ],
+    [
+     104,
+     152
+    ],
+    [
+     82,
+     98
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "double yellow line",
+    "red surface patch"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     145,
+     270
+    ],
+    [
+     142,
+     260
+    ],
+    [
+     128,
+     220
+    ],
+    [
+     104,
+     152
+    ],
+    [
+     82,
+     98
+    ],
+    [
+     60,
+     70
+    ]
+   ],
+   "right": [
+    [
+     236,
+     270
+    ],
+    [
+     195,
+     212
+    ],
+    [
+     164,
+     182
+    ],
+    [
+     121,
+     126
+    ],
+    [
+     98,
+     95
+    ],
+    [
+     72,
+     68
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "hatching on the right"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     236,
+     270
+    ],
+    [
+     195,
+     212
+    ],
+    [
+     180,
+     178
+    ],
+    [
+     156,
+     146
+    ],
+    [
+     149,
+     136
+    ],
+    [
+     112,
+     112
+    ],
+    [
+     72,
+     68
+    ]
+   ],
+   "right": [
+    [
+     324,
+     270
+    ],
+    [
+     296,
+     247
+    ],
+    [
+     238,
+     188
+    ],
+    [
+     218,
+     178
+    ],
+    [
+     122,
+     95
+    ],
+    [
+     92,
+     71
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "double yellow line",
+    "hatching on the left",
+    "dashed white line at side road"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "both",
+   "left": [
+    [
+     238,
+     188
+    ],
+    [
+     255,
+     187
+    ],
+    [
+     300,
+     188
+    ],
+    [
+     343,
+     184
+    ]
+   ],
+   "right": [
+    [
+     290,
+     236
+    ],
+    [
+     300,
+     222
+    ],
+    [
+     315,
+     216
+    ],
+    [
+     343,
+     213
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "red surface",
+    "double yellow line"
+   ]
+  }
+ ],
+ "notes": "Hatched strip and island between the two directions left out. Lane 4 is the side road mouth, no center line. No center line near the camera; edge there set from hatching and traffic.",
+ "usable": true
+}

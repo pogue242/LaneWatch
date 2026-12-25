@@ -1,0 +1,6 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[150,272],[155,200],[160,150],[163,100]], "right": [[195,272],[183,200],[172,150],[168,100]], "sure": true, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[195,272],[183,200],[172,150],[168,100]], "right": [[240,272],[210,200],[183,150],[173,100]], "sure": true, "paint": ["lane dashes"]},
+ {"id": 3, "type": "travel", "dir": "toward", "left": [[250,272],[222,200],[190,150],[176,100]], "right": [[318,272],[272,200],[215,150],[185,100]], "sure": false, "paint": []},
+ {"id": 4, "type": "travel", "dir": "away", "left": [[100,272],[130,220],[145,180]], "right": [[150,272],[155,220],[157,180]], "sure": false, "paint": ["dashed edge lines"]}
+], "notes": "Eastern Ave dual carriageway; two lanes away, one curving lane toward on the right, a slip lane joining on the left. Bus shelter at right edge outside the road.", "usable": true}

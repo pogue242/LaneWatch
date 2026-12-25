@@ -1,0 +1,218 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     63,
+     270
+    ],
+    [
+     63,
+     191
+    ]
+   ],
+   "right": [
+    [
+     123,
+     270
+    ],
+    [
+     113,
+     226
+    ],
+    [
+     104,
+     185
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "stop line",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     123,
+     270
+    ],
+    [
+     113,
+     226
+    ],
+    [
+     104,
+     185
+    ]
+   ],
+   "right": [
+    [
+     192,
+     270
+    ],
+    [
+     165,
+     218
+    ],
+    [
+     146,
+     180
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "stop line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     192,
+     270
+    ],
+    [
+     165,
+     218
+    ],
+    [
+     146,
+     180
+    ],
+    [
+     100,
+     130
+    ],
+    [
+     77,
+     90
+    ],
+    [
+     59,
+     65
+    ]
+   ],
+   "right": [
+    [
+     312,
+     270
+    ],
+    [
+     240,
+     198
+    ],
+    [
+     205,
+     168
+    ],
+    [
+     187,
+     148
+    ],
+    [
+     125,
+     103
+    ],
+    [
+     72,
+     65
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     63,
+     191
+    ],
+    [
+     62,
+     165
+    ],
+    [
+     54,
+     120
+    ],
+    [
+     51,
+     90
+    ],
+    [
+     50,
+     65
+    ]
+   ],
+   "right": [
+    [
+     146,
+     180
+    ],
+    [
+     100,
+     130
+    ],
+    [
+     77,
+     90
+    ],
+    [
+     59,
+     65
+    ]
+   ],
+   "sure": true,
+   "paint": []
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     63,
+     183
+    ],
+    [
+     62,
+     170
+    ]
+   ],
+   "right": [
+    [
+     214,
+     176
+    ],
+    [
+     200,
+     159
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "white dots"
+   ]
+  }
+ ],
+ "notes": "No paint past the stop line; lanes 4 and 3 split there by the traffic. Crossing seen only from one row of dots.",
+ "usable": true
+}

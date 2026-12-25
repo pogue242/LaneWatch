@@ -1,0 +1,254 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     262
+    ],
+    [
+     50,
+     232
+    ],
+    [
+     222,
+     118
+    ],
+    [
+     240,
+     103
+    ],
+    [
+     260,
+     76
+    ]
+   ],
+   "right": [
+    [
+     58,
+     270
+    ],
+    [
+     200,
+     158
+    ],
+    [
+     230,
+     132
+    ],
+    [
+     250,
+     110
+    ],
+    [
+     256,
+     99
+    ],
+    [
+     263,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "dashed red line",
+    "20"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     58,
+     270
+    ],
+    [
+     200,
+     158
+    ],
+    [
+     230,
+     132
+    ],
+    [
+     250,
+     110
+    ],
+    [
+     256,
+     99
+    ],
+    [
+     263,
+     80
+    ]
+   ],
+   "right": [
+    [
+     145,
+     270
+    ],
+    [
+     178,
+     229
+    ],
+    [
+     205,
+     194
+    ],
+    [
+     230,
+     158
+    ],
+    [
+     254,
+     118
+    ],
+    [
+     269,
+     90
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "dashed white line",
+    "20"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     145,
+     270
+    ],
+    [
+     205,
+     194
+    ],
+    [
+     230,
+     158
+    ],
+    [
+     254,
+     118
+    ],
+    [
+     269,
+     90
+    ],
+    [
+     276,
+     90
+    ]
+   ],
+   "right": [
+    [
+     230,
+     270
+    ],
+    [
+     252,
+     210
+    ],
+    [
+     262,
+     185
+    ],
+    [
+     280,
+     140
+    ],
+    [
+     290,
+     110
+    ],
+    [
+     289,
+     95
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line",
+    "20"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     230,
+     270
+    ],
+    [
+     252,
+     210
+    ],
+    [
+     262,
+     185
+    ],
+    [
+     280,
+     140
+    ],
+    [
+     290,
+     110
+    ],
+    [
+     289,
+     95
+    ]
+   ],
+   "right": [
+    [
+     312,
+     270
+    ],
+    [
+     310,
+     200
+    ],
+    [
+     307,
+     150
+    ],
+    [
+     304,
+     115
+    ],
+    [
+     299,
+     95
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "double red line",
+    "20"
+   ]
+  }
+ ],
+ "notes": "No BUS LANE words in view; buses use lane 1. The thick line of lane 4 stops at y=210; carried on to the bottom. Branches hide the far right curb.",
+ "usable": true
+}

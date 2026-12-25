@@ -1,0 +1,15 @@
+# Rules that left a choice (labeler b, vehicles; 4562, 5900, 6704, 8950)
+- Boxes: coordinate system not stated. Used the clip's own 352x288 pixels, as the lanes.
+- "For every standing vehicle": says nothing of vehicles outside every drawn lane. Left them out (6704 kerb vans and lorry; side roads). Vehicles in a bus_stop or junction area got an entry with that area's number (5900 lorry [7]; 8950 two at the junction [5]).
+- "Point ... must lie in it" vs "quarter of the lane": 5900 lorry's wheels reach about a quarter into lane 5, its point is in the bus stop. Lane 5 = no.
+- "Wheels cover a quarter": motorcycles (5900) are narrower than that; counted the body. A car straddling a lane line (8950 look 5) got both lanes although its point is in one only.
+- 16x14 minimum: motorcycles near 15-17 px wide and a partly hidden parked car at 16 were judged by eye.
+- "Stands, half its own width in the whole clip": unclear for a van that creeps just under half (8950 look 3, counted standing) and for one that stands 5 s then leaves (not standing).
+- free: "stands at the edge" vs "a car could, squeezing". Vehicle at the kerb using under half the lane = most (4562). Queue vehicle = none. Motorcycle = part. Lorry filling the bus stop = none, the bus stop taken as its main lane.
+- past: "beside" vs "around" hard to tell when traffic rides the lane line past parked vehicles; used beside. "none" also where nothing came by at all.
+- ahead: queue vehicle with a standing one far ahead or one too small for an entry = standing. Parked vehicles with no direction of their own: took the lane's direction.
+- next: parked vehicle hidden in a neighbouring look (8950 lane 3/4): yes where seen in either neighbour.
+- next, "look before or after": first and last look have only one neighbour.
+- in traffic: applied to every queue at or behind a signal, also a motorcycle in the cycle box and 8950 look 4 where no cross traffic shows why they wait.
+- allowed: 4562 lanes file notes a red line on lane 5's kerb, but none is visible beside the parked vehicles = can't tell. 5900 bus stop marking is hidden by the lorry in every look, but shows on the lane picture = no, bus stop.
+- Small far vehicles (4562 lane 6, 5900 lanes 2/3, look 5): how far up a lane to search for them is not said; counted those seen not to move.

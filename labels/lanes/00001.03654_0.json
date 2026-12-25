@@ -1,0 +1,298 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     73,
+     197
+    ],
+    [
+     76,
+     150
+    ],
+    [
+     80,
+     110
+    ]
+   ],
+   "right": [
+    [
+     112,
+     187
+    ],
+    [
+     104,
+     155
+    ],
+    [
+     97,
+     128
+    ],
+    [
+     92,
+     110
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "double red line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     68,
+     242
+    ],
+    [
+     71,
+     215
+    ],
+    [
+     73,
+     197
+    ]
+   ],
+   "right": [
+    [
+     129,
+     237
+    ],
+    [
+     118,
+     205
+    ],
+    [
+     112,
+     187
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "double red line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     129,
+     237
+    ],
+    [
+     118,
+     205
+    ],
+    [
+     112,
+     187
+    ],
+    [
+     104,
+     155
+    ],
+    [
+     97,
+     128
+    ],
+    [
+     92,
+     110
+    ]
+   ],
+   "right": [
+    [
+     188,
+     230
+    ],
+    [
+     158,
+     197
+    ],
+    [
+     150,
+     165
+    ],
+    [
+     130,
+     135
+    ],
+    [
+     110,
+     103
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     188,
+     230
+    ],
+    [
+     172,
+     192
+    ],
+    [
+     150,
+     165
+    ],
+    [
+     130,
+     135
+    ],
+    [
+     110,
+     103
+    ]
+   ],
+   "right": [
+    [
+     250,
+     226
+    ],
+    [
+     206,
+     192
+    ],
+    [
+     183,
+     168
+    ],
+    [
+     150,
+     133
+    ],
+    [
+     130,
+     112
+    ],
+    [
+     116,
+     96
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     250,
+     226
+    ],
+    [
+     206,
+     192
+    ],
+    [
+     183,
+     168
+    ],
+    [
+     150,
+     133
+    ],
+    [
+     130,
+     112
+    ],
+    [
+     116,
+     96
+    ]
+   ],
+   "right": [
+    [
+     290,
+     222
+    ],
+    [
+     280,
+     213
+    ],
+    [
+     250,
+     193
+    ],
+    [
+     225,
+     172
+    ],
+    [
+     195,
+     150
+    ],
+    [
+     124,
+     93
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "bike box",
+    "stop line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     67,
+     270
+    ],
+    [
+     68,
+     243
+    ]
+   ],
+   "right": [
+    [
+     205,
+     270
+    ],
+    [
+     322,
+     246
+    ],
+    [
+     290,
+     222
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "Lanes start at the yellow box. Lane 2 is where the bus lane opens before the box.",
+ "usable": true
+}

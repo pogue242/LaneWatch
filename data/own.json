@@ -1,0 +1,32 @@
+[
+ {
+  "id": "street_scene",
+  "name": "Two-way street with bike lanes, US",
+  "place": "US",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Continuous video from a public research set.",
+  "credit": "Video: Street Scene, Mitsubishi Electric Research Laboratories, CC BY-SA 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_astoria_january",
+  "name": "One-way street with a bike lane, New York, January",
+  "place": "US",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Continuous video from a public street webcam.",
+  "credit": "Video: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, shown smaller and with people blurred."
+ },
+ {
+  "id": "own_astoria_july",
+  "name": "One-way street with a bike lane, New York, July",
+  "place": "US",
+  "tz": "America/New_York",
+  "clock": false,
+  "drive": "right",
+  "about": "Continuous video from a public street webcam.",
+  "credit": "Video: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, shown smaller and with people blurred."
+ }
+]

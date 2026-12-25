@@ -1,0 +1,246 @@
+"""LaneWatch page. Start: .venv/Scripts/python -m lanewatch.server [port]   then open http://localhost:8790"""
+import csv, io, json, mimetypes, os, re, subprocess, sys, threading, time
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
+from zoneinfo import ZoneInfo
+from . import events, stats, store, lanes as L
+from .background import main_view
+
+ROOT = Path(__file__).resolve().parent.parent
+WEB = ROOT / "web"
+REDO = ROOT / "data/state/redo"; WAKE = threading.Event()
+
+
+def redo(i):
+    """An answer or a fixed lane is saved at once. The log is judged again in the background, in its own process so that the page stays quick."""
+    REDO.mkdir(parents=True, exist_ok=True); (REDO / i).write_text(str(time.time())); WAKE.set()
+
+
+def redoer():
+    while True:
+        WAKE.clear()
+        for f in sorted(REDO.glob("*")) if REDO.exists() else []:
+            was = f.read_text()
+            r = subprocess.run([sys.executable, "-W", "ignore", "-m", "lanewatch.store", f.name], cwd=ROOT, capture_output=True, text=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            if r.returncode: print("could not judge again:", f.name, r.stderr[-400:], flush=True)
+            if f.exists() and f.read_text() == was: f.unlink()                  # changed meanwhile? then once more
+            else: WAKE.set()
+        WAKE.wait()
+SAFE = re.compile(r"^[A-Za-z0-9_.\-]+$")
+KEY = re.compile(r"^(\d{8}/\d{6}|long/[A-Za-z0-9_\-]+)$")
+OPEN = ("blocking", "unsure")
+
+
+def cams():
+    c = {x["id"][8:]: dict(id=x["id"][8:], name=x["name"], tz="Europe/London", place="London", set=x.get("set"), core=bool(x.get("core")), lat=x.get("lat"), lon=x.get("lon"), credit="Powered by TfL Open Data") for x in json.loads((ROOT / "data/cameras.json").read_text(encoding="utf8"))}
+    p = ROOT / "data/own.json"
+    if p.exists():
+        for x in json.loads(p.read_text(encoding="utf8")): c[x["id"]] = x
+    return c
+
+
+def lane_name(l):
+    t = dict(travel="Travel lane", bus="Bus lane", bike="Bike lane", parking="Parking", bus_stop="Bus stop", loading="Loading bay", crosswalk="Crosswalk", junction="Keep-clear box")[l["type"]]
+    return t
+
+
+def names(ln):
+    n = {}
+    for l in ln: n.setdefault(lane_name(l), []).append(l)
+    for k, v in n.items():
+        for i, l in enumerate(v, 1): l["name"] = k if len(v) == 1 else f"{k} {i}"
+    return ln
+
+
+def overview():
+    d = store.db(); c = cams(); r = []
+    S = {x["camera"]: x for x in d.execute("select camera,count(*) n,sum(status in ('ok','poor')) good,max(t) last,min(t) first from looks group by camera")}
+    now = {}
+    for e in d.execute("select e.camera,count(*) n from events e join (select camera,max(t) m from looks where status in ('ok','poor') group by camera) q on q.camera=e.camera where e.verdict='blocking' and e.last>=q.m group by e.camera"): now[e["camera"]] = e["n"]
+    tot = {x["camera"]: x["n"] for x in d.execute("select camera,count(*) n from events where verdict='blocking' group by camera")}
+    reg = {x["camera"]: x["n"] for x in d.execute("select camera,count(*) n from events where verdict='regular' and why not like 'this looks like a bike lane%' group by camera")}
+    for i, x in c.items():
+        s = S.get(i)
+        if x.get("state") and (not s or not (ROOT / f"data/views/{i}/{main_view(i)[0]}.png").exists()): r.append({**x, "looks": 0, "first": 0, "last": 0, "now": 0, "blockages": 0, "lanes": [], "busy": True}); continue
+        if not s or not (ROOT / f"data/views/{i}/{main_view(i)[0]}.png").exists(): continue
+        ln, src = store.lanes_for(i); r.append({**x, "looks": s["good"], "first": s["first"], "last": s["last"], "now": now.get(i, 0), "blockages": tot.get(i, 0), "regular": reg.get(i, 0), "lanes": [l["type"] for l in ln or []], "source": src})
+    r.sort(key=lambda x: (x.get("place") == "London", -x["now"], -x["blockages"], -x.get("regular", 0), x["name"])); return r
+
+
+def camera(i, start=None, end=None):
+    d = store.db(); c = cams()[i]; ln, src = store.lanes_for(i); names(ln); import cv2
+    a = cv2.imread(str(ROOT / f"data/views/{i}/{main_view(i)[0]}.png")); E = []; C = {}
+    for x in d.execute("select * from checks where camera=? order by at", (i,)): C[(round(x["first"]), x["lane"])] = x["answer"]
+    for e in d.execute("select * from events where camera=? order by first desc", (i,)):
+        x = dict(e); x["lanes"] = json.loads(x["lanes"]); x["box"] = json.loads(x["box"]); x.pop("facts"); x["check"] = C.get((round(x["first"]), x["lane"])); E.append(x)
+    P = {}
+    for p in d.execute("select lane,type,count(*) n,avg(kmh) v,count(kmh) nv from passes where camera=? group by lane,type", (i,)): P.setdefault(p["lane"], []).append(dict(type=p["type"], n=p["n"], kmh=round(p["v"]) if p["nv"] and p["nv"] >= 8 else None))
+    for l in ln: l["blocked"] = stats.lane_numbers(d, i, l["id"], use=l["type"] in ("parking", "loading")); l["passed"] = P.get(l["id"], []); q = stats.stands(d, i, l["id"]); l["stood"] = {k: [[round(a, 1), round(b, 1), int(z)] for a, b, z in v] for k, v in q.items()}; l["doubt"] = l["type"] == "bike" and events.doubt(l)
+    K = [dict(key=l["key"], t=l["t"], s=l["seconds"], status=l["status"], long=l["long"], seen=json.loads(l["seen"] or "{}")) for l in d.execute("select * from looks where camera=? order by t", (i,))]
+    ev = ROOT / f"data/lanes/fixed/{i}_{main_view(i)[0]}.json"; by = json.loads(ev.read_text()).get("by", "drawn") if src == "fixed" else "found"
+    return dict(**c, width=a.shape[1], height=a.shape[0], lanes=ln, source=by, updating=(REDO / i).exists(), events=E, spots=json.loads((ROOT / f"data/spots/{i}.json").read_text()) if (ROOT / f"data/spots/{i}.json").exists() else [], looks=K, clips=sum(1 for _ in (ROOT / "data/clips" / i).rglob("*.mp4")), can_undo=(ROOT / f"data/lanes/auto/{i}_{main_view(i)[0]}.json").exists())
+
+
+def tracks(i, key):
+    """Boxes to draw over a clip, with what the system decided about each vehicle."""
+    p = ROOT / f"data/tracks/{i}/{key}.json"; r = json.loads(p.read_text()); C = main_view(i)[1].get(key, {}); d = store.db()
+    S = [dict(a=s["a"], b=s["b"], box=json.loads(s["box"]), verdict=s["verdict"], event=s["event"]) for s in d.execute("select * from stops where camera=? and key=?", (i, key))]
+    T = []; import cv2, numpy as np
+    from .events import warp
+    ln, _ = store.lanes_for(i); W, H_ = r.get("size", (352, 288)); road = cv2.dilate((L.raster(ln, (H_, W)) > 0).astype("uint8"), np.ones((5, 5)))
+    for k in r.get("tracks", []):
+        if k["score"] < .35: continue
+        q = warp(np.array(k["box"]), C.get("H")); x = np.clip((q[:, 0] + q[:, 2]) / 2, 0, W - 1).astype(int); y = np.clip(q[:, 3] - .15 * (q[:, 3] - q[:, 1]), 0, H_ - 1).astype(int)
+        if road[y, x].mean() < .3: continue                       # not on the road
+        n = max(1, len(k["t"]) // (900 if r.get("long") else 80)); T.append(dict(type=k["type"], t=k["t"][::n], box=k["box"][::n]))
+    return dict(size=r.get("size"), H=C.get("H"), seconds=r.get("seconds"), tracks=T, stops=S)
+
+
+def save_lanes(i, body):
+    """Only a lane whose use the user has set counts as settled by them. The others stay what they were, with their doubts."""
+    ln = body["lanes"]; ok = []; was = {l["id"]: l for l in store.lanes_for(i)[0] or []}; sure = body.get("sure")
+    for l in ln:
+        if l.get("type") not in L.TYPES: raise ValueError("unknown lane type")
+        q = {k: [[round(float(x), 1), round(float(y), 1)] for x, y in l[k]] for k in ("left", "right")}
+        if min(len(q["left"]), len(q["right"])) < 2 or max(len(q["left"]), len(q["right"])) > 60: raise ValueError("a lane edge needs 2 to 60 points")
+        ok.append(dict(id=int(l["id"]), type=l["type"], dir=l.get("dir") if l.get("dir") in ("toward", "away", "both", "none") else "both", **q)); o = was.get(ok[-1]["id"])
+        if o is None or o["type"] != l["type"] or sure == ok[-1]["id"]: ok[-1].update(conf=1.0, by="user")
+        else: ok[-1].update({k: o[k] for k in ("conf", "by", "why", "seen") if k in o})
+    if len({l["id"] for l in ok}) != len(ok): raise ValueError("two lanes share a number")
+    p = ROOT / f"data/lanes/fixed/{i}_{main_view(i)[0]}.json"; p.parent.mkdir(parents=True, exist_ok=True); t = p.with_suffix(".tmp"); t.write_text(json.dumps(dict(by="fixed", at=time.time(), lanes=ok))); os.replace(t, p)
+    redo(i)
+
+
+def export(i, what):
+    if what not in ("events", "passes", "hours"): raise KeyError(what)
+    import numpy as np
+    d = store.db(); c = cams()[i]; tz = ZoneInfo(c["tz"]); f = io.StringIO(); w = csv.writer(f); ln = {l["id"]: l["name"] for l in names(store.lanes_for(i)[0])}
+    T = lambda t: "" if t is None else datetime.fromtimestamp(t, tz).isoformat(timespec="seconds")
+    if what == "events":
+        w.writerow(["camera", "lane", "lanes_covered", "lane_type", "vehicle", "result", "reason", "confidence", "first_seen", "last_seen", "began_after", "ended_before", "looks", "same_vehicle", "checked"])
+        ty = {l["id"]: l["type"] for l in store.lanes_for(i)[0]}; C = {(round(x["first"]), x["lane"]): x["answer"] for x in d.execute("select * from checks where camera=? order by at", (i,))}
+        for e in d.execute("select * from events where camera=? order by first", (i,)): w.writerow([c["name"], ln.get(e["lane"]), "; ".join(ln.get(j, "") for j in json.loads(e["lanes"])), ty.get(e["lane"]), e["type"], e["verdict"], e["why"], e["conf"], T(e["first"]), T(e["last"]), T(e["begin_lo"]), T(e["end_hi"]), e["looks"], e["same"] if e["looks"] > 1 else "", C.get((round(e["first"]), e["lane"]), "")])
+    elif what == "passes":
+        w.writerow(["camera", "time", "lane", "vehicle", "direction", "speed_kmh"])
+        for p in d.execute("select * from passes where camera=? order by t", (i,)): w.writerow([c["name"], T(p["t"]), ln.get(p["lane"]), p["type"], "away" if p["dir"] > 0 else "toward", "" if p["kmh"] is None else p["kmh"]])
+    else:
+        w.writerow(["camera", "hour", "lane", "lane_type", "lanes_from", "looks", "seconds_watched", "share_something_stood", "share_a_vehicle_stayed", "share_blocked", "likely_low", "likely_high", "share_cant_tell", "share_regularly_parked"])
+        L0, src = store.lanes_for(i); ty = {l["id"]: l["type"] for l in L0}; src = "found by the system" if src == "auto" else "drawn"
+        for j, n in ln.items():
+            g = {}
+            for t, s, b, u, q, z, y in stats.series(d, i, j): g.setdefault(datetime.fromtimestamp(t, tz).strftime("%Y-%m-%d %H:00"), []).append((s, b, u, q, z, y))
+            for h, v in sorted(g.items()): r = stats.share(np.array([x[1] for x in v])); w.writerow([c["name"], h, n, ty[j], src, len(v), round(sum(x[0] for x in v)), round(sum(x[4] for x in v) / len(v), 3), round(sum(x[5] for x in v) / len(v), 3), round(r["p"], 3), round(r["lo"], 3), round(r["hi"], 3), round(sum(x[2] - x[1] for x in v) / len(v), 3), round(sum(x[3] for x in v) / len(v), 3)])
+    return "\ufeff" + f.getvalue()
+
+
+class Web(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+    def log_message(s, *a): pass
+
+    def send(s, body, kind="application/json", code=200, extra=()):
+        if not isinstance(body, (bytes, str)): body = json.dumps(body, separators=(",", ":"))
+        b = body.encode() if isinstance(body, str) else body; s.send_response(code); s.send_header("Content-Type", kind); s.send_header("Content-Length", str(len(b))); s.send_header("Cache-Control", "no-store")
+        for k, v in extra: s.send_header(k, v)
+        s.end_headers()
+        if s.command != "HEAD": s.wfile.write(b)
+
+    def file(s, p):
+        """A file, or the part of it the player asks for."""
+        if not p.is_file(): return s.send(dict(error="This recording is no longer kept."), code=404)
+        n = p.stat().st_size; a, b, code = 0, n - 1, 200; r = re.match(r"bytes=(\d*)-(\d*)$", s.headers.get("Range") or "")
+        if r and (r[1] or r[2]):
+            a, b, code = (int(r[1]), min(int(r[2] or n - 1), n - 1), 206) if r[1] else (max(0, n - int(r[2])), n - 1, 206)
+            if a > b: s.send_response(416); s.send_header("Content-Range", f"bytes */{n}"); s.send_header("Content-Length", "0"); return s.end_headers()
+        s.send_response(code); s.send_header("Content-Type", mimetypes.guess_type(p.name)[0] or "application/octet-stream"); s.send_header("Accept-Ranges", "bytes"); s.send_header("Content-Length", str(b - a + 1)); s.send_header("Cache-Control", "no-cache" if p.parent == WEB else "max-age=600")
+        if code == 206: s.send_header("Content-Range", f"bytes {a}-{b}/{n}")
+        s.end_headers()
+        if s.command == "HEAD": return
+        with open(p, "rb") as f:
+            f.seek(a); left = b - a + 1
+            while left > 0 and (x := f.read(min(left, 1 << 18))): s.wfile.write(x); left -= len(x)
+
+    def do_HEAD(s): s.do_GET()
+
+    def do_GET(s):
+        u = urlparse(s.path); P = [unquote(x) for x in u.path.strip("/").split("/")]; q = {k: v[0] for k, v in parse_qs(u.query).items()}
+        try:
+            if P[0] == "api": return s.api(P[1:], q)
+            if P[0] == "media": return s.media(P[1:])
+            p = WEB / (P[0] or "index.html"); return s.file(p if p.is_file() and SAFE.match(p.name) else WEB / "index.html")
+        except (BrokenPipeError, ConnectionError): pass
+        except KeyError: s.send(dict(error="There is no such camera."), code=404)
+        except Exception as e: s.send(dict(error=f"{type(e).__name__}: {e}"), code=500)
+
+    def media(s, P):
+        kind, i = P[0], P[1]; key = "/".join(P[2:]).rsplit(".", 1)[0]
+        if not SAFE.match(i) or ".." in i or key and not KEY.match(key): return s.send(dict(error="bad address"), code=400)
+        if kind == "empty": return s.file(ROOT / f"data/views/{i}/{main_view(i)[0]}.png")
+        if kind == "still": return s.file(ROOT / f"data/tracks/{i}/{key}.jpg")
+        return s.file(ROOT / f"data/clips/{i}/{key}.mp4")
+
+    def api(s, P, q):
+        if P[0] == "cameras": return s.send(overview())
+        if P[1] not in cams(): raise KeyError(P[1])
+        if P[0] == "camera": return s.send(camera(P[1]))
+        if P[0] == "tracks":
+            k = "/".join(P[2:])
+            if not KEY.match(k): return s.send(dict(error="bad address"), code=400)
+            return s.send(tracks(P[1], k))
+        if P[0] == "export": return s.send(export(P[1], P[2]), "text/csv; charset=utf-8", extra=[("Content-Disposition", f'attachment; filename="lanewatch-{P[1]}-{P[2]}.csv"')])
+        s.send(dict(error="not found"), code=404)
+
+    def do_POST(s):
+        try:
+            # only this page may change things
+            o = s.headers.get("Origin")
+            if o and urlparse(o).netloc != s.headers.get("Host"): return s.send(dict(error="not allowed"), code=403)
+            if "json" not in (s.headers.get("Content-Type") or ""): return s.send(dict(error="expected JSON"), code=415)
+            n = int(s.headers.get("Content-Length") or 0)
+            if n > 2_000_000: return s.send(dict(error="too large"), code=413)
+            b = json.loads(s.rfile.read(n) or "{}"); P = urlparse(s.path).path.strip("/").split("/")[1:]; c = cams()
+            if P[0] == "compare":
+                T = lambda x: [float(v) for v in x]; k = lambda v: [(str(a), int(l)) for a, l in v if a in c]; w = k(b["lanes"]); return s.send(stats.compare(store.db(), w, k(b.get("control", [])), T(b["before"]), T(b["after"]), c[w[0][0]]["tz"], b.get("what") if b.get("what") in stats.SAY else "stood"))
+            if P[0] == "add":
+                src, name = str(b["source"]).strip().strip('"'), str(b["name"]).strip()[:80]
+                if not name or not src: raise ValueError("A camera needs a name and a video.")
+                if not re.match(r"^(rtsp|rtsps|http|https)://", src) and not Path(src).is_file(): raise ValueError("There is no such file.")
+                if src.startswith("-") or name.startswith("-"): raise ValueError("bad name")
+                cmd = [sys.executable, "-W", "ignore", "-m", "lanewatch.add", name, src, "--left" if b.get("drive") == "left" else "--right"]
+                if b.get("start"): datetime.fromisoformat(b["start"]); cmd += ["--start", b["start"], "--tz", ZoneInfo(b.get("tz") or "America/New_York").key]
+                (ROOT / "data/state").mkdir(exist_ok=True); subprocess.Popen(cmd, cwd=ROOT, stdout=open(ROOT / "data/state/add.log", "a"), stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)); return s.send(dict(ok=True))
+            i = P[1]
+            if i not in c: raise KeyError(i)
+            if P[0] == "lanes":
+                save_lanes(i, b); d = store.db()
+                if any(l["id"] == b.get("sure") and l["type"] == "bike" for l in b["lanes"]):         # the user confirms a bike lane: what stood there blocked it, right away
+                    with d: [d.execute(f"update {t} set verdict='blocking',why='a motor vehicle standing in the bike lane' where camera=? and lane=? and verdict='regular'", (i, b["sure"])) for t in ("events", "stops")]
+                return s.send(camera(i))
+            if P[0] == "found":                                # drop the fixes, go back to the lanes the system found
+                if (ROOT / f"data/lanes/auto/{i}_{main_view(i)[0]}.json").exists(): (ROOT / f"data/lanes/fixed/{i}_{main_view(i)[0]}.json").unlink(missing_ok=True)
+                redo(i)
+                return s.send(camera(i))
+            if P[0] == "spot":                       # is parking allowed where vehicles park regularly? One answer for the whole row
+                if b["answer"] not in ("allowed", "blocked", "undo"): raise ValueError("answer allowed, blocked or undo")
+                p = ROOT / f"data/spots/{i}.json"; p.parent.mkdir(exist_ok=True); q = json.loads(p.read_text()) if p.exists() else []; box = [float(x) for x in b["box"]]
+                q = [x for x in q if not (x["lane"] == int(b["lane"]) and store.close(x["box"], box))]
+                if b["answer"] != "undo": l = next(l for l in store.lanes_for(i)[0] if l["id"] == int(b["lane"])); q.append({"lane": l["id"], "box": box, "answer": b["answer"], "at": time.time(), "as": {k: l[k] for k in ("type", "left", "right")}})
+                t = p.with_suffix(".tmp"); t.write_text(json.dumps(q)); os.replace(t, p)
+                redo(i)
+                return s.send(camera(i))
+            if P[0] == "check":
+                if b["answer"] not in ("yes", "no", "undo"): raise ValueError("answer yes, no or undo")
+                d = store.db()
+                with d: d.execute("insert into checks values(?,?,?,?,?,?,?)", (i, float(b["first"]), int(b["lane"]), json.dumps(b.get("box")), None if b["answer"] == "undo" else b["answer"], "", time.time()))
+                return s.send(camera(i))
+            s.send(dict(error="not found"), code=404)
+        except KeyError as e: s.send(dict(error=f"missing: {e}"), code=404)
+        except (ValueError, TypeError) as e: s.send(dict(error=str(e)), code=400)
+        except (BrokenPipeError, ConnectionError): pass
+
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8790
+    threading.Thread(target=redoer, daemon=True).start()
+    print(f"LaneWatch: http://localhost:{port}", flush=True); ThreadingHTTPServer(("127.0.0.1", port), Web).serve_forever()

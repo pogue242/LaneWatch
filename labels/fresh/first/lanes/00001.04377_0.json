@@ -1,0 +1,6 @@
+{"lanes":[
+{"id":1,"type":"travel","dir":"away","left":[[0,258],[50,214],[85,183],[106,167],[130,154],[150,146],[168,136],[186,122]],"right":[[56,270],[80,235],[110,201],[133,174],[160,149],[180,133],[196,119]],"sure":true,"paint":["dashed white line","red line at curb"]},
+{"id":2,"type":"travel","dir":"away","left":[[56,270],[80,235],[110,201],[133,174],[160,149],[180,133],[196,119]],"right":[[134,270],[142,236],[152,203],[162,179],[172,161],[190,143],[209,121]],"sure":true,"paint":["dashed white line"]},
+{"id":3,"type":"travel","dir":"away","left":[[134,270],[142,236],[152,203],[162,179],[172,161],[190,143],[209,121]],"right":[[212,270],[197,243],[193,222],[194,185],[203,157],[213,141],[224,128],[229,120]],"sure":true,"paint":["dashed white line","double red line at curb"]},
+{"id":4,"type":"travel","dir":"both","left":[[202,159],[252,165]],"right":[[196,179],[250,178]],"sure":false,"paint":["double dashed white line at the mouth"]}
+],"notes":"One way road going away. Side driveway on the right.","usable":true}

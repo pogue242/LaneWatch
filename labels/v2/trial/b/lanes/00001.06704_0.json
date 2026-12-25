@@ -1,0 +1,226 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     72,
+     270
+    ],
+    [
+     130,
+     197
+    ],
+    [
+     172,
+     140
+    ],
+    [
+     205,
+     96
+    ],
+    [
+     230,
+     68
+    ],
+    [
+     252,
+     49
+    ]
+   ],
+   "right": [
+    [
+     174,
+     270
+    ],
+    [
+     198,
+     214
+    ],
+    [
+     223,
+     154
+    ],
+    [
+     241,
+     107
+    ],
+    [
+     262,
+     65
+    ],
+    [
+     271,
+     49
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed line right",
+    "double red line at the curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     174,
+     270
+    ],
+    [
+     198,
+     214
+    ],
+    [
+     223,
+     154
+    ],
+    [
+     241,
+     107
+    ],
+    [
+     262,
+     65
+    ],
+    [
+     270,
+     50
+    ]
+   ],
+   "right": [
+    [
+     221,
+     270
+    ],
+    [
+     236,
+     223
+    ],
+    [
+     247,
+     184
+    ],
+    [
+     259,
+     143
+    ],
+    [
+     275,
+     70
+    ],
+    [
+     283,
+     50
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed lines, the right one only up to y 184",
+    "turn arrow"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     221,
+     270
+    ],
+    [
+     236,
+     223
+    ],
+    [
+     247,
+     184
+    ],
+    [
+     259,
+     143
+    ],
+    [
+     275,
+     70
+    ],
+    [
+     283,
+     50
+    ]
+   ],
+   "right": [
+    [
+     290,
+     270
+    ],
+    [
+     290,
+     180
+    ],
+    [
+     291,
+     130
+    ],
+    [
+     291,
+     75
+    ],
+    [
+     295,
+     50
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed line left up to y 184",
+    "white edge line right"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     304,
+     270
+    ],
+    [
+     303,
+     220
+    ],
+    [
+     301,
+     178
+    ]
+   ],
+   "right": [
+    [
+     341,
+     270
+    ],
+    [
+     330,
+     220
+    ],
+    [
+     320,
+     186
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed bay outline",
+    "words E-SCOOTER & CYCLE HIRE"
+   ]
+  }
+ ],
+ "notes": "Beyond y 184 the edge between lanes 2 and 3 is halfway between two streams of cars. The clips show another aim of the camera (about 45 px to the side).",
+ "usable": true
+}

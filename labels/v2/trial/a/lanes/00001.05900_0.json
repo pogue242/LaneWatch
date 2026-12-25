@@ -1,0 +1,296 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     250
+    ],
+    [
+     30,
+     225
+    ],
+    [
+     57,
+     204
+    ],
+    [
+     145,
+     143
+    ],
+    [
+     217,
+     95
+    ],
+    [
+     250,
+     75
+    ]
+   ],
+   "right": [
+    [
+     85,
+     270
+    ],
+    [
+     131,
+     216
+    ],
+    [
+     202,
+     161
+    ],
+    [
+     256,
+     101
+    ],
+    [
+     233,
+     100
+    ],
+    [
+     262,
+     75
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "20 roundel",
+    "double red line",
+    "center line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     233,
+     100
+    ],
+    [
+     243,
+     91
+    ],
+    [
+     252,
+     83
+    ],
+    [
+     262,
+     75
+    ]
+   ],
+   "right": [
+    [
+     257,
+     100
+    ],
+    [
+     266,
+     91
+    ],
+    [
+     275,
+     83
+    ],
+    [
+     281,
+     76
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed divider",
+    "center line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     167,
+     203
+    ],
+    [
+     188,
+     177
+    ],
+    [
+     202,
+     161
+    ],
+    [
+     229,
+     129
+    ],
+    [
+     249,
+     108
+    ],
+    [
+     270,
+     87
+    ]
+   ],
+   "right": [
+    [
+     207,
+     214
+    ],
+    [
+     225,
+     183
+    ],
+    [
+     240,
+     160
+    ],
+    [
+     259,
+     129
+    ],
+    [
+     268,
+     115
+    ],
+    [
+     284,
+     87
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "center line",
+    "dashed divider",
+    "stop line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     207,
+     214
+    ],
+    [
+     225,
+     183
+    ],
+    [
+     240,
+     160
+    ],
+    [
+     259,
+     129
+    ],
+    [
+     268,
+     115
+    ],
+    [
+     277,
+     100
+    ]
+   ],
+   "right": [
+    [
+     256,
+     227
+    ],
+    [
+     256,
+     192
+    ],
+    [
+     264,
+     173
+    ],
+    [
+     272,
+     152
+    ],
+    [
+     282,
+     125
+    ],
+    [
+     290,
+     100
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dashed divider",
+    "dashed edge line of the bay",
+    "stop line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "both",
+   "left": [
+    [
+     30,
+     224
+    ],
+    [
+     98,
+     242
+    ],
+    [
+     137,
+     252
+    ],
+    [
+     190,
+     270
+    ],
+    [
+     238,
+     270
+    ]
+   ],
+   "right": [
+    [
+     57,
+     205
+    ],
+    [
+     118,
+     222
+    ],
+    [
+     148,
+     229
+    ],
+    [
+     224,
+     253
+    ],
+    [
+     250,
+     258
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  }
+ ],
+ "notes": "Toward lanes end at the outer stop line of the bike box, at a signal with a studded crossing. The away lane splits in two from y 100 (dashes). A marked bay with a red surface lies along the right curb (dashed edge line x 256-279), but it is only about 10 px wide, so it is left out; the truck stands partly in it. Strip in front of the houses on the left is a forecourt.",
+ "usable": true
+}

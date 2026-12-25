@@ -1,0 +1,280 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     210
+    ],
+    [
+     90,
+     138
+    ],
+    [
+     105,
+     124
+    ],
+    [
+     130,
+     104
+    ],
+    [
+     176,
+     79
+    ]
+   ],
+   "right": [
+    [
+     46,
+     270
+    ],
+    [
+     69,
+     232
+    ],
+    [
+     113,
+     163
+    ],
+    [
+     134,
+     138
+    ],
+    [
+     175,
+     92
+    ],
+    [
+     187,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "double red line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     100,
+     183
+    ],
+    [
+     113,
+     163
+    ],
+    [
+     134,
+     138
+    ],
+    [
+     158,
+     112
+    ],
+    [
+     175,
+     92
+    ]
+   ],
+   "right": [
+    [
+     147,
+     164
+    ],
+    [
+     163,
+     140
+    ],
+    [
+     184,
+     110
+    ],
+    [
+     197,
+     92
+    ],
+    [
+     208,
+     77
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "right turn arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     79,
+     270
+    ],
+    [
+     101,
+     233
+    ],
+    [
+     123,
+     200
+    ],
+    [
+     134,
+     186
+    ],
+    [
+     147,
+     164
+    ],
+    [
+     208,
+     77
+    ]
+   ],
+   "right": [
+    [
+     163,
+     270
+    ],
+    [
+     180,
+     225
+    ],
+    [
+     193,
+     178
+    ],
+    [
+     207,
+     169
+    ],
+    [
+     225,
+     163
+    ],
+    [
+     242,
+     155
+    ],
+    [
+     246,
+     135
+    ],
+    [
+     246,
+     110
+    ],
+    [
+     244,
+     90
+    ],
+    [
+     236,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     163,
+     270
+    ],
+    [
+     180,
+     225
+    ],
+    [
+     193,
+     178
+    ],
+    [
+     207,
+     169
+    ],
+    [
+     225,
+     163
+    ]
+   ],
+   "right": [
+    [
+     242,
+     270
+    ],
+    [
+     241,
+     200
+    ],
+    [
+     241,
+     165
+    ],
+    [
+     242,
+     155
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "double red line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     166,
+     270
+    ],
+    [
+     177,
+     245
+    ]
+   ],
+   "right": [
+    [
+     232,
+     270
+    ],
+    [
+     230,
+     249
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "yellow line"
+   ]
+  }
+ ],
+ "notes": "Glare from a dirty lens far off. The hatched middle is left out. Only the start of a yellow box is in view for lane 5.",
+ "usable": true
+}

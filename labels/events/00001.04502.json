@@ -1,0 +1,214 @@
+{
+ "looks": {
+  "20261223/105351": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      143,
+      191,
+      239,
+      288
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    },
+    {
+     "box": [
+      143,
+      178,
+      171,
+      201
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      213,
+      118,
+      230,
+      141
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/110114": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      232,
+      153,
+      248,
+      171
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      251,
+      153,
+      267,
+      173
+     ],
+     "lanes": [
+      3,
+      4
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      238,
+      147,
+      251,
+      161
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      215,
+      118,
+      231,
+      141
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    },
+    {
+     "box": [
+      259,
+      117,
+      272,
+      140
+     ],
+     "lanes": [
+      3,
+      4
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/110918": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/111611": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      115,
+      233,
+      214,
+      288
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    },
+    {
+     "box": [
+      176,
+      206,
+      206,
+      235
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      181,
+      133,
+      207,
+      160
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    },
+    {
+     "box": [
+      258,
+      118,
+      272,
+      140
+     ],
+     "lanes": [
+      3,
+      4
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/112345": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      112,
+      216,
+      229,
+      288
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    },
+    {
+     "box": [
+      258,
+      117,
+      272,
+      140
+     ],
+     "lanes": [
+      3,
+      4
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  }
+ }
+}

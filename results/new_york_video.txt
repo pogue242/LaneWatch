@@ -1,0 +1,51 @@
+J: lanes drawn by eye 7, by the system 2, matching 2: parking as travel, travel as travel
+   bike lane 2: a vehicle stays there 12.0% of 5 h by eye, the system didn't find this lane
+   travel lane 3: a vehicle stays there 2.8% of 5 h by eye, 2.8% by the system
+W: lanes drawn by eye 6, by the system 3, matching 0: 
+   bike lane 2: a vehicle stays there 17.0% of 9 h by eye, the system didn't find this lane
+   travel lane 3: a vehicle stays there 0.1% of 9 h by eye, the system didn't find this lane
+
+stays of 20 s or more (lane, by eye, system):
+   bike blocks not seen 10
+   bike blocks unsure 2
+   travel can't tell not seen 1
+   travel can't tell unsure 2
+   travel can't tell waiting 2
+blockages found 0 of 12 (0%, likely 0 to 24%)
+logged as blocking for 20 s or more: 18 {'nothing labeled': 18}
+right 0 of 18 (0%, likely 0 to 18%) (entries nobody can settle left out)
+   J 20220723_1400-1500.mp4 525 723 van bike blocks -> not seen 0% of its time followed
+   J 20220723_1400-1500.mp4 2501 2537 van bike blocks -> not seen 0% of its time followed
+   J 20220723_1500-1600.mp4 3511 3533 car travel can't tell -> waiting 90% of its time followed
+   J 20220723_1600-1700.mp4 1005 2712 car bike blocks -> not seen 0% of its time followed
+   J 20220723_1700-1800.mp4 2426 2730 car travel can't tell -> unsure 99% of its time followed
+   J 20220723_1800-1900.mp4 585 663 truck travel can't tell -> unsure 94% of its time followed
+   J 20220723_1800-1900.mp4 671 746 truck bike blocks -> not seen 0% of its time followed
+   J 20220723_1800-1900.mp4 1056 1199 car bike blocks -> not seen 0% of its time followed
+   J 20220723_1800-1900.mp4 1596 1624 car travel can't tell -> waiting 100% of its time followed
+   J long/20220723_1400_1500 0.0 3602.1 car lane 1 WRONG stood 3602 s while others went past
+   J long/20220723_1400_1500 0.0 3602.1 car lane 1 WRONG stood 3602 s while others went past
+   J long/20220723_1400_1500 2590.0 3315.2 car lane 1 WRONG 15 went past in its direction while it stood
+   J long/20220723_1400_1500 13.8 169.3 car lane 2 WRONG 3 went around it
+   J long/20220723_1400_1500 1222.0 1310.0 car lane 2 WRONG 1 went around it
+   J long/20220723_1500_1600 0.0 3602.2 car lane 1 WRONG stood 3602 s while others went past
+   J long/20220723_1500_1600 0.0 3602.2 car lane 1 WRONG stood 3602 s while others went past
+   J long/20220723_1700_1800 0.6 3602.5 car lane 1 WRONG stood 3602 s while others went past
+   J long/20220723_1700_1800 4.4 3602.5 car lane 1 WRONG stood 3598 s while others went past
+   J long/20220723_1700_1800 0.6 2477.3 car lane 1 WRONG 1 went around it
+   J long/20220723_1700_1800 2540.2 3602.5 car lane 1 WRONG 22 went past in its direction while it stood
+   J long/20220723_1800_1900 0.0 3600.7 car lane 1 WRONG stood 3601 s while others went past
+   J long/20220723_1800_1900 0.0 3600.7 car lane 1 WRONG 91 went past in its direction while it stood
+   J long/20220723_1800_1900 666.6 3600.7 car lane 1 WRONG stood 2934 s while others went past
+   J long/20220723_1800_1900 0.0 580.0 car lane 1 WRONG stood 580 s while others went past
+   J long/20220723_1800_1900 690.6 784.8 car lane 2 WRONG 4 went around it
+   J long/20220723_1800_1900 3102.6 3186.4 car lane 2 WRONG 1 went around it
+   W 20230114.mp4 33964 34654 van bike blocks -> unsure 100% of its time followed
+   W 20230114.mp4 35668 35891 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 41222 44214 van bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 41753 42437 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 46466 46957 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 50963 51443 truck bike blocks -> not seen 0% of its time followed
+   W 20230114.mp4 51447 52074 truck bike blocks -> unsure 100% of its time followed
+   W 20230114.mp4 68292 68339 truck travel can't tell -> not seen 0% of its time followed
+   W long/20230114_1100 1624.3 3594.9 car lane 3 WRONG stood 1971 s while others went past

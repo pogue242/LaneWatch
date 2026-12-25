@@ -1,0 +1,261 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     210
+    ],
+    [
+     50,
+     177
+    ],
+    [
+     105,
+     133
+    ],
+    [
+     160,
+     91
+    ],
+    [
+     233,
+     38
+    ]
+   ],
+   "right": [
+    [
+     3,
+     270
+    ],
+    [
+     20,
+     253
+    ],
+    [
+     112,
+     168
+    ],
+    [
+     143,
+     139
+    ],
+    [
+     237,
+     45
+    ],
+    [
+     243,
+     38
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "TURN RIGHT ONLY",
+    "arrow",
+    "20",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     3,
+     270
+    ],
+    [
+     20,
+     253
+    ],
+    [
+     112,
+     168
+    ],
+    [
+     143,
+     139
+    ],
+    [
+     237,
+     45
+    ],
+    [
+     243,
+     38
+    ]
+   ],
+   "right": [
+    [
+     90,
+     270
+    ],
+    [
+     95,
+     264
+    ],
+    [
+     167,
+     170
+    ],
+    [
+     188,
+     141
+    ],
+    [
+     250,
+     45
+    ],
+    [
+     254,
+     38
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "AHEAD ONLY",
+    "arrow",
+    "20",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     90,
+     270
+    ],
+    [
+     95,
+     264
+    ],
+    [
+     167,
+     170
+    ],
+    [
+     188,
+     141
+    ],
+    [
+     250,
+     45
+    ],
+    [
+     254,
+     38
+    ]
+   ],
+   "right": [
+    [
+     187,
+     272
+    ],
+    [
+     200,
+     234
+    ],
+    [
+     237,
+     140
+    ],
+    [
+     250,
+     97
+    ],
+    [
+     262,
+     50
+    ],
+    [
+     264,
+     38
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "AHEAD ONLY",
+    "arrow",
+    "20",
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     187,
+     272
+    ],
+    [
+     200,
+     234
+    ],
+    [
+     237,
+     140
+    ],
+    [
+     250,
+     97
+    ],
+    [
+     262,
+     50
+    ],
+    [
+     264,
+     38
+    ]
+   ],
+   "right": [
+    [
+     278,
+     270
+    ],
+    [
+     278,
+     150
+    ],
+    [
+     277,
+     100
+    ],
+    [
+     276,
+     50
+    ],
+    [
+     275,
+     38
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "arrow",
+    "20",
+    "thick solid white line",
+    "double red line at curb"
+   ]
+  }
+ ],
+ "notes": "All four lanes come toward the camera. Lane lines beyond y=100 are faint and follow the lines nearer by.",
+ "usable": true
+}

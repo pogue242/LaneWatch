@@ -1,0 +1,140 @@
+{
+ "seconds": 346.7,
+ "stands": [
+  {
+   "box": [
+    285,
+    53,
+    360,
+    107
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    374,
+    120,
+    436,
+    176
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    451,
+    194,
+    534,
+    267
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    534,
+    265,
+    640,
+    365
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    395,
+    322,
+    488,
+    396
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 46.3,
+   "end": 56,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    375,
+    287,
+    520,
+    396
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "bus",
+   "start": 121.2,
+   "end": 141,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    239,
+    0,
+    268,
+    33
+   ],
+   "lanes": [
+    5
+   ],
+   "type": "car",
+   "start": 153.7,
+   "end": 211.5,
+   "result": "unsure"
+  },
+  {
+   "box": [
+    376,
+    306,
+    470,
+    394
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 221.7,
+   "end": 232.5,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    282,
+    194,
+    358,
+    277
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 230.5,
+   "end": 234.8,
+   "result": "waiting"
+  }
+ ]
+}

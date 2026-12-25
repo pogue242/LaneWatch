@@ -1,0 +1,230 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     75,
+     270
+    ],
+    [
+     100,
+     235
+    ],
+    [
+     130,
+     198
+    ],
+    [
+     172,
+     142
+    ],
+    [
+     221,
+     78
+    ],
+    [
+     257,
+     45
+    ]
+   ],
+   "right": [
+    [
+     173,
+     270
+    ],
+    [
+     198,
+     214
+    ],
+    [
+     213,
+     178
+    ],
+    [
+     236,
+     122
+    ],
+    [
+     250,
+     88
+    ],
+    [
+     269,
+     45
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed center line",
+    "red line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     173,
+     270
+    ],
+    [
+     198,
+     214
+    ],
+    [
+     213,
+     178
+    ],
+    [
+     236,
+     122
+    ],
+    [
+     250,
+     88
+    ],
+    [
+     269,
+     45
+    ]
+   ],
+   "right": [
+    [
+     221,
+     270
+    ],
+    [
+     235,
+     223
+    ],
+    [
+     246,
+     185
+    ],
+    [
+     261,
+     130
+    ],
+    [
+     271,
+     88
+    ],
+    [
+     283,
+     45
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "turn arrow",
+    "dashed divider up to y 185"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     221,
+     270
+    ],
+    [
+     235,
+     223
+    ],
+    [
+     246,
+     185
+    ],
+    [
+     261,
+     130
+    ],
+    [
+     271,
+     88
+    ],
+    [
+     283,
+     45
+    ]
+   ],
+   "right": [
+    [
+     288,
+     270
+    ],
+    [
+     289,
+     223
+    ],
+    [
+     290,
+     185
+    ],
+    [
+     291,
+     130
+    ],
+    [
+     291,
+     88
+    ],
+    [
+     296,
+     45
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed divider up to y 185",
+    "white edge line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     304,
+     270
+    ],
+    [
+     302,
+     225
+    ],
+    [
+     300,
+     177
+    ]
+   ],
+   "right": [
+    [
+     341,
+     270
+    ],
+    [
+     333,
+     225
+    ],
+    [
+     325,
+     185
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "E-SCOOTER & CYCLE HIRE",
+    "dashed bay line"
+   ]
+  }
+ ],
+ "notes": "In the clips the camera looks about 40 px farther right and 13 px lower than in this picture. The divider between the two toward lanes is painted only up to y 185; farther up two streams run side by side, so it is extended. E-scooter and cycle hire bay (dashes and words) drawn as parking; the buffer with the words (13 px) belongs to no lane.",
+ "usable": true
+}

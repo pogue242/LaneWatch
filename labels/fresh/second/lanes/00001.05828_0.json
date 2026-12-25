@@ -1,0 +1,6 @@
+{"lanes": [
+ {"id": 1, "type": "bike", "dir": "away", "left": [[0,150],[80,105],[150,55]], "right": [[0,212],[75,160],[150,100],[180,55]], "sure": false, "paint": ["solid white line"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[0,212],[75,160],[150,100],[180,55]], "right": [[95,288],[135,220],[175,150],[200,55]], "sure": false, "paint": ["hatched centre"]},
+ {"id": 3, "type": "travel", "dir": "toward", "left": [[155,288],[195,200],[215,120],[212,55]], "right": [[280,288],[275,200],[265,120],[252,55]], "sure": false, "paint": []},
+ {"id": 4, "type": "travel", "dir": "both", "left": [[285,288],[285,205]], "right": [[352,288],[352,205]], "sure": false, "paint": ["double yellow"]}
+], "notes": "Shepherds Bush Rd, one lane each way with hatched centre; solid-line cycle lane on the left kerb (guess); Westwick Gdns joins on right near camera.", "usable": true}

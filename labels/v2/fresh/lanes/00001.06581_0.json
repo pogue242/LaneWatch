@@ -1,0 +1,434 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     104,
+     124
+    ],
+    [
+     98.5,
+     107
+    ],
+    [
+     95,
+     85
+    ],
+    [
+     94,
+     64
+    ]
+   ],
+   "right": [
+    [
+     141,
+     124
+    ],
+    [
+     133,
+     109
+    ],
+    [
+     120.5,
+     90.5
+    ],
+    [
+     113,
+     77
+    ],
+    [
+     106,
+     64
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "white centre line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     133,
+     109
+    ],
+    [
+     120.5,
+     90.5
+    ],
+    [
+     113,
+     77
+    ],
+    [
+     105,
+     62
+    ]
+   ],
+   "right": [
+    [
+     156,
+     108
+    ],
+    [
+     147.5,
+     99
+    ],
+    [
+     139,
+     85
+    ],
+    [
+     132,
+     75
+    ],
+    [
+     120,
+     62
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "right turn arrow",
+    "dashed line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     154,
+     119
+    ],
+    [
+     156,
+     108
+    ],
+    [
+     147.5,
+     99
+    ],
+    [
+     139,
+     85
+    ],
+    [
+     132,
+     75
+    ],
+    [
+     120,
+     62
+    ]
+   ],
+   "right": [
+    [
+     188,
+     118
+    ],
+    [
+     179,
+     107.5
+    ],
+    [
+     165,
+     93
+    ],
+    [
+     152,
+     80
+    ],
+    [
+     134,
+     62
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "ahead arrow",
+    "dashed line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "left",
+   "left": [
+    [
+     329,
+     137
+    ],
+    [
+     352,
+     135.5
+    ]
+   ],
+   "right": [
+    [
+     306,
+     129.5
+    ],
+    [
+     330,
+     126
+    ],
+    [
+     352,
+     123
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "left",
+   "left": [
+    [
+     25,
+     240
+    ],
+    [
+     0,
+     245
+    ]
+   ],
+   "right": [
+    [
+     35,
+     198
+    ],
+    [
+     0,
+     203
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": []
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "left",
+   "left": [
+    [
+     22,
+     281
+    ],
+    [
+     0,
+     288
+    ]
+   ],
+   "right": [
+    [
+     25,
+     240
+    ],
+    [
+     0,
+     245
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": []
+  },
+  {
+   "id": 7,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     106,
+     134
+    ],
+    [
+     104,
+     124
+    ]
+   ],
+   "right": [
+    [
+     207,
+     130
+    ],
+    [
+     195,
+     120
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "studs"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     305,
+     178
+    ],
+    [
+     238,
+     134
+    ]
+   ],
+   "right": [
+    [
+     345,
+     171
+    ],
+    [
+     270,
+     131
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "studs"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     256,
+     270
+    ],
+    [
+     314,
+     212
+    ]
+   ],
+   "right": [
+    [
+     331,
+     270
+    ],
+    [
+     350,
+     243
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "studs"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     24,
+     270
+    ],
+    [
+     29,
+     235
+    ],
+    [
+     36,
+     198
+    ]
+   ],
+   "right": [
+    [
+     93,
+     270
+    ],
+    [
+     88,
+     207
+    ],
+    [
+     84,
+     179
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "studs"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     93,
+     270
+    ],
+    [
+     88,
+     207
+    ],
+    [
+     84,
+     179
+    ],
+    [
+     106,
+     167
+    ],
+    [
+     106,
+     134
+    ]
+   ],
+   "right": [
+    [
+     256,
+     270
+    ],
+    [
+     314,
+     212
+    ],
+    [
+     300,
+     190
+    ],
+    [
+     305,
+     178
+    ],
+    [
+     238,
+     134
+    ],
+    [
+     207,
+     130
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "The left arm has no lane line: two streams side by side.",
+ "usable": true
+}

@@ -1,0 +1,280 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     66,
+     268
+    ],
+    [
+     94,
+     216
+    ],
+    [
+     110,
+     190
+    ],
+    [
+     118,
+     187
+    ],
+    [
+     158,
+     141
+    ]
+   ],
+   "right": [
+    [
+     112,
+     270
+    ],
+    [
+     120,
+     256
+    ],
+    [
+     138,
+     210
+    ],
+    [
+     158,
+     141
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     118,
+     187
+    ],
+    [
+     133,
+     150
+    ],
+    [
+     145,
+     118
+    ],
+    [
+     155,
+     98
+    ],
+    [
+     163,
+     80
+    ]
+   ],
+   "right": [
+    [
+     158,
+     141
+    ],
+    [
+     165,
+     112
+    ],
+    [
+     173,
+     82
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick dashed white line",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     112,
+     270
+    ],
+    [
+     120,
+     256
+    ],
+    [
+     138,
+     210
+    ],
+    [
+     158,
+     141
+    ],
+    [
+     165,
+     112
+    ],
+    [
+     173,
+     82
+    ]
+   ],
+   "right": [
+    [
+     160,
+     270
+    ],
+    [
+     167,
+     225
+    ],
+    [
+     171,
+     180
+    ],
+    [
+     176,
+     130
+    ],
+    [
+     180,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "thick solid white line",
+    "thick dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     181,
+     270
+    ],
+    [
+     182,
+     180
+    ],
+    [
+     184,
+     120
+    ],
+    [
+     184,
+     80
+    ]
+   ],
+   "right": [
+    [
+     219,
+     270
+    ],
+    [
+     214,
+     245
+    ],
+    [
+     209,
+     215
+    ],
+    [
+     202,
+     163
+    ],
+    [
+     194,
+     100
+    ],
+    [
+     190,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     219,
+     270
+    ],
+    [
+     214,
+     245
+    ],
+    [
+     209,
+     215
+    ],
+    [
+     202,
+     163
+    ],
+    [
+     194,
+     100
+    ],
+    [
+     190,
+     80
+    ]
+   ],
+   "right": [
+    [
+     258,
+     270
+    ],
+    [
+     248,
+     240
+    ],
+    [
+     237,
+     200
+    ],
+    [
+     213,
+     135
+    ],
+    [
+     205,
+     110
+    ],
+    [
+     200,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "solid white line",
+    "red line at curb"
+   ]
+  }
+ ],
+ "notes": "Lane 1 runs into the start of bus lane 2 at the dashed line. Line of symbols and words between lanes 1 and 3 is not readable. Buses stop in lane 5 at the shelter.",
+ "usable": true
+}

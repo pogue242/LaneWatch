@@ -1,0 +1,20 @@
+{"lanes":[
+{"id":1,"type":"travel","dir":"away","left":[[0,270],[0,217]],"right":[[28,270],[75,219]],"sure":true,"paint":["stop line","advanced stop box for bikes"]},
+{"id":2,"type":"travel","dir":"toward","left":[[156,265],[178,215],[193,187],[212,149]],"right":[[95,262],[121,224],[146,187],[162,166],[178,149]],"sure":true,"paint":[]},
+{"id":3,"type":"travel","dir":"toward","left":[[219,265],[229,215],[237,187],[246,147]],"right":[[156,265],[178,215],[193,187],[212,149]],"sure":true,"paint":[]},
+{"id":4,"type":"travel","dir":"toward","left":[[282,265],[280,215],[279,187],[277,150]],"right":[[219,265],[229,215],[237,187],[246,147]],"sure":false,"paint":["red line at curb"]},
+{"id":5,"type":"travel","dir":"toward","left":[[231,109],[236,92],[243,77]],"right":[[208,109],[219,92],[234,75]],"sure":true,"paint":["stop line","arrow"]},
+{"id":6,"type":"travel","dir":"toward","left":[[249,109],[252,94],[254,78]],"right":[[231,109],[236,92],[243,77]],"sure":true,"paint":["stop line"]},
+{"id":7,"type":"travel","dir":"toward","left":[[271,110],[268,90],[265,78]],"right":[[249,109],[252,94],[254,78]],"sure":false,"paint":["stop line","solid white line near the stop line","arrow"]},
+{"id":8,"type":"bus","dir":"away","left":[[114,119],[126,111],[143,101],[164,91],[184,81]],"right":[[148,109],[172,95],[196,82]],"sure":true,"paint":["solid white line"]},
+{"id":17,"type":"bus_stop","dir":"away","left":[[138,104],[164,91],[182,82]],"right":[[153,107],[172,95],[194,83]],"sure":false,"paint":[]},
+{"id":9,"type":"travel","dir":"away","left":[[148,109],[172,95],[196,82]],"right":[[167,111],[182,100],[199,86]],"sure":true,"paint":["dashed white line"]},
+{"id":10,"type":"travel","dir":"away","left":[[167,111],[182,100],[199,86]],"right":[[183,113],[192,102],[203,88]],"sure":true,"paint":["dashed white line"]},
+{"id":11,"type":"travel","dir":"both","left":[[131,164],[150,147],[173,126]],"right":[[165,166],[180,148],[195,125]],"sure":false,"paint":["turn arrows","dashed white lines"]},
+{"id":12,"type":"travel","dir":"both","left":[[272,111],[320,123]],"right":[[278,153],[318,148]],"sure":false,"paint":[]},
+{"id":18,"type":"travel","dir":"away","left":[[28,218],[60,192],[88,170],[110,154],[143,130]],"right":[[76,218],[105,187],[126,170],[144,152],[173,126]],"sure":true,"paint":["dashed white line"]},
+{"id":13,"type":"junction","dir":"none","left":[[70,158],[110,131]],"right":[[142,152],[170,128]],"sure":true,"paint":["yellow box"]},
+{"id":14,"type":"junction","dir":"none","left":[[178,150],[195,127]],"right":[[246,146],[249,127]],"sure":true,"paint":["yellow box"]},
+{"id":15,"type":"crosswalk","dir":"none","left":[[4,198],[97,189]],"right":[[4,185],[92,175]],"sure":true,"paint":["studs"]},
+{"id":16,"type":"crosswalk","dir":"none","left":[[153,186],[265,179]],"right":[[168,170],[265,164]],"sure":true,"paint":["studs"]}
+],"notes":"Large signal crossing. Lane lines below the crossing on the right are not painted; three lanes follow the traffic.","usable":true}

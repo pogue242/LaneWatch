@@ -1,0 +1,65 @@
+{
+ "seconds": 346.7,
+ "stands": [
+  {
+   "box": [
+    39,
+    0,
+    66,
+    32
+   ],
+   "lanes": [
+    1
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    57,
+    31,
+    119,
+    99
+   ],
+   "lanes": [
+    1
+   ],
+   "type": "truck",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    146,
+    160,
+    184,
+    196
+   ],
+   "lanes": [
+    1
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    292,
+    46,
+    376,
+    116
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "truck",
+   "start": 0,
+   "end": 346.7,
+   "result": "allowed"
+  }
+ ]
+}

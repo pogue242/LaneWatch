@@ -1,0 +1,271 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "parking",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     197
+    ],
+    [
+     55,
+     137
+    ],
+    [
+     67,
+     118
+    ],
+    [
+     69,
+     100
+    ],
+    [
+     67,
+     80
+    ],
+    [
+     61,
+     54
+    ]
+   ],
+   "right": [
+    [
+     0,
+     253
+    ],
+    [
+     25,
+     222
+    ],
+    [
+     80,
+     147
+    ],
+    [
+     92,
+     125
+    ],
+    [
+     94,
+     100
+    ],
+    [
+     76,
+     52
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "dashed red line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     253
+    ],
+    [
+     80,
+     147
+    ],
+    [
+     92,
+     125
+    ],
+    [
+     94,
+     100
+    ],
+    [
+     76,
+     52
+    ]
+   ],
+   "right": [
+    [
+     67,
+     270
+    ],
+    [
+     79,
+     254
+    ],
+    [
+     99,
+     208
+    ],
+    [
+     113,
+     178
+    ],
+    [
+     127,
+     145
+    ],
+    [
+     132,
+     120
+    ],
+    [
+     129,
+     104
+    ],
+    [
+     113,
+     72
+    ],
+    [
+     95,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed red line",
+    "dashed white line",
+    "20"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     67,
+     270
+    ],
+    [
+     79,
+     254
+    ],
+    [
+     99,
+     208
+    ],
+    [
+     113,
+     178
+    ],
+    [
+     127,
+     145
+    ],
+    [
+     132,
+     120
+    ],
+    [
+     129,
+     104
+    ],
+    [
+     113,
+     72
+    ],
+    [
+     95,
+     50
+    ]
+   ],
+   "right": [
+    [
+     221,
+     270
+    ],
+    [
+     218,
+     230
+    ],
+    [
+     211,
+     190
+    ],
+    [
+     203,
+     145
+    ],
+    [
+     198,
+     133
+    ],
+    [
+     169,
+     132
+    ],
+    [
+     160,
+     102
+    ],
+    [
+     152,
+     82
+    ],
+    [
+     140,
+     63
+    ],
+    [
+     112,
+     48
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "double red line",
+    "20"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     169,
+     132
+    ],
+    [
+     160,
+     102
+    ],
+    [
+     152,
+     82
+    ]
+   ],
+   "right": [
+    [
+     198,
+     133
+    ],
+    [
+     185,
+     105
+    ],
+    [
+     163,
+     80
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "yellow dashed line"
+   ]
+  }
+ ],
+ "notes": "Lane 1 is a red-dashed bay with vehicles standing at its far end; loading or parking not readable. Another red bay starts at y=255 at the right, too little in view. Trees hide the right curb behind the bus stop.",
+ "usable": true
+}

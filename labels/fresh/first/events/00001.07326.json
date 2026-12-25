@@ -1,0 +1,72 @@
+{
+ "looks": {
+  "20261223/151608": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152116": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152618": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/153102": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/153614": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/163115": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/163622": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164117": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164611": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      164,
+      78,
+      180,
+      98
+     ],
+     "lanes": [
+      11
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/165102": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      162,
+      79,
+      178,
+      98
+     ],
+     "lanes": [
+      11
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,236 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     66,
+     270
+    ],
+    [
+     62,
+     212
+    ],
+    [
+     59,
+     150
+    ],
+    [
+     50,
+     122
+    ],
+    [
+     50,
+     107
+    ],
+    [
+     61,
+     101
+    ],
+    [
+     58,
+     60
+    ]
+   ],
+   "right": [
+    [
+     167,
+     270
+    ],
+    [
+     139,
+     212
+    ],
+    [
+     117,
+     174
+    ],
+    [
+     101,
+     141
+    ],
+    [
+     96,
+     125
+    ],
+    [
+     88,
+     85
+    ],
+    [
+     74,
+     60
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "white stop line",
+    "double red line at curb",
+    "double dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     174,
+     270
+    ],
+    [
+     147,
+     214
+    ],
+    [
+     128,
+     174
+    ],
+    [
+     114,
+     140
+    ],
+    [
+     106,
+     120
+    ],
+    [
+     91,
+     82
+    ],
+    [
+     78,
+     60
+    ]
+   ],
+   "right": [
+    [
+     240,
+     270
+    ],
+    [
+     200,
+     225
+    ],
+    [
+     175,
+     190
+    ],
+    [
+     150,
+     140
+    ],
+    [
+     130,
+     110
+    ],
+    [
+     110,
+     85
+    ],
+    [
+     95,
+     65
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "double dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "loading",
+   "dir": "toward",
+   "left": [
+    [
+     240,
+     270
+    ],
+    [
+     200,
+     225
+    ]
+   ],
+   "right": [
+    [
+     296,
+     270
+    ],
+    [
+     255,
+     220
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "red line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     58,
+     144
+    ],
+    [
+     56,
+     131
+    ]
+   ],
+   "right": [
+    [
+     150,
+     140
+    ],
+    [
+     143,
+     129
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "white stop line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     51,
+     123
+    ],
+    [
+     48,
+     107
+    ]
+   ],
+   "right": [
+    [
+     90,
+     118
+    ],
+    [
+     87,
+     106
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "crossed box"
+   ]
+  }
+ ],
+ "notes": "Two work vans stand at the right curb in every clip; the bay under them is a guess from the red line turning off.",
+ "usable": true
+}

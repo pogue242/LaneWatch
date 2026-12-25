@@ -1,0 +1,52 @@
+{
+ "looks": {
+  "20261223/115140": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/115651": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      332,
+      110,
+      352,
+      126
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/120137": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/120626": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/121150": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      328,
+      110,
+      346,
+      125
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

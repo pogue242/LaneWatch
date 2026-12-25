@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "toward", "left": [[0,262],[120,165],[200,110],[255,65]], "right": [[110,288],[190,200],[235,125],[258,65]], "sure": false, "paint": []},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[130,288],[205,195],[245,125],[259,65]], "right": [[262,288],[258,200],[262,125],[262,65]], "sure": false, "paint": []},
+ {"id": 3, "type": "travel", "dir": "both", "left": [[0,150],[150,95],[240,62]], "right": [[0,245],[120,160],[248,68]], "sure": false, "paint": []}
+], "notes": "A40 Westway: two main carriageways separated by barrier, plus a parallel road on the left behind a barrier. No kerbside stopping expected.", "usable": true}

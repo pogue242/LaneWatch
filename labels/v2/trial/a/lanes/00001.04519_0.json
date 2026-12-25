@@ -1,0 +1,623 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     45,
+     203
+    ],
+    [
+     64,
+     170
+    ],
+    [
+     82,
+     125
+    ],
+    [
+     107,
+     98
+    ],
+    [
+     131,
+     66
+    ],
+    [
+     144,
+     53
+    ]
+   ],
+   "right": [
+    [
+     58,
+     203
+    ],
+    [
+     96,
+     141
+    ],
+    [
+     112,
+     114
+    ],
+    [
+     126,
+     95
+    ],
+    [
+     147,
+     66
+    ],
+    [
+     156,
+     53
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed divider",
+    "red line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     58,
+     203
+    ],
+    [
+     96,
+     141
+    ],
+    [
+     112,
+     114
+    ],
+    [
+     126,
+     95
+    ],
+    [
+     147,
+     66
+    ],
+    [
+     166,
+     38
+    ]
+   ],
+   "right": [
+    [
+     94,
+     203
+    ],
+    [
+     122,
+     139
+    ],
+    [
+     144,
+     90
+    ],
+    [
+     162,
+     88
+    ],
+    [
+     166,
+     64
+    ],
+    [
+     179,
+     38
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "dashed dividers"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     94,
+     203
+    ],
+    [
+     122,
+     139
+    ],
+    [
+     134,
+     112
+    ],
+    [
+     144,
+     90
+    ]
+   ],
+   "right": [
+    [
+     143,
+     200
+    ],
+    [
+     147,
+     175
+    ],
+    [
+     150,
+     145
+    ],
+    [
+     157,
+     110
+    ],
+    [
+     162,
+     90
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "merge arrows",
+    "dashed divider"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     172,
+     163
+    ],
+    [
+     172,
+     150
+    ],
+    [
+     171,
+     130
+    ],
+    [
+     171,
+     105
+    ],
+    [
+     171,
+     80
+    ]
+   ],
+   "right": [
+    [
+     193,
+     163
+    ],
+    [
+     192,
+     148
+    ],
+    [
+     187,
+     126
+    ],
+    [
+     184,
+     100
+    ],
+    [
+     182,
+     80
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "turn arrow",
+    "dashed divider",
+    "stop line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     193,
+     163
+    ],
+    [
+     192,
+     148
+    ],
+    [
+     187,
+     126
+    ],
+    [
+     184,
+     100
+    ],
+    [
+     182,
+     80
+    ]
+   ],
+   "right": [
+    [
+     221,
+     163
+    ],
+    [
+     217,
+     150
+    ],
+    [
+     209,
+     128
+    ],
+    [
+     201,
+     98
+    ],
+    [
+     195,
+     80
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dashed dividers",
+    "stop line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     221,
+     163
+    ],
+    [
+     217,
+     150
+    ],
+    [
+     209,
+     128
+    ],
+    [
+     201,
+     98
+    ],
+    [
+     195,
+     80
+    ]
+   ],
+   "right": [
+    [
+     248,
+     163
+    ],
+    [
+     242,
+     150
+    ],
+    [
+     231,
+     126
+    ],
+    [
+     217,
+     98
+    ],
+    [
+     207,
+     80
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dashed dividers",
+    "stop line"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     248,
+     163
+    ],
+    [
+     242,
+     150
+    ],
+    [
+     231,
+     126
+    ],
+    [
+     217,
+     98
+    ],
+    [
+     207,
+     80
+    ]
+   ],
+   "right": [
+    [
+     276,
+     163
+    ],
+    [
+     264,
+     149
+    ],
+    [
+     248,
+     122
+    ],
+    [
+     230,
+     97
+    ],
+    [
+     219,
+     80
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dashed divider",
+    "edge line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "travel",
+   "dir": "both",
+   "left": [
+    [
+     31,
+     198
+    ],
+    [
+     15,
+     204
+    ],
+    [
+     0,
+     211
+    ]
+   ],
+   "right": [
+    [
+     30,
+     208
+    ],
+    [
+     17,
+     232
+    ],
+    [
+     0,
+     258
+    ]
+   ],
+   "type_from": "guess",
+   "paint": []
+  },
+  {
+   "id": 9,
+   "type": "travel",
+   "dir": "both",
+   "left": [
+    [
+     325,
+     237
+    ],
+    [
+     340,
+     237
+    ],
+    [
+     352,
+     237
+    ]
+   ],
+   "right": [
+    [
+     328,
+     243
+    ],
+    [
+     340,
+     262
+    ],
+    [
+     352,
+     282
+    ]
+   ],
+   "type_from": "guess",
+   "paint": []
+  },
+  {
+   "id": 10,
+   "type": "junction",
+   "dir": "both",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     258
+    ],
+    [
+     17,
+     232
+    ],
+    [
+     31,
+     206
+    ]
+   ],
+   "right": [
+    [
+     345,
+     270
+    ],
+    [
+     325,
+     240
+    ],
+    [
+     298,
+     201
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "yellow box"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "crosswalk",
+   "dir": "both",
+   "left": [
+    [
+     58,
+     164
+    ],
+    [
+     100,
+     164
+    ],
+    [
+     148,
+     164
+    ]
+   ],
+   "right": [
+    [
+     66,
+     155
+    ],
+    [
+     105,
+     155
+    ],
+    [
+     149,
+     155
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "crosswalk",
+   "dir": "both",
+   "left": [
+    [
+     172,
+     189
+    ],
+    [
+     230,
+     188
+    ],
+    [
+     291,
+     187
+    ]
+   ],
+   "right": [
+    [
+     172,
+     176
+    ],
+    [
+     230,
+     175
+    ],
+    [
+     284,
+     175
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "bus_stop",
+   "dir": "both",
+   "left": [
+    [
+     122,
+     78
+    ],
+    [
+     131,
+     66
+    ],
+    [
+     141,
+     55
+    ]
+   ],
+   "right": [
+    [
+     136,
+     80
+    ],
+    [
+     147,
+     66
+    ],
+    [
+     154,
+     55
+    ]
+   ],
+   "type_from": "sign",
+   "paint": [
+    "red surface",
+    "shelter"
+   ]
+  }
+ ],
+ "notes": "Away dividers are painted from y 141 up and extended down to the yellow box. The third away lane merges at y 90 (arrows, divider ends). Cycle strip between the two dashed lines at the lower left corner is under 12 px: left out. Red surface with shelter on the left drawn as bus stop on lane 1. Bike box kept inside the toward lanes.",
+ "usable": true
+}

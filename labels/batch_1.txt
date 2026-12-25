@@ -1,0 +1,25 @@
+00001.03850  Walworth Rd/Heygate St
+00001.09603  Camden Rd/Hillmarton Rd
+00001.02202  Burdett Rd/Eric St
+00001.02025  Leman St / Prescot St
+00001.02151  Romford Rd / Tennyson Rd
+00001.02156  Romford Rd / Green St
+00001.01439  Shoreditch High St/Batemans Row
+00001.02315  Barking Rd/Green St
+00001.01426  A10 High Rd/Forster Rd
+00001.09550  Camden High St/Mary Tce
+00001.01414  A10 Stoke Newington Rd/Barretts Grove
+00001.03612  St Georges Rd/Hayles St
+00001.02110  Bow Rd/Alfred St
+00001.04655  A24 Morden Rd/Dorset Road
+00001.04506  Acre Lane/Coldharbour Lane
+00001.02115  Mile End Rd/Globe Rd
+00001.03601  Blackfriars Rd/Stamford St
+00001.06923  Bath Rd / Oxford Ave
+00001.02104  Mile End Rd/Cleveland Way
+00001.02106  Mile End Rd/Harford St
+00001.09718  Archway Rd/Gladsmuir Rd
+00001.02102  Whitechapel Rd / Plumbers Row
+00001.01510  Balls Pond Rd/Henshall St
+00001.03651  Old Kent Rd/Preston Cls
+00001.09725  Upper St/St Albans Place

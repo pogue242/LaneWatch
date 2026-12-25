@@ -1,0 +1,174 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     143
+    ],
+    [
+     60,
+     125
+    ],
+    [
+     145,
+     101
+    ],
+    [
+     172,
+     87
+    ],
+    [
+     200,
+     79
+    ]
+   ],
+   "right": [
+    [
+     82,
+     270
+    ],
+    [
+     113,
+     234
+    ],
+    [
+     154,
+     185
+    ],
+    [
+     185,
+     149
+    ],
+    [
+     216,
+     115
+    ],
+    [
+     255,
+     85
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "broken white line beside hatching"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     153,
+     270
+    ],
+    [
+     182,
+     217
+    ],
+    [
+     203,
+     176
+    ],
+    [
+     225,
+     135
+    ],
+    [
+     243,
+     103
+    ],
+    [
+     262,
+     85
+    ]
+   ],
+   "right": [
+    [
+     288,
+     270
+    ],
+    [
+     288,
+     235
+    ],
+    [
+     291,
+     200
+    ],
+    [
+     294,
+     160
+    ],
+    [
+     298,
+     110
+    ],
+    [
+     299,
+     82
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "white line beside hatching",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     294,
+     233
+    ],
+    [
+     293,
+     200
+    ],
+    [
+     295,
+     170
+    ],
+    [
+     297,
+     138
+    ]
+   ],
+   "right": [
+    [
+     340,
+     220
+    ],
+    [
+     334,
+     190
+    ],
+    [
+     329,
+     160
+    ],
+    [
+     324,
+     138
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "white line at the end"
+   ]
+  }
+ ],
+ "notes": "Lane 1 is wide enough for two vehicles but has no line and no two steady streams. Buses stand at the left curb near y 100; no stop box can be seen. The hatched strip is left out.",
+ "usable": true
+}

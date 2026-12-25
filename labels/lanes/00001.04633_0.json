@@ -1,0 +1,390 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     93,
+     145
+    ],
+    [
+     92,
+     105
+    ],
+    [
+     95,
+     75
+    ],
+    [
+     98,
+     62
+    ]
+   ],
+   "right": [
+    [
+     106,
+     145
+    ],
+    [
+     103,
+     115
+    ],
+    [
+     103,
+     75
+    ],
+    [
+     104,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "blue surface"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     99,
+     270
+    ],
+    [
+     92,
+     212
+    ],
+    [
+     90,
+     150
+    ],
+    [
+     93,
+     145
+    ],
+    [
+     106,
+     145
+    ],
+    [
+     103,
+     115
+    ],
+    [
+     103,
+     75
+    ],
+    [
+     104,
+     62
+    ],
+    [
+     104,
+     46
+    ]
+   ],
+   "right": [
+    [
+     175,
+     270
+    ],
+    [
+     150,
+     180
+    ],
+    [
+     136,
+     140
+    ],
+    [
+     125,
+     112
+    ],
+    [
+     117,
+     87
+    ],
+    [
+     112,
+     60
+    ],
+    [
+     110,
+     46
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "double red line at curb",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     136,
+     140
+    ],
+    [
+     125,
+     112
+    ],
+    [
+     117,
+     87
+    ],
+    [
+     112,
+     60
+    ],
+    [
+     110,
+     46
+    ]
+   ],
+   "right": [
+    [
+     177,
+     138
+    ],
+    [
+     150,
+     121
+    ],
+    [
+     135,
+     95
+    ],
+    [
+     124,
+     72
+    ],
+    [
+     119,
+     56
+    ],
+    [
+     114,
+     46
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "white stop line",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bike",
+   "dir": "toward",
+   "left": [
+    [
+     150,
+     121
+    ],
+    [
+     135,
+     95
+    ],
+    [
+     124,
+     72
+    ],
+    [
+     119,
+     56
+    ]
+   ],
+   "right": [
+    [
+     177,
+     138
+    ],
+    [
+     161,
+     117
+    ],
+    [
+     143,
+     92
+    ],
+    [
+     132,
+     72
+    ],
+    [
+     125,
+     56
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "blue surface",
+    "solid white line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     264,
+     160
+    ],
+    [
+     352,
+     154
+    ]
+   ],
+   "right": [
+    [
+     294,
+     188
+    ],
+    [
+     310,
+     187
+    ],
+    [
+     352,
+     183
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "bike symbol",
+    "white stop line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     308,
+     201
+    ],
+    [
+     352,
+     194
+    ]
+   ],
+   "right": [
+    [
+     346,
+     235
+    ],
+    [
+     352,
+     229
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "bike symbol",
+    "white stop line"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     318,
+     262
+    ],
+    [
+     277,
+     215
+    ],
+    [
+     228,
+     164
+    ]
+   ],
+   "right": [
+    [
+     325,
+     240
+    ],
+    [
+     299,
+     211
+    ],
+    [
+     250,
+     162
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "stud rows",
+    "LOOK LEFT",
+    "LOOK RIGHT"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     175,
+     270
+    ],
+    [
+     150,
+     180
+    ],
+    [
+     136,
+     140
+    ]
+   ],
+   "right": [
+    [
+     318,
+     262
+    ],
+    [
+     277,
+     215
+    ],
+    [
+     240,
+     178
+    ],
+    [
+     225,
+     164
+    ],
+    [
+     200,
+     160
+    ],
+    [
+     177,
+     138
+    ]
+   ],
+   "sure": true,
+   "paint": []
+  }
+ ],
+ "notes": "The right arm (Albert Bridge Rd side) has two approaches with bike boxes. Away lane below y=145 has no right line; that edge follows traffic.",
+ "usable": true
+}

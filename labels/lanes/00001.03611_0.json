@@ -1,0 +1,241 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     95,
+     270
+    ],
+    [
+     94,
+     180
+    ],
+    [
+     96,
+     130
+    ],
+    [
+     96,
+     90
+    ],
+    [
+     97,
+     72
+    ]
+   ],
+   "right": [
+    [
+     178,
+     270
+    ],
+    [
+     174,
+     256
+    ],
+    [
+     139,
+     162
+    ],
+    [
+     132,
+     140
+    ],
+    [
+     113,
+     95
+    ],
+    [
+     108,
+     72
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "straight arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     178,
+     270
+    ],
+    [
+     174,
+     256
+    ],
+    [
+     139,
+     162
+    ],
+    [
+     132,
+     140
+    ],
+    [
+     113,
+     95
+    ],
+    [
+     108,
+     72
+    ]
+   ],
+   "right": [
+    [
+     257,
+     270
+    ],
+    [
+     242,
+     249
+    ],
+    [
+     217,
+     213
+    ],
+    [
+     152,
+     118
+    ],
+    [
+     149,
+     95
+    ],
+    [
+     118,
+     64
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "straight arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     257,
+     270
+    ],
+    [
+     242,
+     249
+    ],
+    [
+     217,
+     213
+    ],
+    [
+     196,
+     182
+    ],
+    [
+     188,
+     172
+    ],
+    [
+     187,
+     169
+    ]
+   ],
+   "right": [
+    [
+     318,
+     270
+    ],
+    [
+     290,
+     228
+    ],
+    [
+     242,
+     178
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "right arrow",
+    "dashed white line",
+    "thick solid white line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     345,
+     270
+    ],
+    [
+     330,
+     256
+    ],
+    [
+     280,
+     213
+    ],
+    [
+     168,
+     110
+    ],
+    [
+     145,
+     88
+    ],
+    [
+     120,
+     65
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     228
+    ],
+    [
+     300,
+     190
+    ],
+    [
+     205,
+     109
+    ],
+    [
+     175,
+     90
+    ],
+    [
+     126,
+     63
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS AND bike symbol LANE",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  }
+ ],
+ "notes": "The bus lane runs against the other lanes, behind the island. The hatched wedge beside lane 3 is left out.",
+ "usable": true
+}

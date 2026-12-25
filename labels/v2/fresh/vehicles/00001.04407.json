@@ -1,0 +1,423 @@
+{
+ "looks": {
+  "20261223/150843": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  },
+  "20261223/152326": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      210,
+      147,
+      240,
+      182
+     ],
+     "type": "truck",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      199,
+      184,
+      222,
+      201
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/153111": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  },
+  "20261223/153847": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "yes",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  },
+  "20261223/163116": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "yes",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      276,
+      188,
+      307,
+      223
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  },
+  "20261223/163826": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      276,
+      188,
+      307,
+      223
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  },
+  "20261223/164607": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "yes"
+   },
+   "vehicles": [
+    {
+     "box": [
+      276,
+      222,
+      306,
+      255
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      274,
+      256,
+      307,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bay marks"
+    },
+    {
+     "box": [
+      276,
+      188,
+      307,
+      223
+     ],
+     "type": "car",
+     "lanes": [
+      4
+     ],
+     "free": "none",
+     "next": "yes",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "bay marks"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "looks": {
+  "20261223/111147": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      191,
+      140,
+      219,
+      169
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      210,
+      116,
+      233,
+      141
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/111638": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/112128": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      194,
+      137,
+      220,
+      160
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      203,
+      111,
+      229,
+      141
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      219,
+      103,
+      234,
+      128
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      239,
+      88,
+      256,
+      112
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "blocking",
+     "same": 1
+    }
+   ]
+  },
+  "20261223/112644": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      183,
+      96,
+      219,
+      173
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      218,
+      99,
+      229,
+      118
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      239,
+      88,
+      256,
+      113
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "blocking",
+     "same": 1
+    }
+   ]
+  },
+  "20261223/113122": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      207,
+      123,
+      232,
+      154
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      216,
+      113,
+      236,
+      140
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

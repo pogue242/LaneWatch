@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "both", "left": [[0,140],[352,265]], "right": [[0,195],[230,288]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "both", "left": [[0,95],[352,170]], "right": [[0,135],[352,258]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 3, "type": "travel", "dir": "both", "left": [[0,195],[230,288]], "right": [[0,288],[60,288]], "sure": false, "paint": ["slip road"]}
+], "notes": "A2 dual carriageway seen side-on; direction across the image (left/right) so dir is not toward/away; slip road at bottom left.", "usable": true}

@@ -1,0 +1,240 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     91,
+     270
+    ],
+    [
+     88,
+     200
+    ],
+    [
+     87,
+     140
+    ],
+    [
+     87,
+     75
+    ]
+   ],
+   "right": [
+    [
+     154,
+     270
+    ],
+    [
+     141,
+     230
+    ],
+    [
+     125,
+     180
+    ],
+    [
+     112,
+     135
+    ],
+    [
+     103,
+     103
+    ],
+    [
+     95,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "red dashed line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     154,
+     270
+    ],
+    [
+     141,
+     230
+    ],
+    [
+     125,
+     180
+    ],
+    [
+     112,
+     135
+    ],
+    [
+     103,
+     103
+    ],
+    [
+     95,
+     75
+    ]
+   ],
+   "right": [
+    [
+     222,
+     270
+    ],
+    [
+     175,
+     200
+    ],
+    [
+     147,
+     150
+    ],
+    [
+     124,
+     110
+    ],
+    [
+     107,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     222,
+     270
+    ],
+    [
+     175,
+     200
+    ],
+    [
+     147,
+     150
+    ],
+    [
+     124,
+     110
+    ],
+    [
+     107,
+     75
+    ]
+   ],
+   "right": [
+    [
+     291,
+     270
+    ],
+    [
+     262,
+     240
+    ],
+    [
+     221,
+     200
+    ],
+    [
+     180,
+     153
+    ],
+    [
+     150,
+     117
+    ],
+    [
+     113,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     291,
+     270
+    ],
+    [
+     262,
+     240
+    ],
+    [
+     221,
+     200
+    ],
+    [
+     180,
+     153
+    ],
+    [
+     150,
+     117
+    ],
+    [
+     113,
+     75
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     250
+    ],
+    [
+     300,
+     213
+    ],
+    [
+     240,
+     165
+    ],
+    [
+     180,
+     121
+    ],
+    [
+     121,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "blue surface",
+    "red dashed line",
+    "red line at curb"
+   ]
+  }
+ ],
+ "notes": "No center line; lanes 2 and 3 split halfway from the traffic. Red dashed boxes for stopping lie inside both bus lanes.",
+ "usable": true
+}

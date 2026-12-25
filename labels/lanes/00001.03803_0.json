@@ -1,0 +1,287 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     180
+    ],
+    [
+     40,
+     158
+    ],
+    [
+     70,
+     136
+    ],
+    [
+     100,
+     120
+    ],
+    [
+     118,
+     103
+    ],
+    [
+     176,
+     70
+    ]
+   ],
+   "right": [
+    [
+     0,
+     212
+    ],
+    [
+     60,
+     171
+    ],
+    [
+     100,
+     136
+    ],
+    [
+     130,
+     114
+    ],
+    [
+     165,
+     88
+    ],
+    [
+     182,
+     73
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     212
+    ],
+    [
+     60,
+     171
+    ],
+    [
+     100,
+     136
+    ],
+    [
+     130,
+     114
+    ],
+    [
+     165,
+     88
+    ],
+    [
+     182,
+     73
+    ]
+   ],
+   "right": [
+    [
+     0,
+     268
+    ],
+    [
+     35,
+     235
+    ],
+    [
+     92,
+     178
+    ],
+    [
+     125,
+     142
+    ],
+    [
+     150,
+     119
+    ],
+    [
+     200,
+     66
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     3,
+     270
+    ],
+    [
+     60,
+     239
+    ],
+    [
+     107,
+     211
+    ]
+   ],
+   "right": [
+    [
+     69,
+     270
+    ],
+    [
+     90,
+     239
+    ],
+    [
+     109,
+     210
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     69,
+     270
+    ],
+    [
+     90,
+     239
+    ],
+    [
+     129,
+     180
+    ],
+    [
+     157,
+     136
+    ],
+    [
+     190,
+     87
+    ],
+    [
+     206,
+     65
+    ]
+   ],
+   "right": [
+    [
+     147,
+     270
+    ],
+    [
+     175,
+     195
+    ],
+    [
+     183,
+     160
+    ],
+    [
+     200,
+     105
+    ],
+    [
+     218,
+     100
+    ],
+    [
+     221,
+     64
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     147,
+     270
+    ],
+    [
+     158,
+     240
+    ],
+    [
+     175,
+     195
+    ],
+    [
+     183,
+     160
+    ],
+    [
+     193,
+     130
+    ],
+    [
+     200,
+     105
+    ]
+   ],
+   "right": [
+    [
+     228,
+     270
+    ],
+    [
+     225,
+     230
+    ],
+    [
+     223,
+     165
+    ],
+    [
+     221,
+     130
+    ],
+    [
+     218,
+     100
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "double red line"
+   ]
+  }
+ ],
+ "notes": "No BUS LANE words in view; bus from the solid lines beside both curbs. Lane 3 is a turning pocket. The hatched middle is left out. Lane 1 runs across a side road mouth.",
+ "usable": true
+}

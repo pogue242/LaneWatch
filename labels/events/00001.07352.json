@@ -1,0 +1,66 @@
+{
+ "looks": {
+  "20261223/082044": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      206,
+      221,
+      266,
+      273
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "truck",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/082548": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      206,
+      240,
+      255,
+      273
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      155,
+      245,
+      203,
+      273
+     ],
+     "lanes": [
+      1,
+      2
+     ],
+     "type": "van",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/083117": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/083633": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/084141": {
+   "usable": true,
+   "stands": []
+  }
+ }
+}

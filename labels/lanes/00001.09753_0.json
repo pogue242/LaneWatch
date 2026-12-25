@@ -1,0 +1,161 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     102,
+     270
+    ],
+    [
+     100,
+     220
+    ],
+    [
+     104,
+     185
+    ],
+    [
+     103,
+     165
+    ],
+    [
+     98,
+     140
+    ],
+    [
+     103,
+     68
+    ]
+   ],
+   "right": [
+    [
+     212,
+     270
+    ],
+    [
+     160,
+     168
+    ],
+    [
+     148,
+     145
+    ],
+    [
+     130,
+     120
+    ],
+    [
+     118,
+     95
+    ],
+    [
+     111,
+     72
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "double yellow line",
+    "stop line",
+    "dashed white line",
+    "two white triangles"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     212,
+     270
+    ],
+    [
+     160,
+     168
+    ],
+    [
+     148,
+     145
+    ],
+    [
+     130,
+     120
+    ],
+    [
+     118,
+     95
+    ],
+    [
+     111,
+     72
+    ]
+   ],
+   "right": [
+    [
+     308,
+     270
+    ],
+    [
+     262,
+     220
+    ],
+    [
+     200,
+     148
+    ],
+    [
+     182,
+     130
+    ],
+    [
+     165,
+     115
+    ],
+    [
+     120,
+     72
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "double yellow line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     107,
+     160
+    ],
+    [
+     107,
+     140
+    ]
+   ],
+   "right": [
+    [
+     155,
+     157
+    ],
+    [
+     147,
+     139
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "Now and then two vehicles stand side by side in lane 1, but there is no line for it. Signals at the stop line; no crossing paint in view.",
+ "usable": true
+}

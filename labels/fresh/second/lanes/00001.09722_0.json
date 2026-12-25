@@ -1,0 +1,6 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "toward", "left": [[100,288],[150,200],[195,150],[230,70]], "right": [[205,288],[215,200],[225,150],[245,70]], "sure": false, "paint": []},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[205,288],[215,200],[225,150],[245,70]], "right": [[290,288],[275,200],[262,150],[262,70]], "sure": false, "paint": []},
+ {"id": 3, "type": "travel", "dir": "both", "left": [[90,150],[0,190]], "right": [[90,95],[0,110]], "sure": false, "paint": []},
+ {"id": 4, "type": "junction", "dir": "none", "left": [[80,155],[100,105]], "right": [[260,155],[250,105]], "sure": true, "paint": ["yellow box"]}
+], "notes": "Holloway Rd two-way, Hornsey Rd joins from left at a yellow box junction.", "usable": true}

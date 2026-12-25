@@ -1,0 +1,231 @@
+{
+ "looks": {
+  "20261223/100630": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      160,
+      123,
+      229
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      118,
+      108,
+      160,
+      166
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure"
+    },
+    {
+     "box": [
+      161,
+      93,
+      176,
+      115
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "unsure"
+    },
+    {
+     "box": [
+      170,
+      68,
+      189,
+      100
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure"
+    },
+    {
+     "box": [
+      187,
+      59,
+      200,
+      74
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "unsure"
+    }
+   ]
+  },
+  "20261223/101132": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      160,
+      123,
+      229
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      173,
+      75,
+      188,
+      94
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure"
+    }
+   ]
+  },
+  "20261223/101554": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      160,
+      123,
+      229
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      103,
+      82,
+      168,
+      176
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 2
+    },
+    {
+     "box": [
+      174,
+      77,
+      188,
+      96
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "unsure"
+    }
+   ]
+  },
+  "20261223/102116": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      160,
+      123,
+      229
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      103,
+      82,
+      168,
+      176
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 2
+    }
+   ]
+  },
+  "20261223/102713": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      160,
+      123,
+      229
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      155,
+      81,
+      180,
+      117
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "van",
+     "result": "unsure"
+    },
+    {
+     "box": [
+      179,
+      65,
+      194,
+      86
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "unsure"
+    }
+   ]
+  }
+ }
+}

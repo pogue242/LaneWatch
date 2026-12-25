@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[100,288],[60,200],[20,130],[0,100]], "right": [[260,288],[190,200],[120,130],[60,90]], "sure": false, "paint": ["blue surface with yellow hatching under height barrier"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[270,288],[250,200],[200,140],[150,90]], "right": [[352,250],[352,170],[300,120],[220,80]], "sure": false, "paint": ["blue surface with yellow hatching"]},
+ {"id": 3, "type": "travel", "dir": "away", "left": [[0,140],[60,110],[120,85]], "right": [[0,60],[60,50],[120,45]], "sure": false, "paint": []}
+], "notes": "Rotherhithe Tunnel southern height barrier; two approach lanes joining towards the tunnel at the top; queues likely when the tunnel is congested.", "usable": true}

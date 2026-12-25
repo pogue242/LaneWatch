@@ -1,0 +1,23 @@
+00001.02201  Burdett Rd/Hamlets Way
+00001.04562  Purley Way/Waddon Road
+00001.08401  Woodford Avenue - Beehive Lane
+00001.04632  Battersea Pk Rd/Prince of Wales Dr
+00002.00422  Rotherhithe Tunnel Barrier N
+00001.08303  A12 Eastern Av/Whalebone Ln
+00001.08950  Portman Square/Orchard St
+00001.07352  City Rd/Shepherdess Walk
+00001.07312  A40 /Argyle Rd
+00001.04626  East Hill/East Of Fairfield St
+00001.08951  A41 Finchley Rd/Queen Grove
+00001.06704  Upper Richmond Rd/Oxford Rd
+00001.05900  Fulham Rd/Redcliffe Gardens
+00001.01509  Kland Rd/Balls Pond Rd
+00001.07391  Marylebone Rd/Great Portland Street
+00001.04502  Westminster Bridge/York Rd
+00002.00342  A2 Westhorne Avenue
+00001.06741  Parkway/Cranford High St
+00002.00619  Silvertown Way
+00001.01604  Upper Clapton Rd/Rossington St
+00001.07451  Regent St/Conduit St
+00001.04614  A3 Clapham Rd/Stockwell Rd/Landsdowne Way
+00001.01350  East Road/Vestry Street

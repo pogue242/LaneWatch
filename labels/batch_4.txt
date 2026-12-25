@@ -1,0 +1,25 @@
+00001.09732  A1 Archway Rd/Bakers Ln
+00001.01442  Stamford Hill/Egerton Rd
+00001.04616  A3 Clapham Rd/Lingham St
+00001.04659  Balham High Rd/Caistor Rd
+00001.04653  A24 South of Trevelyan Rd
+00001.08923  Baker St/S of Park Rd
+00001.04343  Camberwell New Rd/Lotian Rd
+00001.09612  Seven Sisters Rd/Woodberry Grove
+00001.03505  Tooley St/Abbots Lane
+00001.09560  Camden Rd/St Pancras Way
+00001.01433  Clapton Common/Lewstone Place
+00001.04608  A3 Clapham Rd/Elias Place
+00001.04530  A23 Streatham H Rd/Kingscourt Rd
+00001.09614  Seven Sisters Rd/Amhurst Pk
+00001.04672  Crown Lane/Grasmere Avenue
+00001.04605  Kennington Pk Rd/Penton Pl
+00001.04507  Brixton Rd/Stockwell Pk
+00001.09723  Holloway Rd Nth Rupert Rd
+00001.03700  A20 Lewisham Way/Parkfield Rd
+00001.06683  The Vale / Eastman Rd
+00001.06740  A312 south of Rosslyn Av
+00001.07375  Harrow Rd/Grt Western Rd
+00001.07316  High Rd/Ealing Road
+00001.03701  A20 Lee High Rd/Lampmead Rd
+00001.03556  Evelyn Street / Bestwood St

@@ -1,0 +1,479 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     109,
+     134
+    ],
+    [
+     101,
+     110
+    ],
+    [
+     95,
+     90
+    ],
+    [
+     93,
+     75
+    ],
+    [
+     93,
+     65
+    ],
+    [
+     94,
+     55
+    ]
+   ],
+   "right": [
+    [
+     142,
+     130
+    ],
+    [
+     132,
+     110
+    ],
+    [
+     119,
+     88
+    ],
+    [
+     112,
+     75
+    ],
+    [
+     108,
+     65
+    ],
+    [
+     104,
+     55
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     132,
+     110
+    ],
+    [
+     119,
+     88
+    ],
+    [
+     112,
+     75
+    ],
+    [
+     108,
+     65
+    ],
+    [
+     104,
+     55
+    ]
+   ],
+   "right": [
+    [
+     154,
+     108
+    ],
+    [
+     144,
+     97
+    ],
+    [
+     138,
+     86
+    ],
+    [
+     131,
+     74
+    ],
+    [
+     121,
+     62
+    ],
+    [
+     113,
+     52
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white stop line",
+    "right turn arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     154,
+     108
+    ],
+    [
+     144,
+     97
+    ],
+    [
+     138,
+     86
+    ],
+    [
+     131,
+     74
+    ],
+    [
+     121,
+     62
+    ],
+    [
+     113,
+     52
+    ]
+   ],
+   "right": [
+    [
+     180,
+     108
+    ],
+    [
+     166,
+     95
+    ],
+    [
+     152,
+     80
+    ],
+    [
+     140,
+     69
+    ],
+    [
+     127,
+     59
+    ],
+    [
+     118,
+     51
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white stop line",
+    "ahead arrow"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     330,
+     138
+    ],
+    [
+     351,
+     134
+    ]
+   ],
+   "right": [
+    [
+     305,
+     129
+    ],
+    [
+     330,
+     126
+    ],
+    [
+     351,
+     123
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white stop line",
+    "white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     350,
+     146
+    ],
+    [
+     351,
+     146
+    ]
+   ],
+   "right": [
+    [
+     330,
+     138
+    ],
+    [
+     351,
+     134
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white stop line",
+    "white line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     26,
+     238
+    ],
+    [
+     0,
+     243
+    ]
+   ],
+   "right": [
+    [
+     35,
+     198
+    ],
+    [
+     20,
+     201
+    ],
+    [
+     0,
+     203
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  },
+  {
+   "id": 7,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     22,
+     270
+    ],
+    [
+     0,
+     276
+    ]
+   ],
+   "right": [
+    [
+     26,
+     238
+    ],
+    [
+     0,
+     243
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  },
+  {
+   "id": 8,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     108,
+     134
+    ],
+    [
+     106,
+     124
+    ]
+   ],
+   "right": [
+    [
+     203,
+     129
+    ],
+    [
+     192,
+     120
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "crossing studs"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     302,
+     179
+    ],
+    [
+     340,
+     173
+    ]
+   ],
+   "right": [
+    [
+     238,
+     134
+    ],
+    [
+     284,
+     132
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "crossing studs"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     255,
+     270
+    ],
+    [
+     312,
+     214
+    ]
+   ],
+   "right": [
+    [
+     328,
+     270
+    ],
+    [
+     349,
+     244
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "crossing studs"
+   ]
+  },
+  {
+   "id": 11,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     22,
+     270
+    ],
+    [
+     29,
+     227
+    ],
+    [
+     36,
+     198
+    ]
+   ],
+   "right": [
+    [
+     93,
+     270
+    ],
+    [
+     88,
+     208
+    ],
+    [
+     83,
+     178
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "crossing studs"
+   ]
+  },
+  {
+   "id": 12,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     118,
+     270
+    ],
+    [
+     121,
+     220
+    ],
+    [
+     122,
+     164
+    ],
+    [
+     215,
+     140
+    ]
+   ],
+   "right": [
+    [
+     135,
+     270
+    ],
+    [
+     210,
+     238
+    ],
+    [
+     288,
+     201
+    ],
+    [
+     216,
+     140
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "Lanes 6 and 7: no line visible, two lanes assumed from the width. Lanes 4 and 5 run out of the picture. In front of lane 3 is a cycle box.",
+ "usable": true
+}

@@ -1,0 +1,8 @@
+{"lanes":[
+{"id":1,"type":"travel","dir":"away","left":[[162,270],[135,237],[88,194],[46,148],[24,133],[0,112]],"right":[[264,269],[215,227],[145,169],[82,122],[50,98],[8,64]],"sure":true,"paint":["blue surface","yellow cross box"]},
+{"id":2,"type":"travel","dir":"away","left":[[340,223],[318,207],[295,192],[222,141],[190,122],[124,84],[100,72],[62,52]],"right":[[352,178],[330,164],[308,150],[243,119],[185,85],[150,69],[128,57],[95,45]],"sure":true,"paint":["blue surface","yellow cross box"]},
+{"id":3,"type":"junction","dir":"none","left":[[178,270],[122,216]],"right":[[263,269],[145,169]],"sure":false,"paint":["yellow cross box"]},
+{"id":4,"type":"junction","dir":"none","left":[[292,185],[222,141]],"right":[[332,165],[243,119]],"sure":false,"paint":["yellow cross box"]},
+{"id":5,"type":"crosswalk","dir":"none","left":[[28,124],[60,112]],"right":[[0,99],[30,93]],"sure":true,"paint":["zebra"]},
+{"id":6,"type":"crosswalk","dir":"none","left":[[128,87],[150,80]],"right":[[100,73],[122,66]],"sure":true,"paint":["zebra"]}
+],"notes":"Two gated lanes into a tunnel, both going away.","usable":true}

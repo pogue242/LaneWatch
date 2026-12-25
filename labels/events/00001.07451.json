@@ -1,0 +1,229 @@
+{
+ "looks": {
+  "20261223/102636": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      0,
+      187,
+      80,
+      270
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/103133": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      95,
+      99,
+      140,
+      138
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      0,
+      183,
+      119,
+      270
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      136,
+      144,
+      200,
+      203
+     ],
+     "lanes": [
+      3,
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      181,
+      97,
+      238,
+      162
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "truck",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      214,
+      87,
+      254,
+      138
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      255,
+      94,
+      277,
+      121
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "truck",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/103636": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      95,
+      99,
+      140,
+      138
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 1
+    }
+   ]
+  },
+  "20261223/104138": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      95,
+      99,
+      140,
+      138
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      67,
+      163,
+      159,
+      223
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      0,
+      216,
+      92,
+      270
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/104630": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      95,
+      99,
+      140,
+      138
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "truck",
+     "result": "unsure",
+     "same": 1
+    },
+    {
+     "box": [
+      0,
+      200,
+      94,
+      270
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      184,
+      118,
+      227,
+      158
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      220,
+      100,
+      250,
+      142
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "truck",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

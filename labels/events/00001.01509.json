@@ -1,0 +1,146 @@
+{
+ "looks": {
+  "20261223/092313": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      169,
+      105,
+      192,
+      135
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "truck",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      170,
+      85,
+      184,
+      107
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "unsure"
+    }
+   ]
+  },
+  "20261223/093046": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      149,
+      156,
+      172,
+      179
+     ],
+     "lanes": [
+      2,
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      171,
+      86,
+      186,
+      112
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "bus_stop"
+    }
+   ]
+  },
+  "20261223/093806": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/094541": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      163,
+      103,
+      186,
+      132
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      164,
+      93,
+      183,
+      107
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      171,
+      83,
+      184,
+      98
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/095300": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      163,
+      102,
+      181,
+      128
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      171,
+      85,
+      185,
+      110
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "bus",
+     "result": "unsure"
+    }
+   ]
+  }
+ }
+}

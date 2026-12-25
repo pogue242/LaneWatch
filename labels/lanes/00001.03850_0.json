@@ -1,0 +1,257 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     25,
+     238
+    ],
+    [
+     60,
+     212
+    ],
+    [
+     115,
+     173
+    ],
+    [
+     200,
+     119.5
+    ],
+    [
+     263,
+     80
+    ],
+    [
+     296,
+     58
+    ]
+   ],
+   "right": [
+    [
+     119,
+     221
+    ],
+    [
+     160,
+     185
+    ],
+    [
+     200,
+     151
+    ],
+    [
+     240,
+     117
+    ],
+    [
+     287,
+     75
+    ],
+    [
+     304,
+     58
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "double yellow line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     252
+    ],
+    [
+     25,
+     238
+    ],
+    [
+     119,
+     221
+    ],
+    [
+     287,
+     75
+    ],
+    [
+     304,
+     58
+    ]
+   ],
+   "right": [
+    [
+     146,
+     270
+    ],
+    [
+     149,
+     265
+    ],
+    [
+     221,
+     181
+    ],
+    [
+     283,
+     104
+    ],
+    [
+     305,
+     75
+    ],
+    [
+     316,
+     58
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     146,
+     270
+    ],
+    [
+     149,
+     265
+    ],
+    [
+     221,
+     181
+    ],
+    [
+     283,
+     104
+    ],
+    [
+     305,
+     75
+    ],
+    [
+     316,
+     58
+    ]
+   ],
+   "right": [
+    [
+     232,
+     270
+    ],
+    [
+     234,
+     265
+    ],
+    [
+     287,
+     155
+    ],
+    [
+     297,
+     136
+    ],
+    [
+     310,
+     107
+    ],
+    [
+     329,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     232,
+     270
+    ],
+    [
+     234,
+     265
+    ],
+    [
+     287,
+     155
+    ],
+    [
+     297,
+     136
+    ],
+    [
+     310,
+     107
+    ],
+    [
+     329,
+     62
+    ]
+   ],
+   "right": [
+    [
+     320,
+     270
+    ],
+    [
+     327,
+     220
+    ],
+    [
+     334,
+     180
+    ],
+    [
+     338,
+     130
+    ],
+    [
+     341,
+     85
+    ],
+    [
+     342,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "thick dashed white line",
+    "double yellow line at curb"
+   ]
+  }
+ ],
+ "notes": "The near part of lane 4 has a thick dashed line where other traffic may enter it.",
+ "usable": true
+}

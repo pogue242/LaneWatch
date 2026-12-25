@@ -1,0 +1,316 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     127,
+     270
+    ],
+    [
+     110,
+     210
+    ],
+    [
+     103,
+     180
+    ]
+   ],
+   "right": [
+    [
+     194,
+     270
+    ],
+    [
+     176,
+     241
+    ],
+    [
+     167,
+     226
+    ],
+    [
+     152,
+     201
+    ],
+    [
+     139,
+     176
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow straight and left",
+    "dashed white line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     194,
+     270
+    ],
+    [
+     176,
+     241
+    ],
+    [
+     167,
+     226
+    ],
+    [
+     152,
+     201
+    ],
+    [
+     139,
+     176
+    ]
+   ],
+   "right": [
+    [
+     264,
+     270
+    ],
+    [
+     228,
+     233
+    ],
+    [
+     215,
+     219
+    ],
+    [
+     195,
+     196
+    ],
+    [
+     174,
+     172
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow right",
+    "dashed white line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     264,
+     270
+    ],
+    [
+     228,
+     233
+    ],
+    [
+     215,
+     219
+    ],
+    [
+     195,
+     196
+    ],
+    [
+     174,
+     172
+    ]
+   ],
+   "right": [
+    [
+     344,
+     270
+    ],
+    [
+     325,
+     258
+    ],
+    [
+     287,
+     227
+    ],
+    [
+     250,
+     199
+    ],
+    [
+     211,
+     169
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     344,
+     270
+    ],
+    [
+     325,
+     258
+    ],
+    [
+     287,
+     227
+    ],
+    [
+     250,
+     199
+    ],
+    [
+     211,
+     169
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     256
+    ],
+    [
+     300,
+     222
+    ],
+    [
+     270,
+     203
+    ],
+    [
+     240,
+     182
+    ],
+    [
+     214,
+     162
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "dashed white line",
+    "yellow lines at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     103,
+     180
+    ],
+    [
+     94,
+     137
+    ]
+   ],
+   "right": [
+    [
+     211,
+     167
+    ],
+    [
+     178,
+     130
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     94,
+     137
+    ],
+    [
+     86,
+     112
+    ],
+    [
+     80,
+     92
+    ]
+   ],
+   "right": [
+    [
+     122,
+     134
+    ],
+    [
+     107,
+     112
+    ],
+    [
+     93,
+     92
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  },
+  {
+   "id": 7,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     122,
+     134
+    ],
+    [
+     107,
+     112
+    ],
+    [
+     93,
+     92
+    ]
+   ],
+   "right": [
+    [
+     176,
+     130
+    ],
+    [
+     150,
+     112
+    ],
+    [
+     122,
+     92
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  }
+ ],
+ "notes": "Bright glare past the junction; lanes 6 and 7 come from the traffic, no paint seen there. A car stands in the right strip.",
+ "usable": true
+}

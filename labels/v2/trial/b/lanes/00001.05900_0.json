@@ -1,0 +1,273 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     248
+    ],
+    [
+     58,
+     205
+    ],
+    [
+     110,
+     174
+    ],
+    [
+     155,
+     143
+    ],
+    [
+     215,
+     98
+    ],
+    [
+     254,
+     76
+    ]
+   ],
+   "right": [
+    [
+     88,
+     270
+    ],
+    [
+     130,
+     217
+    ],
+    [
+     179,
+     188
+    ],
+    [
+     202,
+     161
+    ],
+    [
+     256,
+     97
+    ],
+    [
+     277,
+     78
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "center line",
+    "double red line",
+    "20 sign"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     167,
+     203
+    ],
+    [
+     190,
+     176
+    ],
+    [
+     202,
+     161
+    ],
+    [
+     230,
+     128
+    ],
+    [
+     256,
+     97
+    ],
+    [
+     277,
+     80
+    ]
+   ],
+   "right": [
+    [
+     212,
+     215
+    ],
+    [
+     226,
+     183
+    ],
+    [
+     247,
+     149
+    ],
+    [
+     264,
+     123
+    ],
+    [
+     278,
+     98
+    ],
+    [
+     291,
+     80
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "center line",
+    "stop line",
+    "dashed line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     212,
+     215
+    ],
+    [
+     226,
+     183
+    ],
+    [
+     247,
+     149
+    ],
+    [
+     264,
+     123
+    ],
+    [
+     268,
+     117
+    ]
+   ],
+   "right": [
+    [
+     257,
+     227
+    ],
+    [
+     257,
+     192
+    ],
+    [
+     264,
+     173
+    ],
+    [
+     273,
+     150
+    ],
+    [
+     279,
+     117
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed line",
+    "bay line right",
+    "arrow"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "loading",
+   "dir": "toward",
+   "left": [
+    [
+     273,
+     150
+    ],
+    [
+     278,
+     122
+    ],
+    [
+     283,
+     97
+    ]
+   ],
+   "right": [
+    [
+     285,
+     150
+    ],
+    [
+     291,
+     122
+    ],
+    [
+     296,
+     97
+    ]
+   ],
+   "type_from": "guess",
+   "paint": [
+    "white corner of a bay at (273,150)",
+    "white cross line at y 96",
+    "unreadable yellow writing"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "right",
+   "left": [
+    [
+     40,
+     225
+    ],
+    [
+     98,
+     242
+    ],
+    [
+     137,
+     252
+    ],
+    [
+     190,
+     270
+    ]
+   ],
+   "right": [
+    [
+     60,
+     207
+    ],
+    [
+     118,
+     222
+    ],
+    [
+     150,
+     229
+    ],
+    [
+     252,
+     262
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  }
+ ],
+ "notes": "Bay marks are visible but not whether it is for loading or parking. Bike box counted as part of lanes 2 and 3.",
+ "usable": true
+}

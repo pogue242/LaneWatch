@@ -1,0 +1,9 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[0,190],[20,140],[50,90],[85,30]], "right": [[28,195],[45,145],[68,92],[94,30]], "sure": false, "paint": []},
+ {"id": 2, "type": "travel", "dir": "toward", "left": [[28,195],[45,145],[68,92],[94,30]], "right": [[56,198],[70,148],[87,95],[103,30]], "sure": false, "paint": []},
+ {"id": 3, "type": "travel", "dir": "toward", "left": [[56,198],[70,148],[87,95],[103,30]], "right": [[85,200],[95,150],[105,100],[112,30]], "sure": false, "paint": []},
+ {"id": 4, "type": "travel", "dir": "toward", "left": [[165,288],[200,200],[255,130],[300,80],[330,45]], "right": [[228,288],[255,200],[292,135],[325,85],[342,45]], "sure": false, "paint": []},
+ {"id": 5, "type": "travel", "dir": "toward", "left": [[228,288],[255,200],[292,135],[325,85],[342,45]], "right": [[292,288],[310,200],[330,140],[345,95],[352,60]], "sure": false, "paint": []},
+ {"id": 6, "type": "junction", "dir": "none", "left": [[60,240],[75,165]], "right": [[200,240],[215,165]], "sure": false, "paint": ["give way dashes"]},
+ {"id": 7, "type": "junction", "dir": "none", "left": [[0,288],[0,232]], "right": [[72,288],[70,232]], "sure": true, "paint": ["yellow box"]}
+], "notes": "Busy A23 junction around a petrol station. Left road three lanes, right road two lanes toward the camera (bus fronts seen). Directions on the left road are a guess.", "usable": true}

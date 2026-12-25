@@ -1,0 +1,194 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     240
+    ],
+    [
+     40,
+     220
+    ],
+    [
+     115,
+     180
+    ],
+    [
+     200,
+     137
+    ],
+    [
+     272,
+     94
+    ]
+   ],
+   "right": [
+    [
+     38,
+     270
+    ],
+    [
+     62,
+     254
+    ],
+    [
+     110,
+     221
+    ],
+    [
+     160,
+     186
+    ],
+    [
+     251,
+     119
+    ],
+    [
+     280,
+     97
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "red dashed line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     38,
+     270
+    ],
+    [
+     62,
+     254
+    ],
+    [
+     110,
+     221
+    ],
+    [
+     160,
+     186
+    ],
+    [
+     251,
+     119
+    ],
+    [
+     280,
+     97
+    ]
+   ],
+   "right": [
+    [
+     138,
+     270
+    ],
+    [
+     153,
+     255
+    ],
+    [
+     178,
+     224
+    ],
+    [
+     178,
+     217
+    ],
+    [
+     220,
+     170
+    ],
+    [
+     286,
+     99
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "bike",
+   "dir": "both",
+   "left": [
+    [
+     207,
+     270
+    ],
+    [
+     225,
+     240
+    ],
+    [
+     262,
+     170
+    ],
+    [
+     272,
+     140
+    ],
+    [
+     281,
+     120
+    ],
+    [
+     290,
+     104
+    ]
+   ],
+   "right": [
+    [
+     329,
+     270
+    ],
+    [
+     325,
+     245
+    ],
+    [
+     323,
+     220
+    ],
+    [
+     319,
+     180
+    ],
+    [
+     307,
+     125
+    ],
+    [
+     304,
+     102
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbols",
+    "triangle"
+   ]
+  }
+ ],
+ "notes": "Both road lanes go away from the camera. The wide cycle track has no center line; bike symbols show the left side going away and the right side coming toward.",
+ "usable": true
+}

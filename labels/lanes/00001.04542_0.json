@@ -1,0 +1,333 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     241
+    ],
+    [
+     20,
+     220
+    ],
+    [
+     50,
+     190
+    ],
+    [
+     54,
+     174
+    ],
+    [
+     99,
+     141
+    ],
+    [
+     112,
+     135
+    ],
+    [
+     132,
+     122
+    ],
+    [
+     160,
+     101
+    ],
+    [
+     190,
+     79
+    ],
+    [
+     220,
+     60
+    ],
+    [
+     237,
+     50
+    ]
+   ],
+   "right": [
+    [
+     43,
+     270
+    ],
+    [
+     51,
+     259
+    ],
+    [
+     80,
+     217
+    ],
+    [
+     112,
+     175
+    ],
+    [
+     141,
+     145
+    ],
+    [
+     160,
+     127
+    ],
+    [
+     187,
+     101
+    ],
+    [
+     224,
+     80
+    ],
+    [
+     243,
+     60
+    ],
+    [
+     251,
+     48
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "white zigzag line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     112,
+     175
+    ],
+    [
+     122,
+     164
+    ],
+    [
+     141,
+     145
+    ],
+    [
+     158,
+     129
+    ]
+   ],
+   "right": [
+    [
+     168,
+     172
+    ],
+    [
+     182,
+     150
+    ],
+    [
+     194,
+     134
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "right turn arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     119,
+     270
+    ],
+    [
+     140,
+     223
+    ],
+    [
+     147,
+     208
+    ],
+    [
+     163,
+     181
+    ],
+    [
+     170,
+     170
+    ],
+    [
+     182,
+     150
+    ],
+    [
+     196,
+     131
+    ],
+    [
+     216,
+     104
+    ],
+    [
+     224,
+     80
+    ],
+    [
+     243,
+     60
+    ],
+    [
+     251,
+     48
+    ]
+   ],
+   "right": [
+    [
+     198,
+     270
+    ],
+    [
+     204,
+     232
+    ],
+    [
+     207,
+     217
+    ],
+    [
+     216,
+     186
+    ],
+    [
+     233,
+     175
+    ],
+    [
+     241,
+     150
+    ],
+    [
+     250,
+     125
+    ],
+    [
+     257,
+     110
+    ],
+    [
+     262,
+     82
+    ],
+    [
+     266,
+     60
+    ],
+    [
+     264,
+     46
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "white zigzag line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bike",
+   "dir": "toward",
+   "left": [
+    [
+     198,
+     270
+    ],
+    [
+     204,
+     232
+    ],
+    [
+     207,
+     217
+    ],
+    [
+     216,
+     186
+    ]
+   ],
+   "right": [
+    [
+     236,
+     270
+    ],
+    [
+     236,
+     240
+    ],
+    [
+     226,
+     225
+    ],
+    [
+     226,
+     210
+    ],
+    [
+     233,
+     175
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "dashed white line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     160,
+     101
+    ],
+    [
+     178,
+     88
+    ]
+   ],
+   "right": [
+    [
+     257,
+     103
+    ],
+    [
+     261,
+     89
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "white zigzag line"
+   ]
+  }
+ ],
+ "notes": "Hatched middle left out. The crossing near y=95 is placed from the zigzag ends and the signals; its studs are not visible. The narrow right strip has no symbols.",
+ "usable": true
+}

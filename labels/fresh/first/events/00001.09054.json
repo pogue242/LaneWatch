@@ -1,0 +1,176 @@
+{
+ "looks": {
+  "20261223/151611": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152150": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152648": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/153143": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/153647": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      76,
+      167,
+      88,
+      183
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "blocking"
+    },
+    {
+     "box": [
+      79,
+      181,
+      91,
+      202
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "blocking"
+    }
+   ]
+  },
+  "20261223/163124": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      123,
+      163,
+      142,
+      195
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "truck",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      115,
+      161,
+      127,
+      174
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      112,
+      150,
+      124,
+      163
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      105,
+      139,
+      117,
+      152
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      102,
+      125,
+      113,
+      141
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      144,
+      205,
+      160,
+      226
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      114,
+      125,
+      126,
+      137
+     ],
+     "lanes": [
+      4
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      124,
+      136,
+      137,
+      150
+     ],
+     "lanes": [
+      4
+     ],
+     "type": "van",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/163620": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164142": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164656": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/165155": {
+   "usable": true,
+   "stands": []
+  }
+ }
+}

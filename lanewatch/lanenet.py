@@ -1,0 +1,154 @@
+"""A small network that reads lane types and edges from the empty-road picture.
+  train: python -m lanewatch.lanenet train [fold] [minutes]     fold 0-3 leaves a quarter of the build cameras out; 'all' uses every one
+Learns only from hand-drawn build cameras (labels/lanes). Held-out drawings are never read here.
+"""
+import json, sys, time
+from pathlib import Path
+import cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
+
+ROOT = Path(__file__).resolve().parent.parent
+MAIN = ["none", "travel", "bus", "bike", "parking", "loading"]
+OVER = ["bus_stop", "crosswalk", "junction", "edge"]
+HINT = 15                               # what the street model sees (lanewatch/street.py), given to the network as extra pictures
+SIZE = (416, 512)                       # height, width the network sees
+MEAN, STD = np.float32([.485, .456, .406]), np.float32([.229, .224, .225])
+
+
+class Net(nn.Module):
+    def __init__(s, pretrained=True, hint=True):
+        super().__init__(); import timm; s.hint = hint
+        s.b = timm.create_model("convnext_tiny.in12k_ft_in1k", pretrained=pretrained, features_only=True)
+        c = s.b.feature_info.channels(); d = 96
+        s.lat = nn.ModuleList(nn.Conv2d(i, d, 1) for i in c)
+        s.mix = nn.ModuleList(nn.Sequential(nn.Conv2d(d, d, 3, padding=1), nn.GroupNorm(8, d), nn.GELU()) for _ in c)
+        s.ctx = nn.Sequential(nn.AdaptiveAvgPool2d(1), nn.Conv2d(c[-1], d, 1), nn.GELU())
+        s.fine = nn.Sequential(nn.Conv2d(3, 24, 3, padding=1, stride=2), nn.GELU(), nn.Conv2d(24, 24, 3, padding=1), nn.GELU())
+        if hint: s.ext = nn.Sequential(nn.Conv2d(HINT, 32, 3, padding=1), nn.GELU(), nn.Conv2d(32, 32, 3, padding=2, dilation=2), nn.GELU())
+        s.out = nn.Sequential(nn.Conv2d(d + 24 + 32 * hint, 64, 3, padding=1), nn.GELU(), nn.Dropout2d(.1), nn.Conv2d(64, len(MAIN) + len(OVER) + 3, 1))
+    def forward(s, x, e=None):
+        f = s.b(x); y = s.lat[-1](f[-1]) + s.ctx(f[-1]); y = s.mix[-1](y)
+        for i in (2, 1, 0): y = s.mix[i](s.lat[i](f[i]) + F.interpolate(y, size=f[i].shape[-2:], mode="bilinear", align_corners=False))
+        q = s.fine(x); return s.out(torch.cat([F.interpolate(y, size=q.shape[-2:], mode="bilinear", align_corners=False), q] + ([s.ext(e)] if s.hint else []), 1))
+
+
+def target(lanes, w, h, k=1.0):
+    m = np.zeros((h, w), np.uint8); o = np.zeros((h, w, len(OVER)), np.uint8); d = np.zeros((h, w), np.uint8); e = np.zeros((h, w), np.uint8)
+    for l in lanes:
+        P = [np.int32(np.round(np.float32(l["left"] + l["right"][::-1]) * k * 16))]
+        if l["type"] in MAIN:
+            cv2.fillPoly(m, P, MAIN.index(l["type"]), shift=4); cv2.fillPoly(d, P, dict(away=1, toward=2).get(l["dir"], 0), shift=4)
+            for q in ("left", "right"): cv2.polylines(e, [np.int32(np.round(np.float32(l[q]) * k * 16))], False, 1, max(1, round(1.6 * k)), shift=4)
+        else:
+            a = np.ascontiguousarray(o[..., OVER.index(l["type"])]); cv2.fillPoly(a, P, 1, shift=4); o[..., OVER.index(l["type"])] = a
+    o[..., 3] = e; return m, o, d
+
+
+def load(files):
+    D = []
+    for f in files:
+        j = json.loads(Path(f).read_text())
+        if not j.get("usable", True) or not j["lanes"]: continue
+        cam, v = Path(f).stem.rsplit("_", 1); d = ROOT / f"data/views/{cam}"
+        bg = cv2.imread(str(d / f"{v}.png"))[:, :, ::-1]; z = d / f"{v}.npz"; st = np.load(z)["a"] if z.exists() else bg[None]
+        g = d / f"{v}_street.npz"; hint = None
+        if g.exists(): hint = more = g; st = np.load(g)["pics"]            # the hints stay on disk: together they take over 1 GB
+        t = {l["type"] for l in j["lanes"]}; rare = 1 + ("bike" in t) + bool({"parking", "loading"} & t) + .7 * bool({"crosswalk", "bus_stop"} & t)
+        if hint is not None: D.append(dict(cam=cam, bg=bg.copy(), looks=st, hint=hint, hints=more, lanes=j["lanes"], rare=rare)); continue
+        D.append(dict(rare=rare, cam=cam, bg=bg.copy(), looks=st[np.unique(np.linspace(0, len(st) - 1, min(len(st), 8)).astype(int))], lanes=j["lanes"]))
+    return D
+
+
+def sample(D, rng):
+    r = np.array([a["rare"] for a in D]); x = D[rng.choice(len(D), p=r / r.sum())]; i = -1 if rng.random() < .5 else int(rng.integers(len(x["looks"]))); im, g_ = (x["bg"], x["hint"]) if i < 0 else (x["looks"][i], x["hints"]); h, w = im.shape[:2]; k = 2.0 * 352 / w
+    if isinstance(g_, Path): q = np.load(g_); g_ = (q["bg"] if i < 0 else q["looks"][i]).astype("f4")
+    m, o, d = target(x["lanes"], int(w * k), int(h * k), k); im = cv2.resize(im, (m.shape[1], m.shape[0]), interpolation=cv2.INTER_CUBIC); H, W = m.shape
+    s = np.exp(rng.uniform(-.25, .35)); a = np.deg2rad(rng.normal(0, 3.5)); c, n = np.cos(a) * s * SIZE[1] / W, np.sin(a) * s * SIZE[1] / W; fl = rng.random() < .5
+    M = np.array([[c, -n, 0], [n, c * rng.uniform(.88, 1.12), 0], [0, 0, 1]]); M[2, :2] = rng.normal(0, .00018, 2)
+    q = M @ [W / 2, H / 2, 1]; q = q[:2] / q[2]; T = np.eye(3); T[:2, 2] = [SIZE[1] / 2 - q[0] + rng.normal(0, 30), SIZE[0] / 2 - q[1] + rng.normal(0, 25)]; M = T @ M
+    if fl: M = np.array([[-1, 0, SIZE[1] - 1], [0, 1, 0], [0, 0, 1.0]]) @ M
+    wp = lambda a, i, b=0: cv2.warpPerspective(a, M, SIZE[::-1], flags=i, borderValue=b)
+    im = wp(im, cv2.INTER_LINEAR, (124, 116, 104)).astype("f4"); m = wp(m, 0); d = wp(d, 0); o = np.stack([wp(np.ascontiguousarray(o[..., i]), 0) for i in range(o.shape[2])], 0)
+    q = np.diag([.5, .5, 1]) @ M @ np.diag([W / g_.shape[2], H / g_.shape[1], 1]); g_ = np.stack([cv2.warpPerspective(a, q, (SIZE[1] // 2, SIZE[0] // 2), flags=cv2.INTER_LINEAR) for a in g_]) * (rng.random() > .12) * rng.uniform(.75, 1.15)
+    im = im * rng.uniform(.6, 1.35, (1, 1, 1)) * rng.uniform(.85, 1.15, (1, 1, 3)) + rng.uniform(-18, 18)
+    if rng.random() < .3: im = cv2.GaussianBlur(im, (0, 0), rng.uniform(.4, 1.6))
+    if rng.random() < .3: g = im.mean(2, keepdims=True); im = g + (im - g) * rng.uniform(.2, 1.5)
+    im = im + rng.normal(0, rng.uniform(0, 7), im.shape); im = 255 * (np.clip(im, 0, 255) / 255) ** rng.uniform(.75, 1.35)
+    return ((im / 255 - MEAN) / STD).transpose(2, 0, 1).astype("f4"), m[1::2, 1::2], o[:, 1::2, 1::2], d[1::2, 1::2] * (not fl), g_.astype("f4")          # mirrored streets drive on the other side: no lesson about direction
+
+
+W_MAIN = torch.tensor([1, 1, 1.8, 2.5, 2.2, 3.0])
+
+
+def loss_fn(y, m, o, d):
+    n = len(MAIN); a, b, c = y[:, :n], y[:, n:n + 4], y[:, n + 4:]; w = W_MAIN.to(y.device)
+    L = F.cross_entropy(a, m, weight=w); p = a.softmax(1); t = F.one_hot(m, n).permute(0, 3, 1, 2).float()
+    i, u = (p * t).sum((0, 2, 3)), (p + t).sum((0, 2, 3)); has = t.sum((0, 2, 3)) > 0; L = L + (1 - 2 * i / (u + 1))[has].mean()
+    e = o.float(); L = L + F.binary_cross_entropy_with_logits(b, e, pos_weight=torch.tensor([3, 3, 3, 4.0], device=y.device).view(1, 4, 1, 1))
+    q = b.sigmoid(); L = L + .5 * (1 - 2 * (q * e).sum((0, 2, 3)) / ((q + e).sum((0, 2, 3)) + 1)).mean()
+    road = (m > 0) & (d > 0); return L + .5 * (F.cross_entropy(c, d, reduction="none") * road).sum() / (road.sum() + 1)
+
+
+def prep(img):
+    x = cv2.resize(img, SIZE[::-1], interpolation=cv2.INTER_CUBIC).astype("f4"); return ((x / 255 - MEAN) / STD).transpose(2, 0, 1)
+
+
+@torch.inference_mode()
+def predict(net, img, dev=None, drive="left", hint=None):
+    """Averages over the picture and its mirror image. Returns main (6), over (4), direction (3) as float maps at half network size.
+    The network knows left-hand traffic, so for right-hand traffic the direction comes from the mirrored picture."""
+    dev = dev or next(net.parameters()).device; x = torch.from_numpy(prep(img))[None].to(dev); n = len(MAIN); e = None
+    if net.hint: e = torch.from_numpy(np.asarray(hint if hint is not None else see(img), "f4"))[None].to(dev)
+    y = net(x, e)
+    f = net(x.flip(3), e.flip(3) if e is not None else None).flip(3); way = (y if drive == "left" else f)[0, n + 4:]; y = (y + f) / 2
+    return y[0, :n].softmax(0).cpu().numpy(), y[0, n:n + 4].sigmoid().cpu().numpy(), way.softmax(0).cpu().numpy()
+
+
+_street = None
+def see(img):
+    """The street model's view of this picture."""
+    global _street
+    from .street import Street
+    _street = _street or Street(); return _street(img.copy())
+
+
+def folds(files, k=4):
+    import hashlib; f = sorted(files, key=lambda p: hashlib.md5(Path(p).stem.encode()).hexdigest()); return [f[i::k] for i in range(k)]
+
+
+def score(net, D):
+    I, U = np.zeros(len(MAIN)), np.zeros(len(MAIN)); io, uo = np.zeros(4), np.zeros(4)
+    for x in D:
+        a, b, _ = predict(net, x["bg"], hint=np.load(x["hint"])["bg"] if x.get("hint") else None); h, w = a.shape[1:]; m, o, _ = target([{**l, "left": (np.float32(l["left"]) * [w / x["bg"].shape[1], h / x["bg"].shape[0]]).tolist(), "right": (np.float32(l["right"]) * [w / x["bg"].shape[1], h / x["bg"].shape[0]]).tolist()} for l in x["lanes"]], w, h)
+        p = a.argmax(0)
+        for c in range(len(MAIN)): I[c] += ((p == c) & (m == c)).sum(); U[c] += ((p == c) | (m == c)).sum()
+        for c in range(4): io[c] += ((b[c] > .5) & (o[..., c] > 0)).sum(); uo[c] += ((b[c] > .5) | (o[..., c] > 0)).sum()
+    return dict(zip(MAIN + OVER, np.round(np.r_[I / np.maximum(U, 1), io / np.maximum(uo, 1)], 2).tolist()))
+
+
+def train(fold="all", minutes=20, batch=2, seed=0):
+    from .light import keep; keep()
+    files = [str(p) for p in (ROOT / "labels/lanes").glob("*.json")]; F_ = folds(files); dev = "cuda"
+    val = [] if fold == "all" else F_[int(fold)]; D = load([f for f in files if f not in val]); V = load(val); print(len(D), "to learn from,", len(V), "left out", flush=True)
+    torch.manual_seed(seed); rng = np.random.default_rng(seed); net = Net().to(dev); back = list(net.b.parameters()); ids = {id(p) for p in back}
+    opt = torch.optim.AdamW([dict(params=back, lr=1e-4), dict(params=[p for p in net.parameters() if id(p) not in ids], lr=6e-4)], weight_decay=.03)
+    base = [g["lr"] for g in opt.param_groups]; ema = Net(False).to(dev); ema.load_state_dict(net.state_dict()); t0, n, tot = time.time(), 0, 0.0
+    torch.cuda.set_per_process_memory_fraction(.62); print("start", flush=True)
+    while (p := (time.time() - t0) / (60 * minutes)) < 1:
+        for g, b in zip(opt.param_groups, base): g["lr"] = b * min(1, (n + 1) / 100) * (.02 + .98 * .5 * (1 + np.cos(np.pi * p)))
+        b = [sample(D, rng) for _ in range(batch)]; x, m, o, d, e = (torch.from_numpy(np.stack(a)).to(dev) for a in zip(*b))
+        L = loss_fn(net(x, e), m.long(), o, d.long()); (L / 2).backward(); n += 1; tot += L.item()
+        if n % 2: continue                                   # small batches fit the 4 GB card: step every second one
+        nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); opt.zero_grad()
+        with torch.no_grad():
+            k = min(.997, (n / 2 + 1) / (n / 2 + 12))
+            for a, c in zip(ema.parameters(), net.parameters()): a.lerp_(c, 1 - k)
+        if n % 100 == 0: print(n, round(tot / 100, 3), f"{(time.time()-t0)/60:.1f} min", score(ema.eval(), V) if V and n % 600 == 0 else "", f"{torch.cuda.max_memory_allocated()/1e6:.0f} MB", flush=True); tot = 0
+    out = ROOT / f"models/lanenet2_{fold}.pt"; out.parent.mkdir(exist_ok=True); torch.save({k: v.half() if v.is_floating_point() else v for k, v in ema.state_dict().items()}, out)
+    if V: print("left-out cameras:", score(ema.eval(), V))
+
+
+def get(fold="all"):
+    n = Net(False); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(ROOT / f"models/lanenet2_{fold}.pt", map_location="cpu").items()}); import os; return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
+
+
+if __name__ == "__main__": train(sys.argv[2] if len(sys.argv) > 2 else "all", float(sys.argv[3]) if len(sys.argv) > 3 else 20)

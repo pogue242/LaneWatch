@@ -1,0 +1,118 @@
+{
+ "looks": {
+  "20261223/151615": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152044": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      62,
+      112,
+      92,
+      146
+     ],
+     "lanes": [
+      4
+     ],
+     "type": "truck",
+     "result": "blocking",
+     "same": 1
+    }
+   ]
+  },
+  "20261223/152554": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      62,
+      112,
+      92,
+      146
+     ],
+     "lanes": [
+      4
+     ],
+     "type": "truck",
+     "result": "blocking",
+     "same": 1
+    }
+   ]
+  },
+  "20261223/153040": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      62,
+      112,
+      92,
+      146
+     ],
+     "lanes": [
+      4
+     ],
+     "type": "truck",
+     "result": "blocking",
+     "same": 1
+    },
+    {
+     "box": [
+      165,
+      75,
+      178,
+      98
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "blocking",
+     "same": 2
+    }
+   ]
+  },
+  "20261223/153552": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      165,
+      75,
+      178,
+      98
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "bus",
+     "result": "blocking",
+     "same": 2
+    }
+   ]
+  },
+  "20261223/164047": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164551": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/165047": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/165547": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/170047": {
+   "usable": true,
+   "stands": []
+  }
+ }
+}

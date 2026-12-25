@@ -1,0 +1,290 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "loading",
+   "dir": "away",
+   "left": [
+    [
+     66,
+     183
+    ],
+    [
+     90,
+     158
+    ],
+    [
+     118,
+     131
+    ],
+    [
+     130,
+     124
+    ]
+   ],
+   "right": [
+    [
+     92,
+     190
+    ],
+    [
+     134,
+     135
+    ],
+    [
+     141,
+     124
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "dotted white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     14,
+     250
+    ],
+    [
+     40,
+     225
+    ],
+    [
+     70,
+     215
+    ],
+    [
+     85,
+     203
+    ],
+    [
+     92,
+     190
+    ],
+    [
+     134,
+     135
+    ],
+    [
+     165,
+     103
+    ]
+   ],
+   "right": [
+    [
+     101,
+     270
+    ],
+    [
+     111,
+     256
+    ],
+    [
+     147,
+     188
+    ],
+    [
+     163,
+     143
+    ],
+    [
+     173,
+     123
+    ],
+    [
+     184,
+     105
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     101,
+     270
+    ],
+    [
+     111,
+     256
+    ],
+    [
+     147,
+     188
+    ],
+    [
+     163,
+     143
+    ],
+    [
+     173,
+     123
+    ],
+    [
+     184,
+     105
+    ]
+   ],
+   "right": [
+    [
+     195,
+     270
+    ],
+    [
+     204,
+     245
+    ],
+    [
+     208,
+     225
+    ],
+    [
+     208,
+     200
+    ],
+    [
+     200,
+     155
+    ],
+    [
+     197,
+     108
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     195,
+     270
+    ],
+    [
+     204,
+     245
+    ],
+    [
+     208,
+     225
+    ],
+    [
+     208,
+     200
+    ],
+    [
+     200,
+     155
+    ],
+    [
+     197,
+     108
+    ]
+   ],
+   "right": [
+    [
+     303,
+     270
+    ],
+    [
+     297,
+     245
+    ],
+    [
+     290,
+     222
+    ],
+    [
+     278,
+     196
+    ],
+    [
+     262,
+     158
+    ],
+    [
+     212,
+     108
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     243,
+     194
+    ],
+    [
+     233,
+     168
+    ],
+    [
+     222,
+     145
+    ],
+    [
+     213,
+     128
+    ]
+   ],
+   "right": [
+    [
+     278,
+     195
+    ],
+    [
+     266,
+     161
+    ],
+    [
+     248,
+     138
+    ],
+    [
+     232,
+     124
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow line"
+   ]
+  }
+ ],
+ "notes": "Buses stand in the stop in every clip, so its far end and the curb behind them are estimated. Use of bay 1 is not readable; a van stands there in two clips.",
+ "usable": true
+}

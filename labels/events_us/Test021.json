@@ -1,0 +1,201 @@
+{
+ "seconds": 322.1,
+ "stands": [
+  {
+   "box": [
+    44,
+    3,
+    94,
+    60
+   ],
+   "lanes": [
+    1
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 322.1,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    295,
+    49,
+    357,
+    105
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 322.1,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    377,
+    118,
+    457,
+    188
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "car",
+   "start": 0,
+   "end": 322.1,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    517,
+    246,
+    626,
+    345
+   ],
+   "lanes": [
+    6
+   ],
+   "type": "truck",
+   "start": 0,
+   "end": 322.1,
+   "result": "allowed"
+  },
+  {
+   "box": [
+    397,
+    330,
+    483,
+    396
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 45,
+   "end": 80.5,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    302,
+    218,
+    390,
+    306
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 47.4,
+   "end": 82.3,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    215,
+    128,
+    288,
+    203
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 57.7,
+   "end": 85.8,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    153,
+    46,
+    204,
+    103
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 60.9,
+   "end": 87,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    101,
+    0,
+    147,
+    42
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 64,
+   "end": 88.7,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    301,
+    206,
+    409,
+    262
+   ],
+   "lanes": [
+    3,
+    4
+   ],
+   "type": "car",
+   "start": 80.2,
+   "end": 83.5,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    367,
+    293,
+    465,
+    390
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 257.9,
+   "end": 266.7,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    283,
+    183,
+    363,
+    267
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 259.6,
+   "end": 267.7,
+   "result": "waiting"
+  },
+  {
+   "box": [
+    197,
+    101,
+    265,
+    175
+   ],
+   "lanes": [
+    3
+   ],
+   "type": "car",
+   "start": 262.8,
+   "end": 268.7,
+   "result": "waiting"
+  }
+ ]
+}

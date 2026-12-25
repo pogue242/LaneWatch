@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[0,250],[50,180],[110,100]], "right": [[60,288],[90,180],[122,100]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[60,288],[90,180],[122,100]], "right": [[128,288],[127,180],[132,100]], "sure": false, "paint": []},
+ {"id": 3, "type": "travel", "dir": "toward", "left": [[150,288],[145,180],[140,100]], "right": [[352,260],[260,180],[175,100]], "sure": false, "paint": ["lane dashes"]}
+], "notes": "Kew Rd / Mortlake Rd: two lanes away on the left queueing for lights at a junction near the top, island, two lanes toward on the right; side road to the right at the junction.", "usable": true}

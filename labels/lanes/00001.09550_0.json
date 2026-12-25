@@ -1,0 +1,348 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     48,
+     270
+    ],
+    [
+     52,
+     200
+    ],
+    [
+     55,
+     130
+    ],
+    [
+     58,
+     119
+    ],
+    [
+     69,
+     107
+    ],
+    [
+     69,
+     95
+    ]
+   ],
+   "right": [
+    [
+     74,
+     270
+    ],
+    [
+     77,
+     250
+    ],
+    [
+     80,
+     210
+    ],
+    [
+     80,
+     192
+    ],
+    [
+     73,
+     120
+    ],
+    [
+     73,
+     95
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "dashed white line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     74,
+     270
+    ],
+    [
+     77,
+     250
+    ],
+    [
+     80,
+     210
+    ],
+    [
+     80,
+     192
+    ],
+    [
+     73,
+     120
+    ],
+    [
+     73,
+     88
+    ]
+   ],
+   "right": [
+    [
+     177,
+     270
+    ],
+    [
+     165,
+     238
+    ],
+    [
+     143,
+     185
+    ],
+    [
+     135,
+     160
+    ],
+    [
+     121,
+     121
+    ],
+    [
+     110,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow left",
+    "bike symbol",
+    "thick dashed white line",
+    "stop line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     177,
+     270
+    ],
+    [
+     165,
+     238
+    ],
+    [
+     143,
+     185
+    ],
+    [
+     135,
+     160
+    ],
+    [
+     121,
+     121
+    ],
+    [
+     110,
+     88
+    ]
+   ],
+   "right": [
+    [
+     268,
+     270
+    ],
+    [
+     241,
+     231
+    ],
+    [
+     206,
+     183
+    ],
+    [
+     183,
+     151
+    ],
+    [
+     158,
+     118
+    ],
+    [
+     134,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "thick dashed white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     268,
+     270
+    ],
+    [
+     241,
+     231
+    ],
+    [
+     206,
+     183
+    ],
+    [
+     183,
+     151
+    ],
+    [
+     158,
+     118
+    ],
+    [
+     134,
+     88
+    ]
+   ],
+   "right": [
+    [
+     347,
+     269
+    ],
+    [
+     306,
+     229
+    ],
+    [
+     257,
+     183
+    ],
+    [
+     223,
+     150
+    ],
+    [
+     187,
+     117
+    ],
+    [
+     153,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     347,
+     269
+    ],
+    [
+     306,
+     229
+    ],
+    [
+     257,
+     183
+    ],
+    [
+     223,
+     150
+    ],
+    [
+     187,
+     117
+    ],
+    [
+     153,
+     88
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     218
+    ],
+    [
+     300,
+     173
+    ],
+    [
+     260,
+     142
+    ],
+    [
+     218,
+     115
+    ],
+    [
+     178,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "dashed white line",
+    "double red line at curb"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     73,
+     102
+    ],
+    [
+     73,
+     86
+    ]
+   ],
+   "right": [
+    [
+     197,
+     102
+    ],
+    [
+     176,
+     86
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  }
+ ],
+ "notes": "One way, away from the camera. Lanes beyond the crossing are not drawn. Crossing is signal controlled; its studs are hardly visible.",
+ "usable": true
+}

@@ -1,0 +1,470 @@
+{
+ "covered": [
+  [
+   "20220723_1400-1500.mp4",
+   0,
+   3600
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   0,
+   3600
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   0,
+   3600
+  ],
+  [
+   "20220723_1700-1800.mp4",
+   0,
+   3600
+  ],
+  [
+   "20220723_1800-1900.mp4",
+   0,
+   3600
+  ]
+ ],
+ "events": [
+  {
+   "file": "20220723_1400-1500.mp4",
+   "start": 525,
+   "end": 723,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    18,
+    139,
+    63,
+    196
+   ],
+   "type": "van",
+   "lanes": [
+    1,
+    2
+   ],
+   "free": "none",
+   "past": "beside",
+   "ahead": "signal",
+   "allowed": "no",
+   "proof": "bike lane",
+   "note": "far end by the stop line, over the bike lane line"
+  },
+  {
+   "file": "20220723_1400-1500.mp4",
+   "start": 2501,
+   "end": 2537,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    14,
+    141,
+    64,
+    201
+   ],
+   "type": "van",
+   "lanes": [
+    1,
+    2
+   ],
+   "free": "none",
+   "past": "beside",
+   "ahead": "signal",
+   "allowed": "no",
+   "proof": "bike lane",
+   "note": "far end by the stop line, over the bike lane line"
+  },
+  {
+   "file": "20220723_1500-1600.mp4",
+   "start": 3511,
+   "end": 3533,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    155,
+    260,
+    276,
+    355
+   ],
+   "type": "car",
+   "lanes": [
+    3
+   ],
+   "free": "none",
+   "past": "none",
+   "ahead": "free",
+   "allowed": "can't tell from here",
+   "proof": "nothing seen",
+   "note": "stops mid-block beside the parked van; a car waits behind"
+  },
+  {
+   "file": "20220723_1600-1700.mp4",
+   "start": 1005,
+   "end": 2712,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    28,
+    196,
+    111,
+    271
+   ],
+   "type": "car",
+   "lanes": [
+    1,
+    2
+   ],
+   "free": "none",
+   "past": "beside",
+   "ahead": "signal",
+   "allowed": "no",
+   "proof": "bike lane",
+   "note": "parked at the left curb by the corner, about a third of the bike lane covered (borderline)"
+  },
+  {
+   "file": "20220723_1700-1800.mp4",
+   "start": 2426,
+   "end": 2730,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    126,
+    196,
+    204,
+    258
+   ],
+   "type": "car",
+   "lanes": [
+    3
+   ],
+   "free": "none",
+   "past": "around",
+   "ahead": "signal",
+   "allowed": "can't tell from here",
+   "proof": "nothing seen",
+   "note": "beside the curb row, hatch open, being loaded"
+  },
+  {
+   "file": "20220723_1800-1900.mp4",
+   "start": 585,
+   "end": 663,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    310,
+    298,
+    640,
+    540
+   ],
+   "type": "truck",
+   "lanes": [
+    3
+   ],
+   "free": "none",
+   "past": "none",
+   "ahead": "free",
+   "allowed": "can't tell from here",
+   "proof": "nothing seen",
+   "note": "garbage truck at work, first stop"
+  },
+  {
+   "file": "20220723_1800-1900.mp4",
+   "start": 671,
+   "end": 746,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    50,
+    95,
+    110,
+    192
+   ],
+   "type": "truck",
+   "lanes": [
+    2,
+    3
+   ],
+   "free": "none",
+   "past": "none",
+   "ahead": "signal",
+   "allowed": "no",
+   "proof": "bike lane",
+   "note": "same garbage truck, second stop at the corner"
+  },
+  {
+   "file": "20220723_1800-1900.mp4",
+   "start": 1056,
+   "end": 1199,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    130,
+    322,
+    312,
+    465
+   ],
+   "type": "car",
+   "lanes": [
+    1,
+    2
+   ],
+   "free": "none",
+   "past": "beside",
+   "ahead": "free",
+   "allowed": "no",
+   "proof": "bike lane",
+   "note": "at the left curb well out from it, over the bike lane line; loading"
+  },
+  {
+   "file": "20220723_1800-1900.mp4",
+   "start": 1596,
+   "end": 1624,
+   "start_sure": true,
+   "end_sure": true,
+   "box": [
+    151,
+    255,
+    277,
+    343
+   ],
+   "type": "car",
+   "lanes": [
+    3
+   ],
+   "free": "none",
+   "past": "none",
+   "ahead": "free",
+   "allowed": "can't tell from here",
+   "proof": "nothing seen",
+   "note": ""
+  }
+ ],
+ "queues": [
+  [
+   "20220723_1400-1500.mp4",
+   82,
+   110,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   497,
+   518,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   809,
+   827,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   1219,
+   1257,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   1892,
+   1912,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   1942,
+   1978,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1400-1500.mp4",
+   2238,
+   2271,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   266,
+   292,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   1232,
+   1262,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   1303,
+   1317,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   2430,
+   2454,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   2541,
+   2565,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1500-1600.mp4",
+   2921,
+   2935,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   508,
+   538,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   810,
+   846,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   1469,
+   1505,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   2440,
+   2460,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   2727,
+   2765,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   3031,
+   3063,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   3394,
+   3422,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1600-1700.mp4",
+   3516,
+   3550,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1700-1800.mp4",
+   280,
+   300,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1700-1800.mp4",
+   1834,
+   1864,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1700-1800.mp4",
+   2198,
+   2216,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1800-1900.mp4",
+   673,
+   746,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1800-1900.mp4",
+   755,
+   790,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1800-1900.mp4",
+   2270,
+   2288,
+   [
+    3
+   ]
+  ],
+  [
+   "20220723_1800-1900.mp4",
+   2555,
+   2585,
+   [
+    3
+   ]
+  ]
+ ],
+ "moved": []
+}

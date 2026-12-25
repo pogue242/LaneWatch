@@ -1,0 +1,325 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "parking",
+   "dir": "left",
+   "left": [
+    [
+     340,
+     539
+    ],
+    [
+     240,
+     503
+    ],
+    [
+     185,
+     463
+    ],
+    [
+     110,
+     408
+    ],
+    [
+     60,
+     377
+    ],
+    [
+     35,
+     357
+    ]
+   ],
+   "right": [
+    [
+     700,
+     522
+    ],
+    [
+     475,
+     489
+    ],
+    [
+     350,
+     455
+    ],
+    [
+     250,
+     426
+    ],
+    [
+     172,
+     398
+    ],
+    [
+     66,
+     355
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "solid white line on the right"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "bike",
+   "dir": "left",
+   "left": [
+    [
+     700,
+     522
+    ],
+    [
+     475,
+     489
+    ],
+    [
+     350,
+     455
+    ],
+    [
+     250,
+     426
+    ],
+    [
+     172,
+     398
+    ],
+    [
+     66,
+     355
+    ]
+   ],
+   "right": [
+    [
+     925,
+     480
+    ],
+    [
+     700,
+     469
+    ],
+    [
+     525,
+     450
+    ],
+    [
+     350,
+     420
+    ],
+    [
+     215,
+     382
+    ],
+    [
+     116,
+     342
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "bike symbols",
+    "solid white lines, dashed near the junction"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "left",
+   "left": [
+    [
+     925,
+     480
+    ],
+    [
+     700,
+     469
+    ],
+    [
+     525,
+     450
+    ],
+    [
+     350,
+     420
+    ],
+    [
+     215,
+     382
+    ],
+    [
+     116,
+     342
+    ]
+   ],
+   "right": [
+    [
+     959,
+     392
+    ],
+    [
+     735,
+     381
+    ],
+    [
+     500,
+     361
+    ],
+    [
+     305,
+     344
+    ],
+    [
+     215,
+     331
+    ],
+    [
+     138,
+     319
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "solid white line on the left, dashed near the junction"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "left",
+   "left": [
+    [
+     959,
+     392
+    ],
+    [
+     735,
+     381
+    ],
+    [
+     500,
+     361
+    ],
+    [
+     305,
+     344
+    ],
+    [
+     215,
+     331
+    ],
+    [
+     138,
+     319
+    ]
+   ],
+   "right": [
+    [
+     959,
+     362
+    ],
+    [
+     740,
+     350
+    ],
+    [
+     500,
+     334
+    ],
+    [
+     300,
+     318
+    ],
+    [
+     215,
+     306
+    ],
+    [
+     146,
+     298
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "parked cars in a row"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     132,
+     344
+    ],
+    [
+     90,
+     326
+    ],
+    [
+     52,
+     310
+    ]
+   ],
+   "right": [
+    [
+     108,
+     348
+    ],
+    [
+     68,
+     331
+    ],
+    [
+     30,
+     316
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stripes"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     108,
+     330
+    ],
+    [
+     75,
+     310
+    ],
+    [
+     40,
+     296
+    ]
+   ],
+   "right": [
+    [
+     150,
+     308
+    ],
+    [
+     115,
+     292
+    ],
+    [
+     85,
+     280
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "open middle"
+   ]
+  }
+ ],
+ "notes": "Points in the 960x540 picture. Set W. Lane 1: strip between the left curb (partly behind the window sill) and the solid line, parking. Lane 4: parked cars along the right curb.",
+ "usable": true
+}

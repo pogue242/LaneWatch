@@ -1,0 +1,262 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     90,
+     270
+    ],
+    [
+     77,
+     183
+    ],
+    [
+     74,
+     163
+    ],
+    [
+     66,
+     98
+    ],
+    [
+     60,
+     72
+    ],
+    [
+     54,
+     53
+    ]
+   ],
+   "right": [
+    [
+     194,
+     270
+    ],
+    [
+     148,
+     189
+    ],
+    [
+     132,
+     153
+    ],
+    [
+     102,
+     95
+    ],
+    [
+     92,
+     77
+    ],
+    [
+     62,
+     51
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "red lines at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     194,
+     270
+    ],
+    [
+     148,
+     189
+    ],
+    [
+     132,
+     153
+    ],
+    [
+     102,
+     95
+    ],
+    [
+     92,
+     77
+    ],
+    [
+     62,
+     51
+    ]
+   ],
+   "right": [
+    [
+     289,
+     270
+    ],
+    [
+     257,
+     235
+    ],
+    [
+     212,
+     185
+    ],
+    [
+     170,
+     140
+    ],
+    [
+     130,
+     92
+    ],
+    [
+     95,
+     62
+    ],
+    [
+     75,
+     47
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "broken white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     289,
+     270
+    ],
+    [
+     257,
+     235
+    ],
+    [
+     212,
+     185
+    ],
+    [
+     170,
+     140
+    ],
+    [
+     130,
+     92
+    ],
+    [
+     95,
+     62
+    ],
+    [
+     75,
+     47
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     258
+    ],
+    [
+     290,
+     200
+    ],
+    [
+     228,
+     148
+    ],
+    [
+     195,
+     108
+    ],
+    [
+     148,
+     80
+    ],
+    [
+     98,
+     51
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "broken white line",
+    "red lines at curb"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     76,
+     186
+    ],
+    [
+     74,
+     164
+    ]
+   ],
+   "right": [
+    [
+     266,
+     180
+    ],
+    [
+     246,
+     164
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "stop line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     135,
+     152
+    ],
+    [
+     120,
+     120
+    ]
+   ],
+   "right": [
+    [
+     228,
+     148
+    ],
+    [
+     208,
+     130
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "All traffic goes away from the camera. Lane 4 is the signal crossing past the stop line; its edges are not painted.",
+ "usable": true
+}

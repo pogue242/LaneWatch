@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "toward", "left": [[30,288],[90,200],[105,140],[118,80]], "right": [[150,288],[150,200],[145,140],[140,80]], "sure": false, "paint": []},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[150,288],[150,200],[145,140],[140,80]], "right": [[255,288],[205,200],[180,140],[160,80]], "sure": false, "paint": []},
+ {"id": 3, "type": "junction", "dir": "none", "left": [[30,288],[90,205]], "right": [[300,288],[215,205]], "sure": true, "paint": ["yellow box"]}
+], "notes": "Pettman Crescent / Western Way: wide two-way road with a large yellow box near the camera.", "usable": true}

@@ -1,0 +1,6 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[92,288],[85,200],[78,140],[70,100]], "right": [[170,288],[150,200],[118,140],[95,100]], "sure": false, "paint": ["red route line on left kerb"]},
+ {"id": 2, "type": "travel", "dir": "away", "left": [[170,288],[150,200],[118,140],[95,100]], "right": [[262,288],[215,200],[170,140],[125,100]], "sure": false, "paint": ["advanced stop box with bike symbol"]},
+ {"id": 3, "type": "travel", "dir": "both", "left": [[185,185],[352,185]], "right": [[175,135],[352,140]], "sure": false, "paint": []},
+ {"id": 4, "type": "junction", "dir": "none", "left": [[75,185],[70,130]], "right": [[200,185],[165,130]], "sure": false, "paint": ["KEEP CLEAR"]}
+], "notes": "Seven Sisters Rd one-way away from camera at this point (all traffic seen going away); side road to the right; advanced stop line box near camera.", "usable": true}

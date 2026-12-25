@@ -1,0 +1,169 @@
+{
+ "looks": {
+  "20261223/151633": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152141": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/152644": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      139,
+      166,
+      266,
+      276
+     ],
+     "lanes": [
+      1,
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      49,
+      104,
+      133,
+      174
+     ],
+     "lanes": [
+      1
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      0,
+      63,
+      46,
+      106
+     ],
+     "lanes": [
+      1,
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      251,
+      119,
+      352,
+      201
+     ],
+     "lanes": [
+      2,
+      4
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      145,
+      69,
+      233,
+      118
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      84,
+      45,
+      133,
+      83
+     ],
+     "lanes": [
+      2,
+      6
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/153641": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/154118": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      262,
+      121,
+      352,
+      210
+     ],
+     "lanes": [
+      2,
+      4
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      142,
+      72,
+      230,
+      119
+     ],
+     "lanes": [
+      2
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      87,
+      45,
+      147,
+      84
+     ],
+     "lanes": [
+      2,
+      6
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/163139": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/163650": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164159": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/164652": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/165151": {
+   "usable": true,
+   "stands": []
+  }
+ }
+}

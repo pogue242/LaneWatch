@@ -1,0 +1,278 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     5,
+     172
+    ],
+    [
+     35,
+     147
+    ],
+    [
+     60,
+     122
+    ],
+    [
+     82,
+     100
+    ],
+    [
+     105,
+     75
+    ],
+    [
+     122,
+     64
+    ],
+    [
+     140,
+     45
+    ]
+   ],
+   "right": [
+    [
+     148,
+     172
+    ],
+    [
+     146,
+     145
+    ],
+    [
+     145,
+     115
+    ],
+    [
+     144,
+     65
+    ],
+    [
+     144,
+     45
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     191,
+     180
+    ],
+    [
+     185,
+     165
+    ],
+    [
+     171,
+     145
+    ],
+    [
+     156,
+     126
+    ],
+    [
+     146,
+     113
+    ],
+    [
+     144,
+     65
+    ],
+    [
+     144,
+     45
+    ]
+   ],
+   "right": [
+    [
+     337,
+     210
+    ],
+    [
+     300,
+     176
+    ],
+    [
+     262,
+     145
+    ],
+    [
+     232,
+     119
+    ],
+    [
+     205,
+     118
+    ],
+    [
+     196,
+     92
+    ],
+    [
+     185,
+     90
+    ],
+    [
+     177,
+     79
+    ],
+    [
+     165,
+     62
+    ],
+    [
+     150,
+     45
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "white stop line",
+    "double yellow line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     205,
+     118
+    ],
+    [
+     196,
+     92
+    ]
+   ],
+   "right": [
+    [
+     232,
+     119
+    ],
+    [
+     212,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": []
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     177,
+     79
+    ],
+    [
+     165,
+     62
+    ],
+    [
+     152,
+     45
+    ]
+   ],
+   "right": [
+    [
+     188,
+     78
+    ],
+    [
+     178,
+     62
+    ],
+    [
+     157,
+     45
+    ]
+   ],
+   "sure": true,
+   "paint": []
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     0,
+     174
+    ],
+    [
+     20,
+     161
+    ]
+   ],
+   "right": [
+    [
+     352,
+     241
+    ],
+    [
+     352,
+     219
+    ],
+    [
+     195,
+     184
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "stud rows",
+    "LOOK LEFT",
+    "LOOK RIGHT"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     50,
+     270
+    ],
+    [
+     0,
+     254
+    ],
+    [
+     0,
+     174
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     241
+    ]
+   ],
+   "sure": true,
+   "paint": []
+  }
+ ],
+ "notes": "Lupus Street crosses in front; its open part is drawn as a junction. A faint dashed line in the left lane (y 100 to 125) is not used by traffic.",
+ "usable": true
+}

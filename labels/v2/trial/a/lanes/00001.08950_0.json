@@ -1,0 +1,303 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     120,
+     206
+    ],
+    [
+     113,
+     185
+    ],
+    [
+     107,
+     165
+    ],
+    [
+     102,
+     145
+    ],
+    [
+     95,
+     118
+    ]
+   ],
+   "right": [
+    [
+     166,
+     203
+    ],
+    [
+     160,
+     194
+    ],
+    [
+     142,
+     166
+    ],
+    [
+     128,
+     145
+    ],
+    [
+     113,
+     118
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "center line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     160,
+     194
+    ],
+    [
+     142,
+     166
+    ],
+    [
+     128,
+     145
+    ],
+    [
+     113,
+     118
+    ],
+    [
+     104,
+     104
+    ]
+   ],
+   "right": [
+    [
+     192,
+     191
+    ],
+    [
+     176,
+     174
+    ],
+    [
+     155,
+     150
+    ],
+    [
+     130,
+     121
+    ],
+    [
+     116,
+     104
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "right-turn arrow",
+    "center line",
+    "faint divider near the stop line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     192,
+     191
+    ],
+    [
+     176,
+     174
+    ],
+    [
+     155,
+     150
+    ],
+    [
+     130,
+     121
+    ],
+    [
+     116,
+     104
+    ]
+   ],
+   "right": [
+    [
+     218,
+     188
+    ],
+    [
+     203,
+     172
+    ],
+    [
+     181,
+     152
+    ],
+    [
+     147,
+     121
+    ],
+    [
+     128,
+     104
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "dividers near the stop line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     218,
+     188
+    ],
+    [
+     203,
+     172
+    ],
+    [
+     181,
+     152
+    ],
+    [
+     147,
+     121
+    ]
+   ],
+   "right": [
+    [
+     247,
+     186
+    ],
+    [
+     219,
+     168
+    ],
+    [
+     200,
+     155
+    ],
+    [
+     170,
+     131
+    ],
+    [
+     159,
+     121
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow",
+    "divider near the stop line",
+    "yellow line at the curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "both",
+   "left": [
+    [
+     132,
+     242
+    ],
+    [
+     200,
+     232
+    ],
+    [
+     270,
+     220
+    ],
+    [
+     310,
+     217
+    ]
+   ],
+   "right": [
+    [
+     120,
+     206
+    ],
+    [
+     166,
+     202
+    ],
+    [
+     210,
+     197
+    ],
+    [
+     258,
+     192
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "both",
+   "left": [
+    [
+     131,
+     270
+    ],
+    [
+     133,
+     255
+    ],
+    [
+     132,
+     242
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     226
+    ],
+    [
+     330,
+     222
+    ],
+    [
+     310,
+     217
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": []
+  }
+ ],
+ "notes": "Three toward lanes at the stop line. The two dividers are painted only near the line and are extended toward the vanishing point. The away lane disappears behind the tree above y 118. Vehicles along the right curb above y 130 have no visible bay marks: they stand in lane 4.",
+ "usable": true
+}

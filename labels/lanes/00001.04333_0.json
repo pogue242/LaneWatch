@@ -1,0 +1,241 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     60,
+     270
+    ],
+    [
+     61,
+     210
+    ],
+    [
+     63,
+     165
+    ],
+    [
+     72,
+     140
+    ]
+   ],
+   "right": [
+    [
+     157,
+     270
+    ],
+    [
+     140,
+     228
+    ],
+    [
+     120,
+     165
+    ],
+    [
+     115,
+     148
+    ],
+    [
+     107,
+     115
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "double red line",
+    "20"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     157,
+     270
+    ],
+    [
+     140,
+     228
+    ],
+    [
+     120,
+     165
+    ],
+    [
+     115,
+     148
+    ],
+    [
+     107,
+     115
+    ]
+   ],
+   "right": [
+    [
+     230,
+     270
+    ],
+    [
+     210,
+     230
+    ],
+    [
+     186,
+     193
+    ],
+    [
+     164,
+     157
+    ],
+    [
+     143,
+     122
+    ],
+    [
+     133,
+     103
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "dashed white line",
+    "20"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     230,
+     270
+    ],
+    [
+     210,
+     230
+    ],
+    [
+     186,
+     193
+    ],
+    [
+     164,
+     157
+    ],
+    [
+     143,
+     122
+    ],
+    [
+     133,
+     103
+    ]
+   ],
+   "right": [
+    [
+     327,
+     270
+    ],
+    [
+     280,
+     222
+    ],
+    [
+     250,
+     192
+    ],
+    [
+     210,
+     150
+    ],
+    [
+     180,
+     118
+    ],
+    [
+     168,
+     102
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "solid white line",
+    "20"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bike",
+   "dir": "toward",
+   "left": [
+    [
+     327,
+     270
+    ],
+    [
+     280,
+     222
+    ],
+    [
+     250,
+     192
+    ],
+    [
+     210,
+     150
+    ],
+    [
+     180,
+     118
+    ],
+    [
+     168,
+     102
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     253
+    ],
+    [
+     320,
+     224
+    ],
+    [
+     280,
+     188
+    ],
+    [
+     230,
+     147
+    ],
+    [
+     180,
+     103
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white line",
+    "double red line"
+   ]
+  }
+ ],
+ "notes": "Leaves hide the far road and the far left curb. No BUS LANE words in view. Lane 4 is about half a lane wide, no bike symbol in view.",
+ "usable": true
+}

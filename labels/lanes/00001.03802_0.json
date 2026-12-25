@@ -1,0 +1,364 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     265
+    ],
+    [
+     0,
+     181
+    ],
+    [
+     70,
+     140
+    ],
+    [
+     118,
+     112
+    ],
+    [
+     154,
+     104
+    ],
+    [
+     193,
+     79
+    ],
+    [
+     234,
+     49
+    ]
+   ],
+   "right": [
+    [
+     20,
+     262
+    ],
+    [
+     35,
+     248
+    ],
+    [
+     75,
+     208
+    ],
+    [
+     118,
+     168
+    ],
+    [
+     165,
+     122
+    ],
+    [
+     188,
+     101
+    ],
+    [
+     215,
+     78
+    ],
+    [
+     243,
+     47
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     118,
+     112
+    ],
+    [
+     165,
+     81
+    ],
+    [
+     200,
+     61
+    ],
+    [
+     222,
+     49
+    ]
+   ],
+   "right": [
+    [
+     154,
+     104
+    ],
+    [
+     193,
+     79
+    ],
+    [
+     234,
+     49
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     129,
+     157
+    ],
+    [
+     165,
+     122
+    ],
+    [
+     188,
+     101
+    ],
+    [
+     215,
+     78
+    ]
+   ],
+   "right": [
+    [
+     170,
+     171
+    ],
+    [
+     187,
+     145
+    ],
+    [
+     211,
+     111
+    ],
+    [
+     231,
+     83
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     106,
+     260
+    ],
+    [
+     141,
+     213
+    ],
+    [
+     170,
+     171
+    ],
+    [
+     187,
+     145
+    ],
+    [
+     211,
+     111
+    ],
+    [
+     231,
+     83
+    ],
+    [
+     252,
+     47
+    ]
+   ],
+   "right": [
+    [
+     198,
+     268
+    ],
+    [
+     205,
+     235
+    ],
+    [
+     222,
+     180
+    ],
+    [
+     232,
+     143
+    ],
+    [
+     250,
+     90
+    ],
+    [
+     261,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "zigzag lines",
+    "dashed white line",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     198,
+     268
+    ],
+    [
+     205,
+     235
+    ],
+    [
+     222,
+     180
+    ],
+    [
+     232,
+     143
+    ],
+    [
+     250,
+     90
+    ],
+    [
+     261,
+     50
+    ]
+   ],
+   "right": [
+    [
+     279,
+     270
+    ],
+    [
+     276,
+     200
+    ],
+    [
+     275,
+     110
+    ],
+    [
+     273,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "zigzag lines",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     232,
+     143
+    ],
+    [
+     250,
+     90
+    ]
+   ],
+   "right": [
+    [
+     275,
+     143
+    ],
+    [
+     274,
+     90
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "BUS STOP"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     0,
+     196
+    ],
+    [
+     0,
+     181
+    ],
+    [
+     70,
+     140
+    ],
+    [
+     118,
+     112
+    ]
+   ],
+   "right": [
+    [
+     70,
+     197
+    ],
+    [
+     112,
+     163
+    ],
+    [
+     135,
+     140
+    ],
+    [
+     154,
+     118
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "Lane 3 is the turning lane into the side road (arrow). Lines near the crossing are zigzag; lane edge runs through their middle.",
+ "usable": true
+}

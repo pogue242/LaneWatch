@@ -1,0 +1,281 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     97,
+     270
+    ],
+    [
+     96,
+     200
+    ],
+    [
+     96,
+     160
+    ],
+    [
+     97,
+     110
+    ],
+    [
+     92,
+     80
+    ],
+    [
+     90,
+     50
+    ]
+   ],
+   "right": [
+    [
+     151,
+     270
+    ],
+    [
+     139,
+     229
+    ],
+    [
+     127,
+     187
+    ],
+    [
+     120,
+     150
+    ],
+    [
+     118,
+     122
+    ],
+    [
+     114,
+     105
+    ],
+    [
+     106,
+     75
+    ],
+    [
+     98,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "left arrow",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     151,
+     270
+    ],
+    [
+     139,
+     229
+    ],
+    [
+     127,
+     187
+    ],
+    [
+     120,
+     150
+    ],
+    [
+     118,
+     122
+    ],
+    [
+     114,
+     105
+    ],
+    [
+     106,
+     75
+    ],
+    [
+     98,
+     50
+    ]
+   ],
+   "right": [
+    [
+     234,
+     270
+    ],
+    [
+     200,
+     212
+    ],
+    [
+     180,
+     179
+    ],
+    [
+     162,
+     150
+    ],
+    [
+     150,
+     130
+    ],
+    [
+     142,
+     115
+    ],
+    [
+     135,
+     100
+    ],
+    [
+     122,
+     75
+    ],
+    [
+     107,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "AHEAD ONLY",
+    "arrow",
+    "dashed white line",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     234,
+     270
+    ],
+    [
+     200,
+     212
+    ],
+    [
+     180,
+     179
+    ],
+    [
+     162,
+     150
+    ],
+    [
+     150,
+     130
+    ]
+   ],
+   "right": [
+    [
+     268,
+     270
+    ],
+    [
+     255,
+     251
+    ],
+    [
+     235,
+     225
+    ],
+    [
+     217,
+     200
+    ],
+    [
+     195,
+     170
+    ],
+    [
+     175,
+     142
+    ],
+    [
+     160,
+     122
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white line",
+    "posts",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "crosswalk",
+   "dir": "none",
+   "left": [
+    [
+     98,
+     112
+    ],
+    [
+     96,
+     103
+    ]
+   ],
+   "right": [
+    [
+     150,
+     117
+    ],
+    [
+     143,
+     103
+    ]
+   ],
+   "sure": false,
+   "paint": []
+  },
+  {
+   "id": 5,
+   "type": "junction",
+   "dir": "none",
+   "left": [
+    [
+     96,
+     103
+    ],
+    [
+     94,
+     85
+    ]
+   ],
+   "right": [
+    [
+     146,
+     102
+    ],
+    [
+     131,
+     84
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "crossed box"
+   ]
+  }
+ ],
+ "notes": "One way, all traffic away. Nobody used the strip behind the posts at the right, so its direction is a guess. Crossing studs are not visible.",
+ "usable": true
+}

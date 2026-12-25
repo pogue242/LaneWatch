@@ -1,0 +1,309 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     85,
+     270
+    ],
+    [
+     85,
+     220
+    ],
+    [
+     87,
+     180
+    ],
+    [
+     88,
+     150
+    ],
+    [
+     90,
+     120
+    ]
+   ],
+   "right": [
+    [
+     158,
+     270
+    ],
+    [
+     153,
+     255
+    ],
+    [
+     143,
+     214
+    ],
+    [
+     136,
+     184
+    ],
+    [
+     129,
+     155
+    ],
+    [
+     121,
+     120
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "left arrow",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     158,
+     270
+    ],
+    [
+     153,
+     255
+    ],
+    [
+     143,
+     214
+    ],
+    [
+     136,
+     184
+    ],
+    [
+     129,
+     155
+    ],
+    [
+     121,
+     120
+    ],
+    [
+     118,
+     103
+    ],
+    [
+     110,
+     80
+    ],
+    [
+     103,
+     59
+    ]
+   ],
+   "right": [
+    [
+     235,
+     270
+    ],
+    [
+     209,
+     224
+    ],
+    [
+     185,
+     181
+    ],
+    [
+     163,
+     141
+    ],
+    [
+     140,
+     102
+    ],
+    [
+     121,
+     75
+    ],
+    [
+     111,
+     59
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "straight arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     235,
+     270
+    ],
+    [
+     209,
+     224
+    ],
+    [
+     185,
+     181
+    ],
+    [
+     163,
+     141
+    ],
+    [
+     140,
+     102
+    ],
+    [
+     121,
+     75
+    ],
+    [
+     111,
+     59
+    ]
+   ],
+   "right": [
+    [
+     310,
+     270
+    ],
+    [
+     269,
+     219
+    ],
+    [
+     233,
+     179
+    ],
+    [
+     208,
+     150
+    ],
+    [
+     178,
+     106
+    ],
+    [
+     145,
+     75
+    ],
+    [
+     134,
+     59
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     310,
+     270
+    ],
+    [
+     269,
+     219
+    ],
+    [
+     233,
+     179
+    ],
+    [
+     208,
+     150
+    ],
+    [
+     178,
+     106
+    ],
+    [
+     145,
+     75
+    ],
+    [
+     134,
+     59
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     244
+    ],
+    [
+     300,
+     200
+    ],
+    [
+     240,
+     143
+    ],
+    [
+     207,
+     111
+    ],
+    [
+     142,
+     59
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "AHEAD ONLY",
+    "arrow",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     316,
+     270
+    ],
+    [
+     307,
+     259
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     254
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "yellow box corner"
+   ]
+  }
+ ],
+ "notes": "Lane 1 ends at the junction (left turn arrow); lane 2 goes on past the island. Yellow corner marks at the bottom right look like a stop box, no words in view.",
+ "usable": true
+}

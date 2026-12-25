@@ -1,0 +1,149 @@
+{
+ "looks": {
+  "20261223/151546": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/152043": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      132,
+      93,
+      151,
+      121
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/153045": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/153543": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      139,
+      111,
+      167,
+      155
+     ],
+     "type": "van",
+     "lanes": [
+      1
+     ],
+     "free": "part",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      136,
+      97,
+      152,
+      120
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "part",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/163039": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/163545": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/164046": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      127,
+      86,
+      146,
+      111
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "signal",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  }
+ }
+}

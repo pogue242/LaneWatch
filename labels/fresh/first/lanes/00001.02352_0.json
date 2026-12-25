@@ -1,0 +1,9 @@
+{"lanes":[
+{"id":1,"type":"travel","dir":"away","left":[[56,155],[55,138],[50,105],[43,72],[41,58],[42,48]],"right":[[97,149],[85,124],[74,97],[65,75],[56,54],[51,46]],"sure":true,"paint":["dashed white line","red line at curb"]},
+{"id":2,"type":"travel","dir":"away","left":[[97,149],[85,124],[74,97],[65,75],[56,54],[51,46]],"right":[[135,143],[124,126],[109,109],[97,82],[80,61],[59,40]],"sure":true,"paint":["dashed white line","solid white center line"]},
+{"id":3,"type":"travel","dir":"toward","left":[[165,117],[146,102],[125,83],[102,64],[82,49],[65,38]],"right":[[134,117],[114,97],[97,80],[80,61],[59,40]],"sure":true,"paint":["dashed white line","stop line"]},
+{"id":4,"type":"travel","dir":"toward","left":[[191,115],[165,98],[145,83],[126,72],[110,62],[90,50],[71,38]],"right":[[165,117],[146,102],[125,83],[102,64],[82,49],[65,38]],"sure":true,"paint":["dashed white line","stop line"]},
+{"id":5,"type":"crosswalk","dir":"none","left":[[57,154],[133,143]],"right":[[57,139],[122,130]],"sure":true,"paint":["studs"]},
+{"id":6,"type":"crosswalk","dir":"none","left":[[161,138],[224,132]],"right":[[159,124],[203,121]],"sure":false,"paint":["studs"]},
+{"id":7,"type":"junction","dir":"none","left":[[57,270],[50,207]],"right":[[352,270],[352,210],[311,186]],"sure":true,"paint":["yellow box"]}
+],"notes":"Signal crossing of a dual road. Toward lanes end at the stop line.","usable":true}

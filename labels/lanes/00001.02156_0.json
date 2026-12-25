@@ -1,0 +1,345 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     94,
+     270
+    ],
+    [
+     91,
+     158
+    ],
+    [
+     84,
+     152
+    ],
+    [
+     84,
+     100
+    ],
+    [
+     90,
+     70
+    ]
+   ],
+   "right": [
+    [
+     115,
+     270
+    ],
+    [
+     111,
+     235
+    ],
+    [
+     108,
+     190
+    ],
+    [
+     108,
+     160
+    ],
+    [
+     98,
+     98
+    ],
+    [
+     100,
+     70
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "yellow line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     115,
+     270
+    ],
+    [
+     111,
+     235
+    ],
+    [
+     108,
+     190
+    ],
+    [
+     132,
+     118
+    ],
+    [
+     114,
+     60
+    ],
+    [
+     116,
+     46
+    ]
+   ],
+   "right": [
+    [
+     227,
+     270
+    ],
+    [
+     212,
+     243
+    ],
+    [
+     172,
+     168
+    ],
+    [
+     163,
+     140
+    ],
+    [
+     163,
+     124
+    ],
+    [
+     155,
+     101
+    ],
+    [
+     138,
+     76
+    ],
+    [
+     122,
+     46
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     227,
+     270
+    ],
+    [
+     172,
+     168
+    ],
+    [
+     169,
+     157
+    ],
+    [
+     168,
+     124
+    ],
+    [
+     162,
+     100
+    ],
+    [
+     124,
+     46
+    ]
+   ],
+   "right": [
+    [
+     329,
+     270
+    ],
+    [
+     245,
+     179
+    ],
+    [
+     232,
+     167
+    ],
+    [
+     203,
+     111
+    ],
+    [
+     178,
+     80
+    ],
+    [
+     143,
+     48
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick dashed white line",
+    "thick solid white line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     329,
+     270
+    ],
+    [
+     261,
+     197
+    ],
+    [
+     245,
+     179
+    ],
+    [
+     232,
+     167
+    ],
+    [
+     217,
+     137
+    ],
+    [
+     203,
+     111
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     223
+    ],
+    [
+     305,
+     186
+    ],
+    [
+     255,
+     150
+    ],
+    [
+     235,
+     132
+    ],
+    [
+     218,
+     109
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "BUS STOP",
+    "thick solid white line",
+    "thick dashed white line",
+    "yellow line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bike",
+   "dir": "toward",
+   "left": [
+    [
+     203,
+     111
+    ],
+    [
+     188,
+     92
+    ],
+    [
+     165,
+     68
+    ]
+   ],
+   "right": [
+    [
+     218,
+     109
+    ],
+    [
+     196,
+     88
+    ],
+    [
+     172,
+     67
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "blue surface"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     329,
+     270
+    ],
+    [
+     318,
+     258
+    ],
+    [
+     280,
+     217
+    ],
+    [
+     237,
+     167
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     223
+    ],
+    [
+     305,
+     186
+    ],
+    [
+     277,
+     166
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "yellow line"
+   ]
+  }
+ ],
+ "notes": "Lane 4 could also be a wide cycle lane: the blue cycle track runs into it and only a bicycle was seen there. The narrow hatched strips between lanes 2 and 3 are left out.",
+ "usable": true
+}

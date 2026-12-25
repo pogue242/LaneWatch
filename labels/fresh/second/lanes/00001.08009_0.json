@@ -1,0 +1,5 @@
+{"lanes": [
+ {"id": 1, "type": "travel", "dir": "away", "left": [[0,240],[100,160],[170,75]], "right": [[70,288],[135,180],[185,75]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 2, "type": "travel", "dir": "toward", "left": [[85,288],[145,180],[188,75]], "right": [[205,288],[200,160],[197,75]], "sure": false, "paint": ["lane dashes"]},
+ {"id": 3, "type": "travel", "dir": "toward", "left": [[208,288],[203,160],[199,75]], "right": [[258,288],[250,160],[235,75]], "sure": false, "paint": ["solid line separating from lane 2"]}
+], "notes": "A406 North Circular. Away carriageway upper left behind barrier; toward carriageway split by a solid line into two groups of lanes.", "usable": true}

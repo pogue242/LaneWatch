@@ -1,0 +1,155 @@
+{
+ "looks": {
+  "20261223/151545": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/152314": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "yes",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      164,
+      182,
+      181,
+      206
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      201,
+      223,
+      225,
+      253
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/153041": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/153812": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/163044": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/163809": {
+   "usable": true,
+   "lanes": {
+    "1": "yes",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      164,
+      216,
+      186,
+      246
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      169,
+      246,
+      190,
+      270
+     ],
+     "type": "car",
+     "lanes": [
+      1
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "beside",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/164540": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no",
+    "6": "no"
+   },
+   "vehicles": []
+  }
+ }
+}

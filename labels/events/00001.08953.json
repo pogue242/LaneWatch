@@ -1,0 +1,157 @@
+{
+ "looks": {
+  "20261223/105137": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      118,
+      91,
+      138,
+      114
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/105645": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      154,
+      258,
+      208,
+      270
+     ],
+     "lanes": [
+      3
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      111,
+      76,
+      137,
+      112
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "truck",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      104,
+      83,
+      119,
+      101
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    }
+   ]
+  },
+  "20261223/110142": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/110647": {
+   "usable": true,
+   "stands": []
+  },
+  "20261223/111143": {
+   "usable": true,
+   "stands": [
+    {
+     "box": [
+      113,
+      90,
+      132,
+      111
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      99,
+      79,
+      113,
+      94
+     ],
+     "lanes": [
+      5
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      133,
+      87,
+      150,
+      108
+     ],
+     "lanes": [
+      6
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      121,
+      79,
+      133,
+      92
+     ],
+     "lanes": [
+      6
+     ],
+     "type": "car",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      104,
+      64,
+      120,
+      88
+     ],
+     "lanes": [
+      6
+     ],
+     "type": "van",
+     "result": "waiting"
+    },
+    {
+     "box": [
+      132,
+      64,
+      167,
+      103
+     ],
+     "lanes": [
+      7
+     ],
+     "type": "bus",
+     "result": "waiting"
+    }
+   ]
+  }
+ }
+}

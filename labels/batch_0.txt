@@ -1,0 +1,26 @@
+00001.08863  A4202 Park Lane/North Row
+00001.04609  A3 Clapham Rd/Handforth Street
+00001.01413  A10 Stoke Newington Rd/Millers Terrace
+00001.02269  Commercial Rd/Westport St
+00001.04622  Clapham Common/Northside
+00001.06518  St Georges Sq/Lupus St
+00001.04511  Brixton Hill / Elm Park
+00001.04542  London Rd/Craignish Av
+00001.04633  Battersea Pk Rd/Albert Bridge
+00001.02339  High Rd/Ruckholt Rd
+00001.02307  Barking Rd / W of Bartle Ave
+00001.09641  Finchley Rd/Langland Grdns
+00001.04674  High St Colliers Wd/Cavendish Rd
+00001.01432  Lr Clapton Rd/Thislewaite Rd
+00001.06716  A205 Upper Rmond Rd/Carlton Rd
+00001.04643  Battersea Park Rd/Forfar Rd
+00001.09606  Seven Sisters Rd by Sussex Way
+00001.02105  Mile End Rd/Cephas Ave
+00001.01422  A10 Stamford Hill/Lampard Grove
+00001.04534  A23 Brixton Rd/Hillyard St
+00001.04624  East Hill/Geraldinie Rd
+00001.01605  Lower Clapton Rd/Rowhill Rd
+00001.09640  Grays Inn Rd / Acton St
+00001.06680  Uxbridge Rd/Askew Rd
+00001.05752  New Kings Rd/Wanworth Brg Rd
+00001.03609  Blackfriars Rd/Dolben St

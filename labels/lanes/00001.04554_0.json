@@ -1,0 +1,195 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     75,
+     270
+    ],
+    [
+     62,
+     215
+    ],
+    [
+     57,
+     191
+    ],
+    [
+     42,
+     110
+    ],
+    [
+     37,
+     80
+    ],
+    [
+     34,
+     55
+    ]
+   ],
+   "right": [
+    [
+     170,
+     270
+    ],
+    [
+     142,
+     243
+    ],
+    [
+     135,
+     215
+    ],
+    [
+     90,
+     143
+    ],
+    [
+     50,
+     65
+    ],
+    [
+     45,
+     52
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "dashed white line",
+    "zigzag line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     170,
+     270
+    ],
+    [
+     142,
+     243
+    ],
+    [
+     135,
+     215
+    ],
+    [
+     90,
+     143
+    ],
+    [
+     50,
+     65
+    ],
+    [
+     45,
+     52
+    ]
+   ],
+   "right": [
+    [
+     268,
+     270
+    ],
+    [
+     197,
+     208
+    ],
+    [
+     156,
+     166
+    ],
+    [
+     122,
+     125
+    ],
+    [
+     70,
+     70
+    ],
+    [
+     55,
+     52
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "zigzag line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "parking",
+   "dir": "away",
+   "left": [
+    [
+     10,
+     270
+    ],
+    [
+     14,
+     195
+    ]
+   ],
+   "right": [
+    [
+     75,
+     270
+    ],
+    [
+     62,
+     215
+    ],
+    [
+     57,
+     191
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "VEHICLES ONLY",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus_stop",
+   "dir": "away",
+   "left": [
+    [
+     50,
+     150
+    ],
+    [
+     42,
+     105
+    ]
+   ],
+   "right": [
+    [
+     86,
+     148
+    ],
+    [
+     70,
+     105
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "yellow line"
+   ]
+  }
+ ],
+ "notes": "Lane 3 is a bay reserved for some kind of vehicle; the first word is hidden by the caption.",
+ "usable": true
+}

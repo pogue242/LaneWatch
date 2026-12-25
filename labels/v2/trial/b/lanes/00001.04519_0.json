@@ -1,0 +1,516 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     49,
+     202
+    ],
+    [
+     63,
+     170
+    ],
+    [
+     75,
+     137
+    ],
+    [
+     92,
+     115
+    ],
+    [
+     110,
+     92
+    ],
+    [
+     128,
+     74
+    ]
+   ],
+   "right": [
+    [
+     80,
+     202
+    ],
+    [
+     85,
+     170
+    ],
+    [
+     95,
+     141
+    ],
+    [
+     113,
+     110
+    ],
+    [
+     133,
+     83
+    ],
+    [
+     140,
+     74
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed line right",
+    "edge dashes near the crossing",
+    "double red line at the curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     80,
+     202
+    ],
+    [
+     95,
+     141
+    ],
+    [
+     113,
+     110
+    ],
+    [
+     133,
+     83
+    ],
+    [
+     150,
+     61
+    ],
+    [
+     163,
+     45
+    ]
+   ],
+   "right": [
+    [
+     112,
+     202
+    ],
+    [
+     122,
+     140
+    ],
+    [
+     142,
+     93
+    ],
+    [
+     160,
+     75
+    ],
+    [
+     166,
+     62
+    ],
+    [
+     178,
+     45
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed lines"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     112,
+     202
+    ],
+    [
+     116,
+     170
+    ],
+    [
+     122,
+     140
+    ],
+    [
+     130,
+     122
+    ],
+    [
+     142,
+     93
+    ]
+   ],
+   "right": [
+    [
+     143,
+     202
+    ],
+    [
+     146,
+     170
+    ],
+    [
+     151,
+     140
+    ],
+    [
+     155,
+     115
+    ],
+    [
+     158,
+     93
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "dashed line left",
+    "two arrows pointing into lane 2"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     172,
+     164
+    ],
+    [
+     171,
+     130
+    ],
+    [
+     170,
+     110
+    ],
+    [
+     171,
+     90
+    ]
+   ],
+   "right": [
+    [
+     193,
+     164
+    ],
+    [
+     188,
+     130
+    ],
+    [
+     185,
+     110
+    ],
+    [
+     183,
+     90
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     193,
+     164
+    ],
+    [
+     188,
+     130
+    ],
+    [
+     185,
+     110
+    ],
+    [
+     183,
+     90
+    ],
+    [
+     181,
+     79
+    ]
+   ],
+   "right": [
+    [
+     221,
+     164
+    ],
+    [
+     211,
+     130
+    ],
+    [
+     205,
+     110
+    ],
+    [
+     198,
+     90
+    ],
+    [
+     194,
+     79
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed lines",
+    "arrow"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     221,
+     164
+    ],
+    [
+     211,
+     130
+    ],
+    [
+     205,
+     110
+    ],
+    [
+     198,
+     90
+    ],
+    [
+     193,
+     76
+    ]
+   ],
+   "right": [
+    [
+     247,
+     164
+    ],
+    [
+     232,
+     130
+    ],
+    [
+     222,
+     110
+    ],
+    [
+     214,
+     90
+    ],
+    [
+     205,
+     76
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed lines",
+    "arrow"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     247,
+     164
+    ],
+    [
+     232,
+     130
+    ],
+    [
+     222,
+     110
+    ],
+    [
+     214,
+     90
+    ],
+    [
+     206,
+     77
+    ]
+   ],
+   "right": [
+    [
+     276,
+     164
+    ],
+    [
+     253,
+     130
+    ],
+    [
+     241,
+     110
+    ],
+    [
+     228,
+     90
+    ],
+    [
+     219,
+     77
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed line",
+    "arrow",
+    "red line at the curb"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "crosswalk",
+   "dir": "right",
+   "left": [
+    [
+     61,
+     163
+    ],
+    [
+     103,
+     163
+    ],
+    [
+     145,
+     163
+    ]
+   ],
+   "right": [
+    [
+     66,
+     154
+    ],
+    [
+     107,
+     154
+    ],
+    [
+     148,
+     154
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  },
+  {
+   "id": 9,
+   "type": "crosswalk",
+   "dir": "right",
+   "left": [
+    [
+     172,
+     188
+    ],
+    [
+     231,
+     187
+    ],
+    [
+     290,
+     186
+    ]
+   ],
+   "right": [
+    [
+     172,
+     177
+    ],
+    [
+     228,
+     176
+    ],
+    [
+     283,
+     175
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "two rows of studs"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "junction",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     263
+    ],
+    [
+     18,
+     232
+    ],
+    [
+     30,
+     206
+    ]
+   ],
+   "right": [
+    [
+     343,
+     270
+    ],
+    [
+     330,
+     250
+    ],
+    [
+     312,
+     222
+    ],
+    [
+     298,
+     200
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "yellow box"
+   ]
+  }
+ ],
+ "notes": "Bike boxes (y 151-164) counted as part of lanes 4-7. Side arms at the left and right border are only slivers and are left out.",
+ "usable": true
+}

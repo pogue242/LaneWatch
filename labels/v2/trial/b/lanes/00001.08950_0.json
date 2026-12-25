@@ -1,0 +1,285 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     131,
+     242
+    ],
+    [
+     120,
+     208
+    ],
+    [
+     109,
+     180
+    ],
+    [
+     105,
+     150
+    ],
+    [
+     104,
+     121
+    ]
+   ],
+   "right": [
+    [
+     188,
+     232
+    ],
+    [
+     161,
+     194
+    ],
+    [
+     144,
+     168
+    ],
+    [
+     130,
+     145
+    ],
+    [
+     117,
+     121
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "center line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     162,
+     194
+    ],
+    [
+     144,
+     168
+    ],
+    [
+     130,
+     145
+    ],
+    [
+     117,
+     121
+    ]
+   ],
+   "right": [
+    [
+     190,
+     190
+    ],
+    [
+     178,
+     174
+    ],
+    [
+     155,
+     150
+    ],
+    [
+     129,
+     121
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "center line",
+    "stop line",
+    "dashed line",
+    "arrow"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     190,
+     190
+    ],
+    [
+     178,
+     174
+    ],
+    [
+     155,
+     150
+    ],
+    [
+     129,
+     121
+    ],
+    [
+     100,
+     88
+    ]
+   ],
+   "right": [
+    [
+     222,
+     188
+    ],
+    [
+     204,
+     172
+    ],
+    [
+     183,
+     151
+    ],
+    [
+     172,
+     131
+    ],
+    [
+     130,
+     100
+    ],
+    [
+     112,
+     88
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed lines",
+    "arrow"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     222,
+     188
+    ],
+    [
+     204,
+     172
+    ],
+    [
+     183,
+     151
+    ]
+   ],
+   "right": [
+    [
+     247,
+     185
+    ],
+    [
+     221,
+     171
+    ],
+    [
+     195,
+     151
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "stop line",
+    "dashed line",
+    "arrow",
+    "double yellow line at the curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "crosswalk",
+   "dir": "right",
+   "left": [
+    [
+     131,
+     242
+    ],
+    [
+     200,
+     230
+    ],
+    [
+     285,
+     217
+    ]
+   ],
+   "right": [
+    [
+     120,
+     208
+    ],
+    [
+     190,
+     200
+    ],
+    [
+     256,
+     193
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "row of studs and the edge of the brown surface"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "junction",
+   "dir": "right",
+   "left": [
+    [
+     131,
+     270
+    ],
+    [
+     132,
+     255
+    ],
+    [
+     131,
+     242
+    ]
+   ],
+   "right": [
+    [
+     352,
+     270
+    ],
+    [
+     352,
+     230
+    ],
+    [
+     330,
+     222
+    ],
+    [
+     285,
+     217
+    ]
+   ],
+   "type_from": "guess",
+   "paint": [
+    "brown surface"
+   ]
+  }
+ ],
+ "notes": "The cars standing at the far right curb stand in lane 3 (rule 10).",
+ "usable": true
+}

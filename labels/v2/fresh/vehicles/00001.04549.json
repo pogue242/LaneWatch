@@ -1,0 +1,147 @@
+{
+ "looks": {
+  "20261223/151609": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      163,
+      207,
+      224,
+      265
+     ],
+     "type": "bus",
+     "lanes": [],
+     "free": "most",
+     "next": "no",
+     "past": "beside",
+     "ahead": "can't see",
+     "allowed": "yes",
+     "proof": "bus stop"
+    }
+   ]
+  },
+  "20261223/152116": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/152615": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/153058": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "yes",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      108,
+      180,
+      180,
+      265
+     ],
+     "type": "bus",
+     "lanes": [
+      3
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "can't see",
+     "allowed": "can't tell from here",
+     "proof": "nothing seen"
+    }
+   ]
+  },
+  "20261223/163100": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "no",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  },
+  "20261223/163558": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": [
+    {
+     "box": [
+      145,
+      169,
+      165,
+      184
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    },
+    {
+     "box": [
+      153,
+      161,
+      170,
+      175
+     ],
+     "type": "car",
+     "lanes": [
+      2
+     ],
+     "free": "none",
+     "next": "no",
+     "past": "none",
+     "ahead": "standing",
+     "allowed": "yes",
+     "proof": "in traffic"
+    }
+   ]
+  },
+  "20261223/164604": {
+   "usable": true,
+   "lanes": {
+    "1": "no",
+    "2": "yes",
+    "3": "no",
+    "4": "no"
+   },
+   "vehicles": []
+  }
+ }
+}

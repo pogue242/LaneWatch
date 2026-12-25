@@ -1,0 +1,423 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     95,
+     270
+    ],
+    [
+     100,
+     220
+    ],
+    [
+     102,
+     180
+    ],
+    [
+     100,
+     155
+    ],
+    [
+     98,
+     130
+    ],
+    [
+     93,
+     112
+    ]
+   ],
+   "right": [
+    [
+     174,
+     270
+    ],
+    [
+     158,
+     213
+    ],
+    [
+     146,
+     185
+    ],
+    [
+     138,
+     155
+    ],
+    [
+     126,
+     123
+    ],
+    [
+     123,
+     114
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow straight ahead",
+    "dashed divider",
+    "KEEP CLEAR"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     174,
+     270
+    ],
+    [
+     158,
+     213
+    ],
+    [
+     146,
+     185
+    ],
+    [
+     138,
+     155
+    ],
+    [
+     126,
+     123
+    ],
+    [
+     123,
+     114
+    ]
+   ],
+   "right": [
+    [
+     271,
+     270
+    ],
+    [
+     231,
+     207
+    ],
+    [
+     207,
+     172
+    ],
+    [
+     180,
+     171
+    ],
+    [
+     163,
+     146
+    ],
+    [
+     142,
+     113
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "arrow straight ahead",
+    "dashed divider",
+    "KEEP CLEAR"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     180,
+     172
+    ],
+    [
+     174,
+     162
+    ],
+    [
+     163,
+     146
+    ],
+    [
+     147,
+     121
+    ],
+    [
+     142,
+     113
+    ]
+   ],
+   "right": [
+    [
+     207,
+     172
+    ],
+    [
+     192,
+     149
+    ],
+    [
+     177,
+     131
+    ],
+    [
+     166,
+     121
+    ],
+    [
+     159,
+     113
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "right-turn arrow",
+    "dashed divider",
+    "center line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     271,
+     270
+    ],
+    [
+     231,
+     207
+    ],
+    [
+     206,
+     169
+    ],
+    [
+     187,
+     144
+    ],
+    [
+     173,
+     127
+    ],
+    [
+     161,
+     106
+    ]
+   ],
+   "right": [
+    [
+     349,
+     270
+    ],
+    [
+     290,
+     211
+    ],
+    [
+     234,
+     155
+    ],
+    [
+     218,
+     139
+    ],
+    [
+     205,
+     127
+    ],
+    [
+     184,
+     105
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "center line",
+    "faint dashed divider y 127-155"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     349,
+     270
+    ],
+    [
+     290,
+     211
+    ],
+    [
+     234,
+     155
+    ],
+    [
+     218,
+     139
+    ],
+    [
+     205,
+     127
+    ],
+    [
+     184,
+     105
+    ]
+   ],
+   "right": [
+    [
+     352,
+     188
+    ],
+    [
+     320,
+     167
+    ],
+    [
+     290,
+     148
+    ],
+    [
+     245,
+     122
+    ],
+    [
+     212,
+     110
+    ],
+    [
+     203,
+     103
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "faint dashed divider y 127-155",
+    "double red line"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "travel",
+   "dir": "right",
+   "left": [
+    [
+     0,
+     211
+    ],
+    [
+     20,
+     207
+    ],
+    [
+     36,
+     203
+    ]
+   ],
+   "right": [
+    [
+     0,
+     247
+    ],
+    [
+     18,
+     247
+    ],
+    [
+     36,
+     247
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "center dash",
+    "double red line"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "travel",
+   "dir": "left",
+   "left": [
+    [
+     0,
+     247
+    ],
+    [
+     18,
+     247
+    ],
+    [
+     36,
+     247
+    ]
+   ],
+   "right": [
+    [
+     0,
+     270
+    ],
+    [
+     18,
+     270
+    ],
+    [
+     36,
+     270
+    ]
+   ],
+   "type_from": "traffic",
+   "paint": [
+    "center dash"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "junction",
+   "dir": "both",
+   "left": [
+    [
+     93,
+     112
+    ],
+    [
+     91,
+     100
+    ],
+    [
+     91,
+     87
+    ]
+   ],
+   "right": [
+    [
+     203,
+     103
+    ],
+    [
+     204,
+     95
+    ],
+    [
+     200,
+     87
+    ]
+   ],
+   "type_from": "paint",
+   "paint": [
+    "faint yellow box"
+   ]
+  }
+ ],
+ "notes": "Three lanes away before the signal, two through the KEEP CLEAR stretch. Bike box before the stop line kept inside the lanes. The toward divider is painted only from y 127 to 155 and extended from there. Far arm left out: two streams each way, each under 12 px within 25 px of height. Side road on the right far side about 10 px high, left out. No bay marks beside the parked cars on the right: they stand in lane 5.",
+ "usable": true
+}

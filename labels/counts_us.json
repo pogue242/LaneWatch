@@ -1,0 +1,320 @@
+{
+ "Test020": {
+  "from": 0,
+  "to": 100,
+  "vehicles": [
+   {
+    "t": 4.8,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 17.3,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 19.9,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 21.8,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 26.0,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 26.9,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 28.1,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 33.0,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 33.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 35.4,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 40.3,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 47.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 61.2,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 61.3,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": false
+   },
+   {
+    "t": 80.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 82.1,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 83.1,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 85.4,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 95.0,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 96.9,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   }
+  ]
+ },
+ "Test021": {
+  "from": 120,
+  "to": 220,
+  "vehicles": [
+   {
+    "t": 124.5,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 126.3,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 127.2,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 129.6,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 133.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 134.2,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 136.8,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 137.7,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 139.1,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 139.8,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 141.1,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 146.0,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 148.8,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 150.1,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 151.2,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 154.1,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": true
+   },
+   {
+    "t": 157.5,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 167.0,
+    "dir": "down",
+    "type": "bus",
+    "sure": true
+   },
+   {
+    "t": 184.2,
+    "dir": "up",
+    "type": "bus",
+    "sure": true
+   },
+   {
+    "t": 186.6,
+    "dir": "down",
+    "type": "bus",
+    "sure": true
+   },
+   {
+    "t": 190.4,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 197.9,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 201.3,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 211.6,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 219.8,
+    "dir": "down",
+    "type": "bicycle",
+    "sure": false
+   }
+  ]
+ },
+ "Test032": {
+  "from": 100,
+  "to": 200,
+  "vehicles": [
+   {
+    "t": 133.9,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 137.7,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 156.0,
+    "dir": "down",
+    "type": "car",
+    "sure": true
+   },
+   {
+    "t": 190.4,
+    "dir": "up",
+    "type": "truck",
+    "sure": true
+   },
+   {
+    "t": 195.3,
+    "dir": "up",
+    "type": "car",
+    "sure": true
+   }
+  ]
+ }
+}

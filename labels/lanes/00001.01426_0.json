@@ -1,0 +1,285 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     211
+    ],
+    [
+     50,
+     180
+    ],
+    [
+     100,
+     150
+    ],
+    [
+     140,
+     126
+    ],
+    [
+     190,
+     95
+    ],
+    [
+     238,
+     60
+    ]
+   ],
+   "right": [
+    [
+     0,
+     262
+    ],
+    [
+     106,
+     178
+    ],
+    [
+     132,
+     156
+    ],
+    [
+     170,
+     127
+    ],
+    [
+     210,
+     95
+    ],
+    [
+     243,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     262
+    ],
+    [
+     106,
+     178
+    ],
+    [
+     132,
+     156
+    ],
+    [
+     210,
+     95
+    ],
+    [
+     243,
+     62
+    ]
+   ],
+   "right": [
+    [
+     78,
+     270
+    ],
+    [
+     180,
+     155
+    ],
+    [
+     232,
+     95
+    ],
+    [
+     242,
+     80
+    ],
+    [
+     250,
+     62
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     111,
+     270
+    ],
+    [
+     186,
+     170
+    ],
+    [
+     209,
+     135
+    ],
+    [
+     244,
+     94
+    ],
+    [
+     256,
+     78
+    ],
+    [
+     264,
+     60
+    ]
+   ],
+   "right": [
+    [
+     198,
+     270
+    ],
+    [
+     219,
+     226
+    ],
+    [
+     242,
+     167
+    ],
+    [
+     255,
+     135
+    ],
+    [
+     273,
+     86
+    ],
+    [
+     283,
+     57
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "thick solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     198,
+     270
+    ],
+    [
+     219,
+     226
+    ],
+    [
+     242,
+     167
+    ],
+    [
+     255,
+     135
+    ],
+    [
+     273,
+     86
+    ],
+    [
+     283,
+     57
+    ]
+   ],
+   "right": [
+    [
+     288,
+     270
+    ],
+    [
+     288,
+     180
+    ],
+    [
+     291,
+     130
+    ],
+    [
+     290,
+     57
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "thick solid white line",
+    "double red line at curb",
+    "red dashed line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "away",
+   "left": [
+    [
+     107,
+     146
+    ],
+    [
+     140,
+     126
+    ],
+    [
+     188,
+     96
+    ]
+   ],
+   "right": [
+    [
+     139,
+     146
+    ],
+    [
+     155,
+     132
+    ],
+    [
+     180,
+     114
+    ],
+    [
+     205,
+     96
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "BUS STOP",
+    "yellow line"
+   ]
+  }
+ ],
+ "notes": "A box of red dashes (loading or parking bay) lies inside lane 4 at y=145 to 211 next to the curb; buses drive over it, so the lane is drawn full width.",
+ "usable": true
+}

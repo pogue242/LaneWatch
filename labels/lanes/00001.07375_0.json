@@ -1,0 +1,247 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     20,
+     270
+    ],
+    [
+     55,
+     243
+    ],
+    [
+     110,
+     192
+    ],
+    [
+     145,
+     160
+    ],
+    [
+     190,
+     121
+    ],
+    [
+     229,
+     95
+    ]
+   ],
+   "right": [
+    [
+     83,
+     270
+    ],
+    [
+     125,
+     222
+    ],
+    [
+     167,
+     175
+    ],
+    [
+     190,
+     145
+    ],
+    [
+     210,
+     124
+    ],
+    [
+     238,
+     93
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "solid white line",
+    "broken white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     83,
+     270
+    ],
+    [
+     125,
+     222
+    ],
+    [
+     167,
+     175
+    ],
+    [
+     190,
+     145
+    ],
+    [
+     210,
+     124
+    ],
+    [
+     238,
+     93
+    ]
+   ],
+   "right": [
+    [
+     160,
+     270
+    ],
+    [
+     182,
+     233
+    ],
+    [
+     207,
+     187
+    ],
+    [
+     230,
+     140
+    ],
+    [
+     243,
+     116
+    ],
+    [
+     268,
+     76
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "broken white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     160,
+     270
+    ],
+    [
+     182,
+     233
+    ],
+    [
+     207,
+     187
+    ],
+    [
+     230,
+     140
+    ],
+    [
+     243,
+     116
+    ],
+    [
+     268,
+     76
+    ]
+   ],
+   "right": [
+    [
+     233,
+     270
+    ],
+    [
+     246,
+     225
+    ],
+    [
+     255,
+     185
+    ],
+    [
+     261,
+     155
+    ],
+    [
+     266,
+     130
+    ],
+    [
+     281,
+     126
+    ],
+    [
+     283,
+     95
+    ],
+    [
+     281,
+     75
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "broken white line",
+    "solid white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "parking",
+   "dir": "toward",
+   "left": [
+    [
+     233,
+     270
+    ],
+    [
+     246,
+     225
+    ],
+    [
+     255,
+     185
+    ],
+    [
+     261,
+     155
+    ],
+    [
+     266,
+     130
+    ]
+   ],
+   "right": [
+    [
+     280,
+     270
+    ],
+    [
+     279,
+     185
+    ],
+    [
+     280,
+     128
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "solid white line",
+    "white lines at the end"
+   ]
+  }
+ ],
+ "notes": "Vans and cars stand in the bike lane on the left in every clip. Lane 4 always has a van or truck in it; no words in view, so its type is a guess.",
+ "usable": true
+}

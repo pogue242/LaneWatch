@@ -1,0 +1,338 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     160,
+     270
+    ],
+    [
+     158,
+     235
+    ],
+    [
+     160,
+     188
+    ],
+    [
+     164,
+     168
+    ]
+   ],
+   "right": [
+    [
+     182,
+     270
+    ],
+    [
+     180,
+     235
+    ],
+    [
+     178,
+     200
+    ],
+    [
+     177,
+     168
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "bike symbol",
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     164,
+     168
+    ],
+    [
+     164,
+     135
+    ],
+    [
+     162,
+     110
+    ],
+    [
+     166,
+     88
+    ]
+   ],
+   "right": [
+    [
+     177,
+     168
+    ],
+    [
+     183,
+     150
+    ],
+    [
+     179,
+     125
+    ],
+    [
+     176,
+     108
+    ],
+    [
+     174,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     182,
+     270
+    ],
+    [
+     180,
+     235
+    ],
+    [
+     178,
+     200
+    ],
+    [
+     177,
+     168
+    ],
+    [
+     183,
+     150
+    ],
+    [
+     179,
+     125
+    ],
+    [
+     176,
+     108
+    ],
+    [
+     174,
+     88
+    ]
+   ],
+   "right": [
+    [
+     249,
+     270
+    ],
+    [
+     232,
+     227
+    ],
+    [
+     219,
+     191
+    ],
+    [
+     205,
+     152
+    ],
+    [
+     193,
+     118
+    ],
+    [
+     184,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "20",
+    "arrow",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     249,
+     270
+    ],
+    [
+     232,
+     227
+    ],
+    [
+     219,
+     191
+    ],
+    [
+     205,
+     152
+    ],
+    [
+     193,
+     118
+    ],
+    [
+     184,
+     88
+    ]
+   ],
+   "right": [
+    [
+     295,
+     270
+    ],
+    [
+     277,
+     240
+    ],
+    [
+     276,
+     232
+    ],
+    [
+     291,
+     217
+    ],
+    [
+     303,
+     212
+    ],
+    [
+     272,
+     172
+    ],
+    [
+     239,
+     166
+    ],
+    [
+     219,
+     135
+    ],
+    [
+     212,
+     105
+    ],
+    [
+     206,
+     88
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     239,
+     166
+    ],
+    [
+     219,
+     135
+    ],
+    [
+     212,
+     105
+    ]
+   ],
+   "right": [
+    [
+     265,
+     167
+    ],
+    [
+     245,
+     140
+    ],
+    [
+     230,
+     122
+    ],
+    [
+     214,
+     103
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     295,
+     270
+    ],
+    [
+     277,
+     240
+    ],
+    [
+     276,
+     232
+    ],
+    [
+     291,
+     217
+    ]
+   ],
+   "right": [
+    [
+     339,
+     270
+    ],
+    [
+     318,
+     245
+    ],
+    [
+     303,
+     212
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  }
+ ],
+ "notes": "Dashed cycle strip at the near left turns into a second lane away further up; cars drive over its line. Bus lane toward is broken by the side road on the right.",
+ "usable": true
+}

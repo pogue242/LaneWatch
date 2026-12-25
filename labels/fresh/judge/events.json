@@ -1,0 +1,527 @@
+[
+ {
+  "n": 1,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 2,
+  "answer": "unsure",
+  "lane_use": "none (paved area behind the kerb)",
+  "sure": 0.55,
+  "why": "stands 45 minutes on the paved area off the road beside a dashed line; can't tell whether that is a bay, a service road or a shared path"
+ },
+ {
+  "n": 3,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.65,
+  "why": "recovery vehicle in front of the lorry, in the same lay-by left of the short dashed line; it may reach a little over the line"
+ },
+ {
+  "n": 4,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.72,
+  "why": "lorry stands for 35 minutes, probably broken down, inside the lay-by left of the short dashed line; the through lanes stay free"
+ },
+ {
+  "n": 5,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.92,
+  "why": "same car at the kerb on the red lines from 16:02 on, traffic goes around it"
+ },
+ {
+  "n": 6,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 7,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 8,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.88,
+  "why": "in the bay strip with a white line along the service road"
+ },
+ {
+  "n": 9,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.95,
+  "why": "parked all day inside the dashed bay line"
+ },
+ {
+  "n": 10,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.72,
+  "why": "lorry stands for 35 minutes, probably broken down, inside the lay-by left of the short dashed line; the through lanes stay free"
+ },
+ {
+  "n": 11,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "first at the stop line, red light"
+ },
+ {
+  "n": 12,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "long queue at the red light"
+ },
+ {
+  "n": 13,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 14,
+  "answer": "bus_stop",
+  "lane_use": "bus_stop",
+  "sure": 0.88,
+  "why": "lane is marked STAND, one bus or coach after the other stands here for a long time"
+ },
+ {
+  "n": 15,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.88,
+  "why": "queue at the red light, one car length or more back from the line"
+ },
+ {
+  "n": 16,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "long queue at the red light"
+ },
+ {
+  "n": 17,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "bus in the queue at the red light, no stop there"
+ },
+ {
+  "n": 18,
+  "answer": "blocking",
+  "lane_use": "bus_stop",
+  "sure": 0.85,
+  "why": "car pulls into the marked bus stop and stands there, no other traffic held up in front of it"
+ },
+ {
+  "n": 19,
+  "answer": "blocking",
+  "lane_use": "bike",
+  "sure": 0.65,
+  "why": "refuse truck loading bins, stands for 10 min across the whole paved cycle/foot path behind the verge; it is not on the roadway"
+ },
+ {
+  "n": 20,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 21,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.97,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 22,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "end of a long queue with brake lights"
+ },
+ {
+  "n": 23,
+  "answer": "regular",
+  "lane_use": "parking",
+  "sure": 0.7,
+  "why": "same parked car in a row of parked cars at the kerb all afternoon, no bay marks readable"
+ },
+ {
+  "n": 24,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.93,
+  "why": "stop and go traffic jam in all lanes"
+ },
+ {
+  "n": 25,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.72,
+  "why": "lorry stands for 35 minutes, probably broken down, inside the lay-by left of the short dashed line; the through lanes stay free"
+ },
+ {
+  "n": 26,
+  "answer": "blocking",
+  "lane_use": "bike",
+  "sure": 0.65,
+  "why": "refuse truck loading bins, stands for 10 min across the whole paved cycle/foot path behind the verge; it is not on the roadway"
+ },
+ {
+  "n": 27,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.78,
+  "why": "orange service vehicle with flashing light stands behind the parked car for the whole clip while others pass it"
+ },
+ {
+  "n": 28,
+  "answer": "regular",
+  "lane_use": "parking",
+  "sure": 0.5,
+  "why": "parked at the kerb from 15:16 to 15:53 in line with other parked cars, place empty after 16:00; no marks readable, probably a bay with hours"
+ },
+ {
+  "n": 29,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.92,
+  "why": "same car at the kerb on the red lines from 16:02 on, traffic goes around it"
+ },
+ {
+  "n": 30,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.85,
+  "why": "queue backing up from the junction"
+ },
+ {
+  "n": 31,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.85,
+  "why": "rolls up and joins the standing queue"
+ },
+ {
+  "n": 32,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 33,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 34,
+  "answer": "bus_stop",
+  "lane_use": "bus_stop",
+  "sure": 0.85,
+  "why": "buses stop again and again in this lay-by behind the kerb line"
+ },
+ {
+  "n": 35,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.88,
+  "why": "slow queue of oncoming vehicles behind another car"
+ },
+ {
+  "n": 36,
+  "answer": "regular",
+  "lane_use": "parking",
+  "sure": 0.72,
+  "why": "parked at the same spot all afternoon and evening on the shop service road beside the main road, no readable bay marks or no-stopping lines"
+ },
+ {
+  "n": 37,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 38,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.93,
+  "why": "car with lights off at the kerb on double yellow lines just before the crossing zigzags, others drive around it; nobody parks there otherwise"
+ },
+ {
+  "n": 39,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "long queue at the red light"
+ },
+ {
+  "n": 40,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 41,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 42,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.95,
+  "why": "parked all day inside the dashed bay line"
+ },
+ {
+  "n": 43,
+  "answer": "regular",
+  "lane_use": "parking",
+  "sure": 0.75,
+  "why": "parked all afternoon on the shop service road beside the main road, no marks readable"
+ },
+ {
+  "n": 44,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 45,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.95,
+  "why": "parked all day inside the dashed bay line"
+ },
+ {
+  "n": 46,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.72,
+  "why": "lorry stands for 35 minutes, probably broken down, inside the lay-by left of the short dashed line; the through lanes stay free"
+ },
+ {
+  "n": 47,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.85,
+  "why": "bus in the standing queue for the light, no stop marks seen"
+ },
+ {
+  "n": 48,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "long queue at the red light"
+ },
+ {
+  "n": 49,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 50,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "standing queue in all lanes"
+ },
+ {
+  "n": 51,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light in all lanes"
+ },
+ {
+  "n": 52,
+  "answer": "blocking",
+  "lane_use": "bike",
+  "sure": 0.65,
+  "why": "refuse truck loading bins, stands for 10 min across the whole paved cycle/foot path behind the verge; it is not on the roadway"
+ },
+ {
+  "n": 53,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light in all lanes"
+ },
+ {
+  "n": 54,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue with brake lights in both lanes"
+ },
+ {
+  "n": 55,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.92,
+  "why": "same car at the kerb on the red lines from 16:02 on, traffic goes around it"
+ },
+ {
+  "n": 56,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.65,
+  "why": "recovery vehicle in front of the lorry, in the same lay-by left of the short dashed line; it may reach a little over the line"
+ },
+ {
+  "n": 57,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.7,
+  "why": "parked at the upper end of the dashed bay, other cars use the same place; the bay end is hard to see"
+ },
+ {
+  "n": 58,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.88,
+  "why": "in the bay strip with a white line along the service road"
+ },
+ {
+  "n": 59,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.75,
+  "why": "same van all afternoon in the strip behind the short dashed line on the far side, no traffic uses that strip"
+ },
+ {
+  "n": 60,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.93,
+  "why": "stop and go traffic jam in all lanes"
+ },
+ {
+  "n": 61,
+  "answer": "blocking",
+  "lane_use": "bus_stop",
+  "sure": 0.85,
+  "why": "car pulls into the marked bus stop and stands there, no other traffic held up in front of it"
+ },
+ {
+  "n": 62,
+  "answer": "bus_stop",
+  "lane_use": "bus_stop",
+  "sure": 0.85,
+  "why": "buses stop again and again in this lay-by behind the kerb line"
+ },
+ {
+  "n": 63,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.95,
+  "why": "parked all day inside the dashed bay line"
+ },
+ {
+  "n": 64,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.93,
+  "why": "rolls to the stop line at red while people cross"
+ },
+ {
+  "n": 65,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.93,
+  "why": "standing queue that then moves on"
+ },
+ {
+  "n": 66,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light in all lanes"
+ },
+ {
+  "n": 67,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "long queue at the red light"
+ },
+ {
+  "n": 68,
+  "answer": "allowed",
+  "lane_use": "parking",
+  "sure": 0.7,
+  "why": "parked at the upper end of the dashed bay, other cars use the same place; the bay end is hard to see"
+ },
+ {
+  "n": 69,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 70,
+  "answer": "blocking",
+  "lane_use": "travel",
+  "sure": 0.88,
+  "why": "same car at the kerb on the red lines, here mostly hidden behind an orange vehicle"
+ },
+ {
+  "n": 71,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "standing queue in all lanes"
+ },
+ {
+  "n": 72,
+  "answer": "allowed",
+  "lane_use": "parking (lay-by)",
+  "sure": 0.72,
+  "why": "lorry stands for 35 minutes, probably broken down, inside the lay-by left of the short dashed line; the through lanes stay free"
+ },
+ {
+  "n": 73,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.97,
+  "why": "queue at the red light"
+ },
+ {
+  "n": 74,
+  "answer": "regular",
+  "lane_use": "parking",
+  "sure": 0.72,
+  "why": "parked at the same spot all afternoon and evening on the shop service road beside the main road, no readable bay marks or no-stopping lines"
+ },
+ {
+  "n": 75,
+  "answer": "waiting",
+  "lane_use": "travel",
+  "sure": 0.95,
+  "why": "queue at the red light"
+ }
+]

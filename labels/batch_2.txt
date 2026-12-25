@@ -1,0 +1,25 @@
+00001.07358  A501 W of Mabledon Place
+00001.04505  Brixton Rd/Island Place
+00001.01441  Stamford Hill/Dunsmure Road
+00001.07393  Baker St/ Marylebone Rd
+00001.04235  Horseferry Rd/Marsham St
+00001.03816  A21 Bromley Rd/Callander Rd
+00001.04606  Kennington Pk Rd/Braganza St
+00001.02100  Whitechapel High St/Mansell St
+00001.03708  Lee High Rd/Old Rd
+00001.06552  Battersea Brdg Rd/Ethelburga St
+00001.06688  Uxbridge Rd/Chapel Rd
+00001.01302  Gt Eastern St/Holywell Ln
+00001.03815  A21 Bromley Rd/Newquay Rd
+00001.04613  A3 Clapham Rd/Stockwell Park Rd
+00001.02255  Commercial Rd/Dean Cross St
+00001.04610  A3 Clapham Rd/Crewdson Rd
+00001.04667  Balham Hill/Hazelbourne Road
+00001.07350  City Road/Old Street
+00001.05750  Wandworth Bridge/York Rd
+00001.04536  A23 Brixton Rd/Wynne Rd
+00001.04533  A23 Streatham H Rd/Heathdene Rd
+00001.04220  Stamford St/Broadwall
+00001.03802  A21 North of Lewisham Pk
+00001.02154  Romford Rd / Sprowston Rd
+00001.09706  Upper St by Canonbury Lane

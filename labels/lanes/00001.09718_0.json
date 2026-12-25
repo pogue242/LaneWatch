@@ -1,0 +1,364 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bus",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     158
+    ],
+    [
+     50,
+     133
+    ],
+    [
+     100,
+     112
+    ],
+    [
+     125,
+     93
+    ],
+    [
+     150,
+     70
+    ],
+    [
+     172,
+     50
+    ]
+   ],
+   "right": [
+    [
+     0,
+     198
+    ],
+    [
+     45,
+     166
+    ],
+    [
+     120,
+     111
+    ],
+    [
+     154,
+     78
+    ],
+    [
+     170,
+     61
+    ],
+    [
+     178,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "bike symbol",
+    "dotted white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     198
+    ],
+    [
+     45,
+     166
+    ],
+    [
+     120,
+     111
+    ],
+    [
+     154,
+     78
+    ],
+    [
+     170,
+     61
+    ],
+    [
+     178,
+     50
+    ]
+   ],
+   "right": [
+    [
+     0,
+     235
+    ],
+    [
+     97,
+     149
+    ],
+    [
+     128,
+     121
+    ],
+    [
+     150,
+     97
+    ],
+    [
+     170,
+     72
+    ],
+    [
+     181,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "solid white line",
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     235
+    ],
+    [
+     128,
+     121
+    ],
+    [
+     150,
+     97
+    ],
+    [
+     170,
+     72
+    ],
+    [
+     181,
+     50
+    ]
+   ],
+   "right": [
+    [
+     10,
+     270
+    ],
+    [
+     70,
+     209
+    ],
+    [
+     145,
+     135
+    ],
+    [
+     175,
+     97
+    ],
+    [
+     184,
+     69
+    ],
+    [
+     185,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     55,
+     270
+    ],
+    [
+     140,
+     156
+    ],
+    [
+     161,
+     125
+    ],
+    [
+     183,
+     85
+    ],
+    [
+     187,
+     68
+    ],
+    [
+     189,
+     50
+    ]
+   ],
+   "right": [
+    [
+     116,
+     270
+    ],
+    [
+     155,
+     188
+    ],
+    [
+     177,
+     144
+    ],
+    [
+     193,
+     102
+    ],
+    [
+     197,
+     75
+    ],
+    [
+     197,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "thick solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     116,
+     270
+    ],
+    [
+     155,
+     188
+    ],
+    [
+     177,
+     144
+    ],
+    [
+     193,
+     102
+    ],
+    [
+     197,
+     75
+    ],
+    [
+     197,
+     50
+    ]
+   ],
+   "right": [
+    [
+     227,
+     270
+    ],
+    [
+     227,
+     200
+    ],
+    [
+     227,
+     140
+    ],
+    [
+     222,
+     110
+    ],
+    [
+     218,
+     88
+    ],
+    [
+     203,
+     50
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "thick solid white line",
+    "red line at curb"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     180,
+     247
+    ],
+    [
+     187,
+     220
+    ],
+    [
+     193,
+     195
+    ],
+    [
+     198,
+     165
+    ],
+    [
+     201,
+     143
+    ]
+   ],
+   "right": [
+    [
+     222,
+     252
+    ],
+    [
+     226,
+     200
+    ],
+    [
+     226,
+     143
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "white dashed line"
+   ]
+  }
+ ],
+ "notes": "Two carriageways with a railing between them. A dotted line near the curb inside lane 1 is a bay or cycle strip and is not split off.",
+ "usable": true
+}

@@ -1,0 +1,277 @@
+{
+ "lanes": [
+  {
+   "id": 1,
+   "type": "bike",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     238
+    ],
+    [
+     0,
+     215
+    ],
+    [
+     40,
+     177
+    ],
+    [
+     87,
+     135
+    ],
+    [
+     97,
+     122
+    ]
+   ],
+   "right": [
+    [
+     0,
+     238
+    ],
+    [
+     11,
+     229
+    ],
+    [
+     39,
+     200
+    ],
+    [
+     67,
+     169
+    ],
+    [
+     87,
+     147
+    ],
+    [
+     102,
+     122
+    ]
+   ],
+   "sure": false,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 2,
+   "type": "travel",
+   "dir": "away",
+   "left": [
+    [
+     0,
+     270
+    ],
+    [
+     0,
+     238
+    ],
+    [
+     11,
+     229
+    ],
+    [
+     39,
+     200
+    ],
+    [
+     67,
+     169
+    ],
+    [
+     87,
+     147
+    ],
+    [
+     102,
+     122
+    ]
+   ],
+   "right": [
+    [
+     57,
+     270
+    ],
+    [
+     88,
+     215
+    ],
+    [
+     104,
+     186
+    ],
+    [
+     120,
+     160
+    ],
+    [
+     129,
+     147
+    ],
+    [
+     137,
+     132
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "travel",
+   "dir": "toward",
+   "left": [
+    [
+     57,
+     270
+    ],
+    [
+     88,
+     215
+    ],
+    [
+     104,
+     186
+    ],
+    [
+     120,
+     160
+    ],
+    [
+     129,
+     147
+    ],
+    [
+     137,
+     132
+    ]
+   ],
+   "right": [
+    [
+     130,
+     270
+    ],
+    [
+     144,
+     228
+    ],
+    [
+     155,
+     190
+    ],
+    [
+     166,
+     145
+    ],
+    [
+     169,
+     132
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "dashed white line",
+    "thick solid white line",
+    "white zigzag line"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "bus",
+   "dir": "toward",
+   "left": [
+    [
+     130,
+     270
+    ],
+    [
+     144,
+     228
+    ],
+    [
+     155,
+     190
+    ],
+    [
+     166,
+     145
+    ],
+    [
+     169,
+     132
+    ]
+   ],
+   "right": [
+    [
+     212,
+     270
+    ],
+    [
+     211,
+     240
+    ],
+    [
+     207,
+     180
+    ],
+    [
+     205,
+     140
+    ],
+    [
+     204,
+     132
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS LANE",
+    "thick solid white line",
+    "red line at curb",
+    "white zigzag line"
+   ]
+  },
+  {
+   "id": 5,
+   "type": "bus_stop",
+   "dir": "toward",
+   "left": [
+    [
+     130,
+     270
+    ],
+    [
+     143,
+     232
+    ],
+    [
+     152,
+     203
+    ]
+   ],
+   "right": [
+    [
+     204,
+     270
+    ],
+    [
+     203,
+     203
+    ]
+   ],
+   "sure": true,
+   "paint": [
+    "BUS STOP",
+    "thick yellow line"
+   ]
+  }
+ ],
+ "notes": "A water drop on the lens hides the road beyond y about 130; lanes stop there. The narrow left strip has no symbols in view.",
+ "usable": true
+}

@@ -1,0 +1,13 @@
+# Python 3.14 was used. Install torch first, from its own page of builds for your graphics card:
+#   pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+av==19.1.0
+huggingface_hub==2.8.0
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+safetensors==0.8.0
+scipy==1.18.1
+shapely==2.2.0
+timm==1.0.32
+transformers==5.27.1
+tzdata==2026.6

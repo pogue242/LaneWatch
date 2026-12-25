@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+
+# data: only what is small and can't be made again
+/data/*
+!/data/cameras.json
+!/data/own.json
+!/data/lanes/
+!/data/views/
+/data/views/**/*.npz
+/data/views/**/*_look_*.jpg
+# the short clips that were labeled by eye are added by name (git add -f)
+
+# models: only the lane networks that were trained here
+/models/*
+!/models/lanenet2_all.pt
+!/models/lanenet2_0.pt
+
+# drawing sheets, can be made again with tools/lane_label.py and tools/event_look.py
+/labels/work/
+/labels/**/work/
+
+/.claude/agents/
+/.claude/settings.local.json

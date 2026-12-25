@@ -1,0 +1,25 @@
+00001.07925  A5 Kilburn High Rd/Willesden Ln
+00001.08963  Finchley Rd/Goldhurst Terrace
+00001.01438  Stoke Newington Rd/Evering Rd
+00001.07390  Tottenham Court Rd/Grafton Way
+00001.06649  Goldhawk Rd/Hammersmith Grove
+00001.04528  A23 Streatham H/Barrhill Rd
+00001.04322  Vauxhall Brd Rd/Stanford St
+00001.03803  A21 North of Davenport Rd
+00001.03674  A2 New Cross Rd/Lewisham Way
+00001.03663  A2 New Cross Rd/St James
+00001.09726  Upper St/Theberton St
+00001.03704  A20 Lee High Rd/Marischal Rd
+00001.03654  Old Kent Rd/Glengall Rd
+00001.04333  Camberwell New Rd/Foxley Rd
+00001.03750  A205 north of Broad Walk
+00001.04665  Upper Tooting Rd/Ansell Rd
+00001.09753  Green Lanes- St Ann
+00001.03765  Stanstead Rd/Blythe Hill Lane
+00001.04668  Tooting High St/Selkirk Rd
+00001.01409  A10 South of St Peters Way
+00001.04485  Stockwell Rd/Stockwell Ln
+00001.03611  London Rd/Thomas Doyle St
+00001.03705  Lewisham Way/Florence Road
+00001.03205  Shooters Hill Rd/Charlton Pk Ln
+00001.04554  Trinity Road - Dorlcote Road
