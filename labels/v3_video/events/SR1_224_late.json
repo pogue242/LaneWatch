@@ -1,0 +1,16 @@
+{
+"video": "data/continuous/slice/SR1_224_late.mp4",
+"source": "recordings/Los Angeles/SR-1 224 Hawthorne Blvd/20250327/202503270104370441130700.mp4",
+"when": "2025-03-27 01:04:37",
+"covered": [
+0,
+1142
+],
+"picture": [
+960,
+540
+],
+"events": [],
+"queues": "many, at the signal on every approach; not listed one by one",
+"notes": "No vehicle or thing stands in a lane for 20 s or more except in a queue at the signal or a bus at its stop."
+}

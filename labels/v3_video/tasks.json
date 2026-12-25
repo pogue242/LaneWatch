@@ -1,0 +1,47 @@
+{
+ "la224": {
+  "doubt": 0.5,
+  "credit": "Roch, Laaser, Nejad, Handte, Marrón (SLICE), University of Duisburg-Essen; Caltrans cameras",
+  "title": "SR-1 224 Hawthorne Blvd 2025-03-19 14:44:18",
+  "source": "https://www.nes.uni-due.de/wp-content/data/slice/recordings/Los Angeles/SR-1 224 Hawthorne Blvd/20250319/202503191444184388440700.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 20 minutes, made smaller"
+ },
+ "la225": {
+  "doubt": 0.5,
+  "credit": "Roch, Laaser, Nejad, Handte, Marrón (SLICE), University of Duisburg-Essen; Caltrans cameras",
+  "title": "SR-1 225 Aviation Blvd 2025-03-30 09:30:57",
+  "source": "https://www.nes.uni-due.de/wp-content/data/slice/recordings/Los Angeles/SR-1 225 Aviation Blvd/20250330/202503300930571984850700.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 20 minutes, made smaller"
+ },
+ "la226": {
+  "doubt": 0.5,
+  "credit": "Roch, Laaser, Nejad, Handte, Marrón (SLICE), University of Duisburg-Essen; Caltrans cameras",
+  "title": "SR-1 226 Manhattan Beach Blvd 2025-03-19 13:14:48",
+  "source": "https://www.nes.uni-due.de/wp-content/data/slice/recordings/Los Angeles/SR-1 226 Manhattan Beach Blvd/20250319/202503191314481655060700.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 20 minutes, made smaller"
+ },
+ "la222": {
+  "doubt": 0.5,
+  "credit": "Roch, Laaser, Nejad, Handte, Marrón (SLICE), University of Duisburg-Essen; Caltrans cameras",
+  "title": "SR-107 222 Carson Blvd 2025-03-30 15:29:57",
+  "source": "https://www.nes.uni-due.de/wp-content/data/slice/recordings/Los Angeles/SR-107 222 Carson Blvd/20250330/202503301529576914780700.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 20 minutes, made smaller"
+ },
+ "la223": {
+  "doubt": 0.5,
+  "credit": "Roch, Laaser, Nejad, Handte, Marrón (SLICE), University of Duisburg-Essen; Caltrans cameras",
+  "title": "SR-107 223 Torrance Blvd 2025-03-28 16:47:54",
+  "source": "https://www.nes.uni-due.de/wp-content/data/slice/recordings/Los Angeles/SR-107 223 Torrance Blvd/20250328/202503281647549491910700.mp4",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 20 minutes, made smaller"
+ }
+}

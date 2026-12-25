@@ -1,0 +1,59 @@
+{
+"video": "data/continuous/slice/SR107_223_day.mp4",
+"source": "recordings/Los Angeles/SR-107 223 Torrance Blvd/20250328/202503281647549491910700.mp4",
+"when": "2025-03-28 16:47:54",
+"covered": [
+0,
+1110
+],
+"picture": [
+960,
+540
+],
+"events": [
+{
+"start": 396,
+"end": 426,
+"box": [
+700,
+118,
+742,
+182
+],
+"type": "bus",
+"allowed": "yes",
+"proof": "passengers wait and get on at a bus stop",
+"note": ""
+},
+{
+"start": 882,
+"end": 906,
+"box": [
+700,
+118,
+742,
+182
+],
+"type": "bus",
+"allowed": "yes",
+"proof": "passengers wait and get on at a bus stop",
+"note": ""
+},
+{
+"start": 936,
+"end": 960,
+"box": [
+700,
+118,
+742,
+182
+],
+"type": "bus",
+"allowed": "yes",
+"proof": "passengers wait and get on at a bus stop",
+"note": ""
+}
+],
+"queues": "many, at the signal on every approach; not listed one by one",
+"notes": "No vehicle or thing stands in a lane for 20 s or more except in a queue at the signal or a bus at its stop."
+}

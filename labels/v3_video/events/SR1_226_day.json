@@ -1,0 +1,16 @@
+{
+"video": "data/continuous/slice/SR1_226_day.mp4",
+"source": "recordings/Los Angeles/SR-1 226 Manhattan Beach Blvd/20250319/202503191314481655060700.mp4",
+"when": "2025-03-19 13:14:48",
+"covered": [
+0,
+1200
+],
+"picture": [
+960,
+540
+],
+"events": [],
+"queues": "many, at the signal on every approach; not listed one by one",
+"notes": "No vehicle or thing stands in a lane for 20 s or more except in a queue at the signal or a bus at its stop."
+}

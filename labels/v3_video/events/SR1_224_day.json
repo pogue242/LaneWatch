@@ -1,0 +1,31 @@
+{
+"video": "data/continuous/slice/SR1_224_day.mp4",
+"source": "recordings/Los Angeles/SR-1 224 Hawthorne Blvd/20250319/202503191444184388440700.mp4",
+"when": "2025-03-19 14:44:18",
+"covered": [
+0,
+1200
+],
+"picture": [
+960,
+540
+],
+"events": [
+{
+"start": 192,
+"end": 222,
+"box": [
+556,
+186,
+728,
+278
+],
+"type": "bus",
+"allowed": "yes",
+"proof": "passengers wait and get on at a bus stop",
+"note": ""
+}
+],
+"queues": "many, at the signal on every approach; not listed one by one",
+"notes": "No vehicle or thing stands in a lane for 20 s or more except in a queue at the signal or a bus at its stop."
+}
