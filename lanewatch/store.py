@@ -201,19 +201,23 @@ class Road:
 def rebuild(cam, v=None):
     """Judge every processed clip of a camera again with the lanes in use, and join stops into events. Each side of a redesign with its own lanes."""
     if v or os.environ.get("LANES_FROM"): return rebuild_side(cam, v or main_view(cam)[0], *lanes_for(cam, v))
-    S = sides(cam); d = db()
-    if len(S) == 2 or d.execute("select 1 from pieces where camera=? limit 1", (cam,)).fetchone():
-        with d: [d.execute(f"delete from {t} where camera=?", (cam,)) for t in ("looks", "passes", "stops", "events")]          # a side without lanes must not keep what was logged with other ones
-    d.close()
+    S = sides(cam)
     if len(S) == 1: return rebuild_side(cam, S[0][3], S[0][4], S[0][5])
     return cam, "; ".join(f"{s}: " + str(rebuild_side(cam, w, ln, src, s, a, b)[-1]) for s, a, b, w, ln, src in S)
+
+
+def clear(d, cam, side, C):
+    """Takes out what was logged before, for the whole camera or for the clips of one side. The caller writes the new log in the same step, so nobody ever reads an empty one."""
+    for tb in ("looks", "passes", "stops", "events"):
+        if side is None: d.execute(f"delete from {tb} where camera=?", (cam,))
+        else: d.executemany(f"delete from {tb} where camera=? and key=?", [(cam, k) for k in C])
 
 
 def rebuild_side(cam, v, ln, src, side=None, since=-math.inf, until=math.inf):
     t0 = time.time(); C = {k: c for k, c in main_view(cam)[1].items() if side is None or tracks(cam, k).exists() and since <= when(k, cam) < until}
     if not ln:
         if cam.startswith("own_s_"):          # what was filmed is listed all the same, so that the user can draw the lanes over it
-            d = db(); R = [(k, c, json.loads(tracks(cam, k).read_text())["seconds"]) for k, c in C.items() if tracks(cam, k).exists()]
+            d = db(); clear(d, cam, side, C); R = [(k, c, json.loads(tracks(cam, k).read_text())["seconds"]) for k, c in C.items() if tracks(cam, k).exists()]
             with d: d.executemany("insert or replace into looks values(?,?,?,?,?,?,?,?)", [(cam, k, when(k, cam), n, "ok" if str(c.get("view")) == str(v) else "turned", c.get("view"), 1, "{}") for k, c, n in R])
             d.close()
         return cam, "no lanes"
@@ -234,8 +238,7 @@ def rebuild_side(cam, v, ln, src, side=None, since=-math.inf, until=math.inf):
     bg = cv2.imread(str(bg_file)); over = driven(cam, v, C, bg.shape[:2]); looks.sort(key=lambda x: x[0]); d = db(); kind = {l["id"]: l["type"] for l in ln}
     ts = [when(k, cam) for k, c in C.items() if str(c.get("view")) == str(v)]; hours = len(ts) >= 10 and max(ts) - min(ts) > 3 * 3600 or cam == "street_scene" and len(ts) >= 3
     with d:
-        if side is None:
-            for tb in ("looks", "passes", "stops", "events"): d.execute(f"delete from {tb} where camera=?", (cam,))
+        clear(d, cam, side, C)
         open_, done = [], []; prev = None
         for t, key, c, r in looks:
             ok = r["status"] in ("ok", "poor") and "stops" in r; long = r.get("long", False)
