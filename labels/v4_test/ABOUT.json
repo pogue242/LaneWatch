@@ -1,0 +1,4 @@
+{
+ "rule": "Downtown cameras nearest the center, those without a visible road left out by eye, then the first 16 (Austin) and 10 (Toronto) in the order of the md5 of city+id. Taken December 25, 2026, 5:39 PM Austin (dusk) and 6:40 PM Toronto (night).",
+ "credit": "City of Austin, data.austintexas.gov, public domain. Contains information licensed under the Open Government Licence - Toronto."
+}
