@@ -62,15 +62,43 @@ From Wikimedia Commons, made smaller, with the people and license plates that we
 | `data/views/cc_4a6d61fd/0.png` | Andre Carrotflower | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Broadway_looking_westward_from_between_Fox_and_Sherman_Streets,_Buffalo,_New_York_-_20200414.jpg |
 | `data/views/cc_5f1fc712/0.png` | An Errant Knight | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Northeast_at_GREENbike_348_West_200_South_station,_Apr_15.jpg |
 | `data/views/cc_66bebd1d/0.png` | Elvert Barnes | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:South_18th_in_Crystal_City.jpg |
+| `data/views/cc_3b2e8794/0.png` | 4300streetcar | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Saint_James_Ave_@_Dartmouth_St_stop_at_Copley_Square,_Boston_August_2026.jpg |
+| `data/views/cc_3d481afc/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bus_and_bike_lanes_at_Milpitas_station,_June_2020.JPG |
+| `data/views/cc_069d0133/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Muni_route_6_bus_at_Market_and_Van_Ness_stop,_July_2017.JPG |
+| `data/views/cc_5d272822/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_on_North_Washington_Street,_October_2020.JPG |
+| `data/views/cc_d2264e0a/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_on_Washington_Street_approaching_Union_Square,_July_2021.jpg |
+| `data/views/cc_5c92f672/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_and_railroad_bridge,_Centre_Street,_Malden,_October_2026.jpg |
+| `data/views/cc_0eb722df/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_on_Mystic_Avenue,_December_2026.jpg |
+| `data/views/cc_491344be/0.png` | 4300streetcar | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Broadway_in_Winter_Hill_looking_west_Oct_2024.jpg |
+| `data/views/cc_df723fe2/0.png` | 4300streetcar | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Broadway_Somerville_Massachusetts_looking_northwest_Jan_2025.jpg |
+| `data/views/cc_5a0ffaa1/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_on_Washington_Street_at_Bradeen_Street,_October_2020.jpg |
+| `data/views/cc_fa10e040/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_on_Summer_Street_at_South_Station,_December_2019.JPG |
+| `data/views/cc_ca1d46ec/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Faded_bus_lane_near_Herald_Street,_July_2019.JPG |
+| `data/views/cc_4b9ba833/0.png` | AlphaBeta135 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Pulaski_Rd_north_at_43rd_St_-_Chicago,_IL_-_August_2024.jpg |
+| `data/views/cc_9c614adf/0.png` | AlphaBeta135 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Western_Ave_north_at_Bloomingdale_Trail_-_Chicago,_IL_-_April_2023.jpg |
+| `data/views/cc_81abb47c/0.png` | Metropolitan Transportation Authority of the State of New York from United States of America | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:MTA_and_NYCDOT_Announce_Expansion_of_Bus_Lane_Camera_Enforcement_(50195325878).jpg |
+| `data/views/cc_8d57198f/0.png` | Mircea | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:NYC_lights_trails.jpg |
+| `data/views/cc_641a0022/0.png` | Payton Chung from DCA, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:15th_St_buffered_contraflow_bike_lane_(5081595832).jpg |
+| `data/views/cc_401cd438/0.png` | Famartin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:2016-10-02_10_17_45_View_north_along_U.S._Route_29_(11th_Street_NW)_at_P_Street_NW_in_Washington,_D.C..jpg |
+| `data/views/cc_e52494c8/0.png` | Andre Carrotflower | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Linwood_bike_lanes.JPG |
+| `data/views/cc_845cc6a1/0.png` | Tony Webster from Minneapolis, Minnesota, United States | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Saint_Paul_Bicycle_Lane_-_Ramsey_Street,_Cathedral_Hill_(45468433102).jpg |
+| `data/views/cc_c42ad6bd/0.png` | Kenneth C. Zirkel | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bike_lane_on_Pleasant_Valley_Parkway,_Providence_RI.jpg |
+| `data/views/cc_98c282ae/0.png` | formulanone | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:FL222_West_at_US441_Truck_Route_to_FL121_North_Sign_-_53130349919.jpg |
+| `data/views/cc_bb4e2fcf/0.png` | Mack Male from Edmonton, AB, Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:102_Avenue_Downtown_(52108584548).jpg |
+| `data/views/cc_70e44b76/0.png` | Mack Male from Edmonton, AB, Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:102_Avenue_Downtown_(52107527917).jpg |
+| `data/views/cc_4a7fd750/0.png` | Municipal Affairs and Housing | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:St._Catharines_Downtown_Centre-ville_de_St._Catharines_(23904737637).jpg |
+| `data/views/cc_d36e23f6/0.png` | Alain Rouiller | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Montr%C3%A9al_Mont-Royal_334_(8213031369).jpg |
+| `data/views/cc_4fd6748e/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bike_and_bus_lane_in_Union_Square,_August_2018.JPG |
+| `data/views/cc_e7678ebb/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bike_and_bus_lanes_on_Washington_Street,_October_2020.jpg |
 
-## For the test only
+## For the locked test
 
 | Picture | By | License | Source |
 |---|---|---|---|
 | `data/views/cc_979d15b0/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Washington_Street_with_bus_lanes,_August_2016.JPG |
 | `data/views/cc_5e424cec/0.png` | 4300streetcar | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:MBTA_Silver_Line_SL4_bus_at_Lenox_St.jpg |
 | `data/views/cc_b7968c72/0.png` | Tdorante10 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:59th_St_5th_Av_td_(2018-08-27)_26_-_Fifth_Avenue_Bus_Lane.jpg |
-| `data/views/cc_054079b9/0.png` | This photo was taken by participant/team team_klzwick as part of the Commons:Wikis Take Manhattan project on October 4,  | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:0128_klzwick_DSCN0818.JPG |
+| `data/views/cc_054079b9/0.png` | This photo was taken by participant/team team_klzwick as part of the Commons:Wikis Take Manhattan project on October 4, | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:0128_klzwick_DSCN0818.JPG |
 | `data/views/cc_e4848a79/0.png` | Barbara Ross/Time's Up! Environmental Organization | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:NYPD_vehicles_parked_in_a_bike_lane.jpg |
 | `data/views/cc_a0f1b847/0.png` | Aleksandr Zykov from Russia | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Atlanta_(8216218404).jpg |
 | `data/views/cc_e2604ba6/0.png` | David Wilson from Oak Park, Illinois, USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:20130818_23_Bicycle_Lane,_Evanston,_Illinois.jpg |

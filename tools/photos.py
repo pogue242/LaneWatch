@@ -40,7 +40,8 @@ def main(src, pick):
         im = im[:, :, ::-1].copy(); n = clean(im, det); o = R / f"data/views/{cam}/0.png"; o.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(o), im[:, :, ::-1])
         T[cam] = dict(doubt=.5, credit=x["artist"] or "unknown author", title=x["title"].removeprefix("File:"), source=x["page"], license=x["license"], license_url=x["license_url"], changes="made smaller, people and plates blurred")
         f.write_text(json.dumps(T, indent=1, ensure_ascii=False), encoding="utf8"); print(i, cam, im.shape[1], "x", im.shape[0], n, "places blurred", flush=True); time.sleep(1)
-    print(len(T), "pictures")
+    from photo_credits import write
+    write(); print(len(T), "pictures")
 
 
 if __name__ == "__main__": main(sys.argv[2], sys.argv[3:])
