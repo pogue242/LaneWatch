@@ -27,11 +27,11 @@ def picture(i):
 
 
 def queue():
-    """Everything there is to label: what no person has checked comes first, and of that what the network doubts most."""
+    """Everything there is to label: what no person has checked comes first, and of that the short set to start with, then what the network doubts most."""
     r = []
     for i, t in tasks().items():
-        q = _read(V3 / f"lanes/{i}_0.json"); r.append(dict(id=i, state=q.get("by", "agent") if q else "draft", doubt=t.get("doubt", .5), usable=q.get("usable", True) if q else True))
-    return sorted(r, key=lambda x: (x["state"] == "person", -x["doubt"], x["id"]))
+        q = _read(V3 / f"lanes/{i}_0.json"); r.append(dict(id=i, state=q.get("by", "agent") if q else "draft", doubt=t.get("doubt", .5), usable=q.get("usable", True) if q else True, first=bool(t.get("first"))))
+    return sorted(r, key=lambda x: (x["state"] == "person", not x["first"], -x["doubt"], x["id"]))
 
 
 def one(i):

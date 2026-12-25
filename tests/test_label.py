@@ -5,7 +5,7 @@ R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); T = Path
 from lanewatch import label
 import cv2, numpy as np
 
-I = "cc_test"; (T / "tasks.json").write_text(json.dumps({I: dict(doubt=.5), "cc_sure": dict(doubt=.1), "cc_unsure": dict(doubt=.9)}))
+I = "cc_test"; (T / "tasks.json").write_text(json.dumps({I: dict(doubt=.5), "cc_sure": dict(doubt=.1), "cc_unsure": dict(doubt=.9), "cc_start": dict(doubt=.2, first=True)}))
 pic = R / f"data/views/{I}/0.png"; pic.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(pic), np.zeros((60, 100, 3), np.uint8))
 L = [dict(type="bike", dir="away", left=[[10, 59], [20, 10]], right=[[30, 59], [25, 10]], type_from="paint", paint=["bike symbol"]), dict(type="crosswalk", dir="away", left=[[0, 5], [50, 5]], right=[[0, 9], [50, 9]])]
 
@@ -17,7 +17,7 @@ def refused(f, *a, **k):
 
 
 try:
-    assert [q["id"] for q in label.queue()] == ["cc_unsure", I, "cc_sure"]                       # most doubt first
+    assert [q["id"] for q in label.queue()] == ["cc_start", "cc_unsure", I, "cc_sure"]           # the short set to start with, then most doubt first
     label.save(I, dict(lanes=L, skip=[[[0, 0], [9, 0], [9, 9]]], notes="n"), by="agent"); q = label.one(I)
     assert q["state"] == "agent" and q["width"] == 100 and len(q["lanes"]) == 2 and q["lanes"][0]["paint"] == ["bike symbol"] and q["lanes"][1]["dir"] == "none"
     label.save(I, dict(lanes=L[:1])); q = label.one(I)                                         # the page doesn't send skipped areas: they stay

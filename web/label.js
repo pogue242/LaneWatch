@@ -18,7 +18,8 @@ async function show(id) {
   id = id && Q.some(q => q.id === id) ? id : (left()[0] || Q[0]).id; if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   c = await api('label/' + id); E = {lanes:structuredClone(c.lanes), sel:null, undo:[], hide:false};
   const n = Q.length - left().length;
-  main.innerHTML = `<div class="top"><div><h1>Check lanes</h1><p class="soft" id="how">${n} of ${Q.length} pictures checked by a person. The least certain come first.</p></div>
+  const first = Q.filter(q => q.first), done = first.filter(q => q.state === 'person').length;
+  main.innerHTML = `<div class="top"><div><h1>Check lanes</h1><p class="soft" id="how">${first.length && done < first.length ? `Start with these ${first.length} pictures: they help most. ${done} of ${first.length} checked.` : `${n} of ${Q.length} pictures checked by a person. The least certain come first.`}</p></div>
     <div class="row"><button id="prev">Previous</button><button id="next">Skip</button></div></div>
   <div class="view"><div><div class="stage" style="aspect-ratio:${c.width}/${c.height}"><img alt="Street to label" src="/media/label/${encodeURIComponent(id)}"><svg viewBox="0 0 ${c.width} ${c.height}" style="touch-action:none"><g id="gl"></g><g id="gk"></g></svg></div>
     <div class="controls"><button id="hide" aria-pressed="false">Hide lanes</button><span class="soft small">${esc(STATE[c.state])}</span></div>
