@@ -11,29 +11,7 @@ import av, cv2, numpy as np
 R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); sys.path.insert(0, str(R / "tools"))
 from long_sheet import CAM, labels, picture
 from lanewatch import detect
-from lanewatch.detect import Detector, iou
-COCO = {"car": "car", "truck": "truck", "bus": "bus", "motorcycle": "motorcycle", "motorbike": "motorcycle", "bicycle": "bicycle", "person": "person"}
-
-
-class Any(Detector):
-    """Another kind of model behind the same door."""
-    def __init__(s, name):
-        import torch
-        from transformers import AutoConfig, AutoModelForObjectDetection
-        s.t = torch; s.dev = "cuda" if torch.cuda.is_available() else "cpu"; s.m = AutoModelForObjectDetection.from_pretrained(name, cache_dir=str(R / "models/hf")).to(s.dev).eval(); s.half = False
-        from huggingface_hub import hf_hub_download
-        p = json.load(open(hf_hub_download(name, "preprocessor_config.json", cache_dir=str(R / "models/hf")))); z = p["size"]; s.size = z.get("height") or z.get("shortest_edge"); lab = {int(k): v for k, v in s.m.config.id2label.items()}
-        if len(lab) == 366 and lab[0] == "Person": lab = {k + 1: v for k, v in lab.items()}          # these files name every class one place too early: class 0 is unused, and cars came out as lamps
-        s.norm = (np.float32(p["image_mean"]), np.float32(p["image_std"])) if p.get("do_normalize") else None
-        n = lambda v: detect.KIND.get(v) or COCO.get(v.lower()); s.cols = [[int(k) for k, v in lab.items() if n(v) == t] for t in detect.TYPES]; assert all(s.cols[:4]) or not s.cols[1], lab
-
-    def raw(s, frames):
-        t = s.t; x = np.stack([cv2.resize(f, (s.size, s.size), interpolation=cv2.INTER_LINEAR) for f in frames]).astype("f4") / 255
-        if s.norm: x = (x - s.norm[0]) / s.norm[1]
-        with t.inference_mode(): r = s.m(pixel_values=t.from_numpy(x).to(s.dev).permute(0, 3, 1, 2))
-        s.last = r.logits.float().sigmoid().cpu().numpy(), r.pred_boxes.float().cpu().numpy(); return s.last
-
-
+from lanewatch.detect import Detector, Other as Any, iou
 def frames(p, T):
     with av.open(str(p)) as c: return [picture(c, c.streams.video[0], t) for t in T]
 

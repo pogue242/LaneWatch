@@ -180,6 +180,10 @@ def test_rules():
     for b in (dict(source=""), dict(source="C:/none.mp4", name="a"), dict(source="--help", name="a"), dict(source="ftp://a/b.jpg", kind="stills", name="a"), dict(source="http://a/b.jpg", name=""), dict(source="http://a/b.jpg", name="a", end_min=-1)):
         try: begin(**b); assert 0, b
         except ValueError: pass
+    W = lambda *k: [dict(kind=x, state="running") for x in k] + [dict(kind="file", state="done")]; study.room(W("stills", "stills", "stills"), "stills"); study.room(W("file", "stills"), "stills"); study.room(W("stream"), "file")
+    for L, k in ((W("file", "stream"), "stills"), (W(*["stills"] * 4), "stills"), (W("file", "stills"), "file")):
+        try: study.room(L, k); assert 0, k
+        except ValueError: pass
     f = study.ROOT / "a.mp4"; film(f, 12, lambda t: None); a = [t for t, _ in video.frames(f, 10)]; s = study.File(f, 1000.0, 6.0); b = []
     while x := s.get(): b.append(x[0] - 1000)
     assert abs(b[0] - 6) < .11 and abs(b[-1] - a[-1]) < .11 and len(b) == len([t for t in a if t >= 5.95]), (b[:3], b[-1], a[-3:], len(b), len(a))

@@ -19,13 +19,17 @@ DIR = ROOT / "data/state/study"; STREETS = ROOT / "data/streets.json"; LIMIT = R
 FIRST, PIECE = 60, 300              # seconds: a short first piece, so that lanes and first results show up soon
 SILENT = 60                         # no picture for this long ends a piece
 FREE = 10 * 2**30                   # this much of the disk always stays free
-MOST = 2                            # analyses at the same time: each one holds a detector on the graphics card
+MOST = 2                            # analyses at the same time: each one holds a detector on the graphics card. A camera that sends single pictures is half the work
 STILLS = ROOT / "data/streams/stills.json"          # public cameras that send single pictures
 WORKING = ("starting", "running", "stopping")
 
 
 # ---------- streets of the user's own
 def streets(): return json.loads(STREETS.read_text(encoding="utf8")) if STREETS.exists() else []
+
+
+def room(L, kind):
+    if sum(.5 if x["kind"] == "stills" else 1 for x in L if x["state"] in WORKING) + (.5 if kind == "stills" else 1) > MOST: raise ValueError(f"Too much is running already. This computer manages {MOST} videos or {2 * MOST} picture cameras at a time. Stop one first.")
 
 
 def stills(): return json.loads(STILLS.read_text(encoding="utf8")) if STILLS.exists() else []
@@ -91,7 +95,7 @@ def create(b):
     cut_min, cut_mb, end = positive(b.get("cut_min"), "Minutes of video", 1e5), positive(b.get("cut_mb"), "Megabytes of video", 1e6), positive(b.get("end_min"), "Minutes", 1e6)
     if every and every < 2: raise ValueError("Ask a camera for pictures no more often than every 2 seconds.")
     busy = [s for s in listing(d) if s["state"] in WORKING]
-    if len(busy) >= MOST: raise ValueError(f"{MOST} analyses are running already. Stop one first.")
+    room(busy, kind)
     tz = extra.get("tz") or ZoneInfo(b.get("tz") or "America/New_York").key; start = None; clock = kind != "file" or bool(b.get("start"))
     if cam:
         e = street(cam)
@@ -161,7 +165,7 @@ def change(n, what, b=None):
     elif what == "resume":
         if s["state"] not in ("interrupted", "done", "failed"): raise ValueError("This analysis is still running.")
         if s["kind"] == "file" and s["state"] == "done" and not s["note"]: raise ValueError("The whole file has been analyzed.")
-        if sum(x["state"] in WORKING for x in listing(d)) >= MOST: raise ValueError(f"{MOST} analyses are running already. Stop one first.")
+        room(listing(d), s["kind"])
         if any(x["camera"] == s["camera"] and x["state"] in WORKING for x in listing(d)): raise ValueError("This street is being analyzed right now.")
         with d: d.execute("update studies set state='starting', ended=null, note='' where id=?", (n,))
         DIR.mkdir(parents=True, exist_ok=True); put(DIR / f"{n}.json", dict(resumed=time.time())); spawn("run", n)

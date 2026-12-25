@@ -133,7 +133,7 @@ async function study(cam, my) {
   async function look(force) {
     clearTimeout(timer); try {
       D = await api('studies'); st = D.streets.find(x => x.id === cam); if (my !== turn) return; running(); const was = R.updating, q = JSON.stringify([mine().map(s => [s.id, s.state, s.pieces, s.video_bytes]), st.redesign, st.redo]);
-      if (force || was || q !== sig) { const n = await api('results/' + enc); if (my !== turn) return; const same = JSON.stringify(n) === JSON.stringify(R); R = n; sig = q; if (!same || force) { results(); runs() } if (R.redesign && (!cmp || !same)) cmp = await api('redesign/' + enc); if (my !== turn) return; if (!$('#rf')) redesign() }
+      if (force || was || q !== sig) { const n = await api('results/' + enc); if (my !== turn) return; const same = JSON.stringify(n) === JSON.stringify(R); R = n; sig = q; if (!same || force) results(); runs(); if (R.redesign && (!cmp || !same)) cmp = await api('redesign/' + enc); if (my !== turn) return; if (!$('#rf')) redesign() }
     } catch (e) { if (force) toast(e.message) }
     clearTimeout(timer); if (my === turn) timer = setTimeout(() => document.hidden ? (timer = setTimeout(look, 3000)) : look(), mine().some(live_) || R.updating || st.redo ? 2500 : 15000);
   }

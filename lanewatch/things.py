@@ -54,7 +54,7 @@ def judge(things, st, cars=()):
         where = dict(travel="the travel lane", bus="the bus lane", bike="the bike lane")[kind[main]]; f = dict(thing=True, seen=q["seen"], whole=q["whole"], moved_before=False, moved_after=False, roof=False, room=None)
         if any(l["id"] == main and l.get("by") == "traffic" for l in st.lanes): v, why, conf = "unsure", f"{N} stands where vehicles keep standing, and what this strip is for isn't known", .4
         elif c[main] < .6: v, why, conf = "unsure", f"{N} at the edge of {where}. It may belong to the street", .4
-        elif q["score"] < .5 or q["seen"] < .5: v, why, conf = "unsure", f"looks like {N} in {where}, but it is hard to see", .4
+        elif q["score"] < .5 or q["seen"] < .5 or min(w, h) < 10 or q["kind"] == "cone" and w > 1.15 * h: v, why, conf = "unsure", f"looks like {N} in {where}, but it is hard to see", .4
         else: v, why, conf = "blocking", f"{N} stands in {where}", round(min(.85, .45 + .5 * q["score"]), 2)
         out.append(dict(a=q["a"], b=q["b"], lane=main, lanes=L_ or [main], type=q["kind"], box=q["box"], verdict=v, why=why, conf=conf, score=q["score"], facts=f, cover=c))
     return out

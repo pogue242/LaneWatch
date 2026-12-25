@@ -1,11 +1,12 @@
 """Do the rules still hold when a camera sends only a picture every few seconds? The labeled New York hours, thinned to one picture every 2 and every 16 seconds.
   python tools/thin_test.py detect        looks at the hours again, about 25 minutes
+  TAG=_rf DETECTOR=Roboflow/rf-detr-large+ python tools/thin_test.py detect        another detector, kept apart
   python tools/thin_test.py score         the same check as tools/score_long.py for full video and both thinned ones
 The labels have been used before for choosing rules, so this tells what thinning costs, not how good the system is on a new street."""
 import json, os, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); O = R / "data/state/thin"; CAM = dict(J="own_astoria_july", W="own_astoria_january"); STEPS = (2, 16)
+R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); O = R / ("data/state/thin" + os.environ.get("TAG", "")); CAM = dict(J="own_astoria_july", W="own_astoria_january"); STEPS = (2, 16)
 
 
 def hours():
@@ -37,7 +38,7 @@ def detect():
 
 
 def score(step):
-    env = dict(os.environ, LANE_DB=str(O / f"{step}.db"), **({"TRACKS_FROM": f"data/state/thin/{step}"} if step else {})); (O / f"{step}.db").unlink(missing_ok=True); out = ""
+    env = dict(os.environ, LANE_DB=str(O / f"{step}.db"), **({"TRACKS_FROM": f"{O.relative_to(R).as_posix()}/{step}"} if step else {})); (O / f"{step}.db").unlink(missing_ok=True); out = ""
     for a in (["-W", "ignore", "-m", "lanewatch.store", ",".join(CAM.values())], ["-W", "ignore", "tools/score_long.py"]): p = subprocess.run([sys.executable, *a], cwd=R, env=env, capture_output=True, text=True); out += p.stdout + ("" if not p.returncode else p.stderr[-800:])
     return f"\n===== {'one picture every ' + str(step) + ' s' if step else 'full video'}\n{out}"
 
@@ -45,4 +46,4 @@ def score(step):
 if __name__ == "__main__":
     if sys.argv[1] == "detect": detect()
     else:
-        with ThreadPoolExecutor(3) as ex: [print(x, flush=True) for x in ex.map(score, (0, *STEPS))]
+        with ThreadPoolExecutor(3) as ex: [print(x, flush=True) for x in ex.map(score, STEPS if os.environ.get("TAG") else (0, *STEPS))]

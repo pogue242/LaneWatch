@@ -40,6 +40,7 @@ def test():
     assert says(at(270, 50, kind=BIN)) == [(3, "blocking", "bin")]
     assert [v for _, v, _ in says(at(253, 15))] == ["unsure"], "on the line between two lanes, like a post that belongs to the street"
     assert [v for _, v, _ in says(at(210, score=.32))] == ["unsure"], "hard to see"
+    lying = dict(kind=CONE if isinstance(CONE, str) else "cone", a=0, b=300, box=[270, 290, 282, 299], score=.8, seen=1, whole=True); st = E.Street(LANES, (396, 704), None); assert [x["verdict"] for x in T.judge([lying], st)] == ["unsure"], "a few pixels, wider than high: something orange, but not surely a cone in the way"
     # a part of a parked vehicle, and a lid that everybody drives over
     assert says(at(290), [car(1, [0, 300, 600], [[270, 200, 335, 285]] * 3, [(0, 600, [270, 200, 335, 285])])]) == []
     over = [car(i, [100 + 20 * i + j / 5 for j in range(30)], [[262, 330 - 10 * j, 336, 390 - 10 * j] for j in range(30)]) for i in range(6)]

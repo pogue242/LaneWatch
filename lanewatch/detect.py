@@ -58,10 +58,48 @@ class Detector:
         return out
 
 
+COCO = {"car": "car", "truck": "truck", "bus": "bus", "motorcycle": "motorcycle", "motorbike": "motorcycle", "bicycle": "bicycle", "person": "person"}
+
+
+class Other(Detector):
+    """Another kind of model behind the same door."""
+    def __init__(s, name):
+        import torch
+        from transformers import AutoConfig, AutoModelForObjectDetection
+        s.t = torch; s.dev = "cuda" if torch.cuda.is_available() else "cpu"; s.m = AutoModelForObjectDetection.from_pretrained(name, cache_dir=str(ROOT / "models/hf")).to(s.dev).eval(); s.half = False
+        from huggingface_hub import hf_hub_download
+        import json; p = json.load(open(hf_hub_download(name, "preprocessor_config.json", cache_dir=str(ROOT / "models/hf")))); z = p["size"]; s.size = z.get("height") or z.get("shortest_edge"); lab = {int(k): v for k, v in s.m.config.id2label.items()}
+        if len(lab) == 366 and lab[0] == "Person": lab = {k + 1: v for k, v in lab.items()}          # these files name every class one place too early: class 0 is unused, and cars came out as lamps
+        s.norm = (np.float32(p["image_mean"]), np.float32(p["image_std"])) if p.get("do_normalize") else None
+        n = lambda v: KIND.get(v) or COCO.get(v.lower()); s.cols = [[int(k) for k, v in lab.items() if n(v) == t] for t in TYPES]; assert all(s.cols[:4]) or not s.cols[1], lab
+
+    def raw(s, frames):
+        t = s.t; x = np.stack([cv2.resize(f, (s.size, s.size), interpolation=cv2.INTER_LINEAR) for f in frames]).astype("f4") / 255
+        if s.norm: x = (x - s.norm[0]) / s.norm[1]
+        with t.inference_mode(): r = s.m(pixel_values=t.from_numpy(x).to(s.dev).permute(0, 3, 1, 2))
+        s.last = r.logits.float().sigmoid().cpu().numpy(), r.pred_boxes.float().cpu().numpy(); return s.last
+
+
+class Pair(Detector):
+    """Two models together: the first finds the vehicles. The second adds what the first has no name for: vans, and cones, dumpsters and carts in the road."""
+    def __init__(s, first, second="ustc-community/dfine-large-obj365"): s.a, s.b = Other(first), Detector(second); s.name = first.split("/")[-1] + "+" + s.b.name; s.t = s.a.t; s.dev = s.a.dev
+    def things(s, *a, **kw): return s.b.things(*a, **kw)
+    def __call__(s, frames, thr=0.2):
+        out = []
+        for x, y in zip(s.a(frames, thr=thr), s.b(frames, thr=.3)):
+            if len(x) and len(y):
+                o = iou(x, y); j = o.argmax(1)
+                for r, k, v in zip(x, j, o.max(1)):
+                    if v > .6 and r[5] < 3 and y[k, 5] < 4: r[5:] = y[k, 5:]; r[6:] *= r[4] / max(y[k, 4], 1e-6)          # the same vehicle: the kind comes from the one that knows more kinds
+            out.append(x)
+        return out
+
+
 def for_video():
     """The detector for continuous video. DETECTOR names another one. Without a graphics card the large one is slower than the video plays, so the small one steps in."""
     import torch
-    return Detector(os.environ.get("DETECTOR") or f"ustc-community/dfine-{'large' if torch.cuda.is_available() else 'small'}-obj365")
+    if "+" in (n := os.environ.get("DETECTOR") or ""): return Pair(n.rstrip("+"))
+    return Detector(n or f"ustc-community/dfine-{'large' if torch.cuda.is_available() else 'small'}-obj365")
 
 
 def iou(a, b):
