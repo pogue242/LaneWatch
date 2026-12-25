@@ -89,7 +89,21 @@ All labels were made by AI agents that looked at the footage without seeing the 
 
 Labeled first, scored once.
 
-@@VIDEO@@
+**17 hours of video from three places** (13 recordings, 7 blockages of 20 seconds or more, December 25). It failed this test: it found none of the blockages, and every blockage it reported was wrong. Always answering "no" would have done better.
+
+| | Los Angeles | Indiana (MEVA) | Montréal | All |
+|---|---|---|---|---|
+| Hours | 3.4 | 1.5 | 12.3 | 17.2 |
+| Blockages found | there were none | 0 of 6 | 0 of 1 | 0 of 7 (likely between 0 and 35%) |
+| False alarms | 84 | 0 | 0 | 84 |
+| Lanes with the right place and type | 42 of 58 | 0 of 5 | 2 of 7 | 44 of 70 |
+
+- **Los Angeles:** nearly all false alarms are cars waiting at a red light while the lane next to them drives on.
+- **Indiana:** it found none of the lanes, so it logged nothing at all. That is also why it has no false alarms there. The blockages at this site are staged with actors.
+- **Montréal:** it noticed the pickup with the snow plow across the bike lane, but said "can't tell".
+- It said "can't tell" for 393 of the 609 stays of 20 seconds or more that it logged.
+
+The full list is in `results/new_videos.txt`.
 
 **13 US street photos** (lanes only, December 25)
 
