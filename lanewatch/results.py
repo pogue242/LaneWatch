@@ -99,7 +99,7 @@ class Log:
                     list=[dict(id=e["id"], first=e["first"], at=s.when(e["first"]), seen=round(e["seen"]), type=e["type"], lanes=[s.name[i] for i in e["lanes"]], result=e["result"], why=e["why"], key=e["key"], box=json.loads(e["box"]), going=bool(s.pieces and e["last"] > s.pieces[-1]["t"] + s.pieces[-1]["seconds"] - 3)) for e in E if e["result"] in ("blocking", "unsure")])
 
 
-def safe(x): return "'" + x if isinstance(x, str) and x[:1] in "=+-@\t\r" else x          # a name must not turn into a formula in a spreadsheet
+def safe(x): return "'" + x if isinstance(x, str) and x and x[0] in "=+-@\t\r" else x          # a name must not turn into a formula in a spreadsheet
 
 
 def table(logs, what):

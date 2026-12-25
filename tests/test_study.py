@@ -78,7 +78,7 @@ def test_file():
     g = results.Log(cam); B = [e for e in g.events if e["result"] == "blocking"]; assert len(B) == 1 and B[0]["lanes"] == [2] and abs(B[0]["seen"] - 45) < 4, [(e["result"], e["lanes"], e["seen"], e["why"]) for e in g.events]          # one stand over three pieces is one blockage
     r = g.summary(); bike = next(l for l in r["lanes"] if l["type"] == "bike"); assert abs(bike["blocked"]["share"] - 45 / 75) < .07 and r["dark"] < 2 and next(l for l in r["lanes"] if l["type"] == "travel")["blocked"]["n"] == 0
     assert [h["hour"] for h in r["hours"]] == [8, 9] and abs(r["hours"][0]["watched"] - 30) < 2, r["hours"]
-    for w in ("blockages", "lanes", "hours"): T = list(csv.reader(io.StringIO(results.table([g], w).lstrip("\ufeff")))); assert len(T) > 1 and len({len(x) for x in T}) == 1 and T[1][0] == "'=Test St", T
+    for w in ("blockages", "lanes", "hours"): T = list(csv.reader(io.StringIO(results.table([g], w).lstrip("\ufeff")))); assert len(T) > 1 and len({len(x) for x in T}) == 1 and not any(v == "'" for x in T for v in x) and T[1][0] == "'=Test St", T
     h = results.report(cam); assert "=Test St" in h and "data:image/jpeg" in h and "1 blockage," in h
     before = [(e["result"], e["first"], e["seen"]) for e in g.events]; subprocess.run([sys.executable, "-W", "ignore", "-m", "lanewatch.store", cam], cwd=study.ROOT, check=True); assert before == [(e["result"], e["first"], e["seen"]) for e in results.Log(cam).events], "judging again without the video must give the same"
     # the same time twice is refused; video that is cut off after a while; then deleted
@@ -117,8 +117,9 @@ def test_stills():
     cam = study.listing(d, n)[0]["camera"]; lanes(cam); study.SILENT = 5; real = study.Turned.__init__
     def quick(s, step): real(s, step); s.n = 3; s.now = study.collections.deque(maxlen=3)
     study.Turned.__init__ = quick; s = go(n); w.shutdown(); g = results.Log(cam); r = g.summary(); assert s["state"] == "done" and s["pieces"] >= 3, s
-    assert s["now"]["repeats"] > 20 and .8 < s["now"]["step"] < 1.3, s["now"]                  # repeated pictures are dropped, and the real rate is measured
+    assert s["now"]["repeats"] > 5 and .8 < s["now"]["step"] < 1.3, s["now"]                  # repeated pictures are dropped, and the real rate is measured
     assert r["dark"] > 5, r["dark"]                                                             # the outage is time without pictures, not free road
+    q = [t for t in asked if 15 < t < 25]; assert len(q) <= 16, "a camera that is slower than asked must be asked less often"
     assert len([t for t in asked if 26 < t < 33]) <= 6, "it must ask less often while the camera fails"
     assert r["turned"] > 5 and all(e["last"] < t0 + 62 for e in g.events), r                    # the other view isn't judged
     B = [e for e in g.events if e["result"] == "blocking"]; assert B and all(e["lanes"] == [2] for e in B) and sum(e["seen"] for e in B) < 48, [(e["result"], e["seen"]) for e in g.events]

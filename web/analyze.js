@@ -1,7 +1,7 @@
 'use strict';
 // ---------- analyze a street: start, watch, stop, results, saved video, redesign
 const DUR = s => s == null ? '' : s < 90 ? Math.round(s) + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1) + ' h';
-const SIZE = b => b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1) + ' GB' : Math.round(b / 2 ** 20) + ' MB';
+const SIZE = b => b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1) + ' GB' : b < 2 ** 20 ? (b ? 'under 1' : '0') + ' MB' : Math.round(b / 2 ** 20) + ' MB';
 const PC = p => p == null ? '' : p === 0 ? '0%' : p < .001 ? 'under 0.1%' : (p * 100).toFixed(1) + '%';
 const THINGS = {cone:'traffic cone', barrel:'barrel', bin:'dumpster or bin', cart:'cart', box:'box'};
 const DONE = {done:'Finished', failed:'Failed', interrupted:'Interrupted', starting:'Starting', running:'Running', stopping:'Stopping'};
@@ -19,7 +19,7 @@ function phase(s) {
   if (n.phase === 'loading' || !n.phase) return 'Loading the detector. This takes about half a minute.';
   if (n.phase === 'judging') return 'Judging what was found';
   if (s.kind === 'file') return n.total ? `${DUR(n.pos || 0)} of ${DUR(n.total)} done` : 'Reading the file';
-  return 'Watching' + (n.picture ? `, last picture ${Math.max(0, Math.round(Date.now() / 1000 - n.picture))} s ago` : '') + (s.kind === 'stills' && n.step ? `. A new picture comes about every ${n.step} s` : '');
+  return 'Watching' + (n.picture ? `, last picture at ${new Date(n.picture * 1000).toLocaleTimeString('en-US')} your time, ${Math.max(0, Math.round(Date.now() / 1000 - n.picture))} s ago` : '') + (s.kind === 'stills' && n.step ? `. A new picture comes about every ${Math.round(n.step)} s` : '');
 }
 
 async function analyze(cam, my) {
@@ -88,7 +88,7 @@ async function study(cam, my) {
     const top = Math.max(1, ...x.hours.map(h => h.watched ? 100 * h.blocked / h.watched : 0)), kinds = Object.entries(x.types).map(([k, n]) => `${n} ${THINGS[k] || k}`).join(', ');
     el.innerHTML = `<div class="two sum"><div><div class="stage" style="aspect-ratio:${x.size[0]}/${x.size[1]}"><img alt="The street with its lanes" src="/media/empty/${enc}${x.side ? '.' + x.side : ''}?${x.pieces}"><svg viewBox="0 0 ${x.size.join(' ')}" preserveAspectRatio="none">${L.map(l => `<polygon class="lane" points="${[...l.left, ...l.right.slice().reverse()].map(p => p.join()).join(' ')}" fill="${COLOR[l.type]}" stroke="${COLOR[l.type]}"><title>${esc(l.name)}</title></polygon>`).join('')}</svg></div>
       <div class="row lanesrc">${L.length ? '' : '<b>No lanes found.</b> '}<span class="soft small">${{auto:'The system found these lanes. Check them before you use the numbers.', copied:'These lanes are a copy of the ones from before. Check them against the new picture.', found:'The system found these lanes. Check them before you use the numbers.', none:'Draw the lanes, or let the system look for them.'}[x.source] || 'Lanes checked.'}</span><a class="btn" href="#/c/${enc}${x.side ? '.' + x.side : ''}/lanes">${L.length ? 'Check lanes' : 'Draw lanes'}</a>${x.side === 'after' && ['copied', 'none', 'found'].includes(x.source) ? '<button id="find">Find them again</button>' : ''}${x.side === 'after' && x.turned ? '<button id="newview">Use the new camera view</button>' : ''}</div></div>
-      <div><p class="say">${x.blockages} blockage${x.blockages === 1 ? '' : 's'}${x.watched >= 3600 ? `, ${(x.blockages / x.watched * 3600).toFixed(1)} per hour` : ''}</p><p class="soft">${kinds ? esc(kinds) + '. ' : ''}${x.unsure ? `In ${x.unsure} more cases the pictures don't show whether a lane was blocked. They aren't counted.` : ''}${R.updating ? ' The log is being updated.' : ''}</p>
+      <div><p class="say">${x.blockages} blockage${x.blockages === 1 ? '' : 's'}${x.watched >= 3600 ? `, ${(x.blockages / x.watched * 3600).toFixed(1)} per hour` : ''}</p><p class="soft">${kinds ? esc(kinds) + '. ' : ''}${x.unsure ? `In ${x.unsure} more case${x.unsure === 1 ? '' : 's'} the pictures don't show whether a lane was blocked. ${x.unsure === 1 ? "It isn't" : "They aren't"} counted.` : ''}${R.updating ? ' The log is being updated.' : ''}</p>
       <div class="scroll"><table class="oth num"><tr><th>Lane</th><th>Blockages</th><th>Time blocked</th><th>Typical</th><th>Longest</th><th>Can't tell</th></tr>${few.map(l => `<tr><td>${esc(l.name)}</td><td>${l.blocked.n}</td><td>${PC(l.blocked.share)}${l.range && x.watched >= 1800 ? `<br><span class="soft small">${PC(l.range[0])} to ${PC(l.range[1])}</span>` : ''}</td><td>${DUR(l.blocked.median)}</td><td>${DUR(l.blocked.longest)}</td><td>${PC(l.unsure.share)}</td></tr>`).join('')}</table></div>${few.length ? '' : '<p class="soft">No travel, bus or bike lane was visible long enough.</p>'}
       ${x.watched < 1800 ? '<p class="soft small">Short footage. Shares of time say little yet.</p>' : ''}</div></div>
       ${x.hours.length > 1 ? `<h2 class="gapup">When</h2><p class="soft small">Share of the watched time in which some lane was blocked, by ${x.clock ? 'hour of the day' : 'hour of the recording'}</p><div class="hrs">${x.hours.map(h => `<div title="${h.hour}:00, ${DUR(h.watched)} watched, ${h.n} blockages"><span class="small">${h.watched ? Math.round(100 * h.blocked / h.watched) + '%' : ''}</span><i style="height:${h.watched ? Math.max(1, 90 * 100 * h.blocked / h.watched / top) : 0}px"></i><span class="soft small">${h.hour}</span></div>`).join('')}</div>` : ''}

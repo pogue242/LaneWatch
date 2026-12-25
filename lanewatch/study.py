@@ -288,7 +288,7 @@ class Camera:
         import cv2, numpy as np
         tag = mod = seen = None; bad = 0
         while s.on:
-            t0 = time.time(); ask = {"User-Agent": "street-camera-viewer/1.0 (python-urllib)", **({"If-None-Match": tag} if tag else {}), **({"If-Modified-Since": mod} if mod else {})}; pause = s.every
+            t0 = time.time(); ask = {"User-Agent": "street-camera-viewer/1.0 (python-urllib)", **({"If-None-Match": tag} if tag else {}), **({"If-Modified-Since": mod} if mod else {})}; pause = max(s.every, .75 * s.step if s.extra.get("repeats", 0) > 3 else 0)          # a camera that changes its picture less often is asked less often
             try:
                 with urllib.request.urlopen(urllib.request.Request(s.url, headers=ask), timeout=15) as r: body = r.read(20_000_000); tag, mod = r.headers.get("ETag"), r.headers.get("Last-Modified")
                 h = hashlib.md5(body).digest(); bad = 0
