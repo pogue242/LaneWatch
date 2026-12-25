@@ -78,15 +78,15 @@ def inside(a, b):
 
 def main(cams):
     from . import video
-    from .detect import Detector
-    det = None; model = os.environ.get("DETECTOR") or "ustc-community/dfine-large-obj365"
+    from .detect import for_video
+    det = None
     for cam in cams:
         for f in sorted((ROOT / f"data/clips/{cam}/long").glob("*.mp4")):
             o = ROOT / f"data/tracks/{cam}/long/{f.stem}.json"
             if not o.exists(): continue
             r = json.loads(o.read_text())
             if "things" in r: continue
-            det = det or Detector(model); looks, buf = [], []
+            det = det or for_video(); looks, buf = [], []
             def flush(): looks.extend((t, d) for (t, _), d in zip(buf, det.things([x[1] for x in buf]))); buf.clear()
             for t, im in video.frames(f, 1 / EVERY):
                 buf.append((t, im))

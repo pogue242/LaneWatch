@@ -1,5 +1,7 @@
 """Vehicle detector: D-FINE with Objects365 classes, on the graphics card through PyTorch.
-(DirectML gives wrong numbers for this model, so it isn't used.)"""
+(DirectML gives wrong numbers for this model, so it isn't used.)
+The small model looks at the short London clips. Continuous video gets the large one: it holds on to big trucks and dumpsters better (for_video)."""
+import os
 from pathlib import Path
 import cv2, numpy as np
 
@@ -54,6 +56,12 @@ class Detector:
             xy = np.concatenate([b[:, :2] - b[:, 2:] / 2, b[:, :2] + b[:, 2:] / 2], 1)
             out.append(nms(np.concatenate([xy, s[keep, None], k[keep, None], q[keep]], 1)))
         return out
+
+
+def for_video():
+    """The detector for continuous video. DETECTOR names another one. Without a graphics card the large one is slower than the video plays, so the small one steps in."""
+    import torch
+    return Detector(os.environ.get("DETECTOR") or f"ustc-community/dfine-{'large' if torch.cuda.is_available() else 'small'}-obj365")
 
 
 def iou(a, b):

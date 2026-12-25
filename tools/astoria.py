@@ -42,14 +42,14 @@ def january(a, b):
 
 
 def main(which, hours):
-    from lanewatch.detect import Detector
+    from lanewatch.detect import for_video
     cam, name = ("own_astoria_july", "One-way street with a bike lane, New York, July") if which == "J" else ("own_astoria_january", "One-way street with a bike lane, New York, January")
     add.save(cam, name=name, place="US", tz="America/New_York", clock=False, drive="right", about="Continuous video from a public street webcam.", credit="Video: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, shown smaller and with people blurred.")
     P = [(p.stem, lambda p=p: video.frames(p, V.FPS)) for p in sorted((A / "astoria_ia").glob("20220723_*.mp4"))] if which == "J" else [(f"20230114_{h:02d}00", lambda h=h: january(h * 3600, h * 3600 + 3600)) for h in hours]; det = None
     for key, get in P:
         key = "long/" + key.replace("-", "_")
         if (R / f"data/tracks/{cam}/{key}.json").exists(): continue
-        det = det or Detector(); r, bg = V.analyse(get(), det, R / f"data/clips/{cam}/{key}.mp4")
+        det = det or for_video(); r, bg = V.analyse(get(), det, R / f"data/clips/{cam}/{key}.mp4")
         if r: V.keep(cam, key, r, bg)
     del det; add.lanes(cam, "right")
 

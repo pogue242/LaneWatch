@@ -1,4 +1,4 @@
-"""After cloning: put the packed data back in its place and fetch the two public models.
+"""After cloning: put the packed data back in its place and fetch the three public models.
   python tools/setup.py            everything
   python tools/setup.py data       only the data and videos
 Files that are already there are left alone."""
@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; B = R / "bundle"
 MODELS = [("ustc-community/dfine-small-obj365", "2f6da2b7f591abc61a55beda9debd67aca3ef4d3"),
+          ("ustc-community/dfine-large-obj365", "2dc2718932a27647f1fa8a287dbfdf67376fa636"),
           ("facebook/mask2former-swin-large-mapillary-vistas-semantic", "4772b6bf101d91f2534c106dc524d906aeb3c68a")]
 
 

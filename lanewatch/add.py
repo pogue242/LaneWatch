@@ -47,16 +47,16 @@ def stream(url, seconds, fps):
 def main():
     a = argparse.ArgumentParser(); a.add_argument("name"); a.add_argument("source"); a.add_argument("--right", action="store_true"); a.add_argument("--left", action="store_true"); a.add_argument("--start"); a.add_argument("--tz", default="America/New_York"); a.add_argument("--minutes", type=float, default=5); a = a.parse_args()
     from . import long as V, video
-    from .detect import Detector
+    from .detect import for_video
     _, i, _ = entry(a.name); live = "://" in a.source; drive = "left" if a.left else "right"; tz = ZoneInfo(a.tz); save(i, name=a.name, place="Yours", tz=a.tz, clock=bool(live or a.start), drive=drive, about="Continuous video.", state="Reading the video"); det = None
     try:
         if not live:
             p = Path(a.source)
             if not p.is_file(): raise SystemExit("There is no such file.")
-            det = Detector(); t = datetime.fromisoformat(a.start).replace(tzinfo=tz).astimezone(timezone.utc) if a.start else None; key = t.strftime("%Y%m%d/%H%M%S") if t else "long/" + (re.sub(r"[^A-Za-z0-9_\-]", "_", p.stem) or "video"); r, bg = V.analyse(video.frames(p, V.FPS), det, ROOT / f"data/clips/{i}/{key}.mp4")
+            det = for_video(); t = datetime.fromisoformat(a.start).replace(tzinfo=tz).astimezone(timezone.utc) if a.start else None; key = t.strftime("%Y%m%d/%H%M%S") if t else "long/" + (re.sub(r"[^A-Za-z0-9_\-]", "_", p.stem) or "video"); r, bg = V.analyse(video.frames(p, V.FPS), det, ROOT / f"data/clips/{i}/{key}.mp4")
             if r is None: raise SystemExit("No pictures could be read from this file.")
             V.keep(i, key, r, bg); del det; save(i, state="Finding the lanes"); lanes(i, drive); save(i, state=None); return
-        n = 0; det = Detector()
+        n = 0; det = for_video()
         while not (ROOT / f"data/state/{i}.stop").exists():
             key = datetime.now(timezone.utc).strftime("%Y%m%d/%H%M%S")
             try: r, bg = V.analyse(stream(a.source, a.minutes * 60 if n else 60, V.FPS), det, ROOT / f"data/clips/{i}/{key}.mp4")

@@ -83,11 +83,11 @@ def keep(cam, key, r, bg):
 
 
 def main(cam, files, det=None):
-    from .detect import Detector
+    from .detect import for_video
     for f in files:
         f = Path(f); key = "long/" + "".join(c if c.isalnum() or c in "-_" else "_" for c in f.stem)
         if (ROOT / "data/tracks" / cam / (key + ".json")).exists(): continue
-        det = det or Detector(); r, bg = analyse(video.frames(f, FPS), det, ROOT / f"data/clips/{cam}/{key}.mp4")
+        det = det or for_video(); r, bg = analyse(video.frames(f, FPS), det, ROOT / f"data/clips/{cam}/{key}.mp4")
         if r: r["source"] = f.name; keep(cam, key, r, bg)
     return det
 

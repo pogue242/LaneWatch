@@ -63,7 +63,7 @@ Don't stop at the footage in this repository. **Find, download and use whatever 
 - Keep downloads in `data/continuous/`, outside Git, because this repository is close to GitHub's recommended size. Add each source to `footage/README.md` with its link, license and what it was used for.
 
 ## Existing models worth using
-In use now: D-FINE small (Objects365) for vehicles, Mask2Former Swin-L (Mapillary Vistas) for road markings and surfaces, and a small lane network trained here (`models/lanenet2_all.pt`).
+In use now: D-FINE small (Objects365) for vehicles, Mask2Former Swin-L (Mapillary Vistas) for road markings and surfaces, and a small lane network trained here (`models/lanenet2_moreall.pt`).
 
 Use any existing model that makes the result better, alone or together. These are worth trying first. Look up the current version, license and memory use of each, and compare on the labels here before you switch:
 - **SAM 2 or SAM 3:** outlines, and following one object through a video. Good for drafting labels and for vehicles that get partly hidden. SAM 3 also takes a text prompt.

@@ -56,8 +56,8 @@ def run():
         for key, a, b in parts(j):
             if (R / f"data/tracks/{cam}/{key}.json").exists(): continue
             if det is None:
-                from lanewatch.detect import Detector
-                det = Detector()
+                from lanewatch.detect import for_video
+                det = for_video()
             r, bg = V.analyse(frames(R / j["video"], a, b, V.FPS), det, R / f"data/clips/{cam}/{key}.mp4")
             if r: r["source"] = Path(j["video"]).name; V.keep(cam, key, r, bg)
     del det
