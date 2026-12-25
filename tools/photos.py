@@ -2,10 +2,10 @@
   python tools/photos.py add LIST.json 3 17 29      take these entries of a list (title, page, url, thumb, license, license_url, artist)
 People and license plates are blurred before a picture is saved. Author, license and address go to labels/v3/tasks.json and from there onto the labeling page.
 Only licenses that allow changed copies are taken: CC BY, CC BY-SA, CC0 and public domain."""
-import hashlib, json, re, sys, time, urllib.request
+import hashlib, json, os, re, sys, time, urllib.request
 from pathlib import Path
 import cv2, numpy as np
-R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); V3 = R / "labels/v3"
+R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R)); V3 = R / os.environ.get("LABEL_DIR", "labels/v3")
 OK = re.compile(r"^(CC0|CC BY(-SA)?[ -]\d|CC BY(-SA)?$|Public domain|No restrictions)")
 
 
