@@ -5,7 +5,7 @@ It keeps its own log in data/state/video_test, so the results on the page aren't
 
 What counts
   a blockage     a stay of 20 s or more that covers at least a quarter of a travel or bike lane and isn't allowed there (label "allowed": "no")
-  found          the system calls it blocking at some moment of the stay, with a box that overlaps the label's by 40% or more
+  found          the system calls it blocking at some moment of the stay, with a box that overlaps the label's by 40% or more. For a group of cones, one of them is enough
   a false alarm  the system says "blocking" for 20 s or more and no label says so. Stays that can't be settled from the video are counted apart
   can't tell     how often the system says so, out of all stays of 20 s or more"""
 import hashlib, json, os, sys
@@ -14,7 +14,7 @@ from pathlib import Path
 R = Path(__file__).resolve().parent.parent; F = R / "labels/v3_video"; O = R / "data/state/video_test"
 os.environ["LANE_DB"] = str(O / "log.db"); sys.path.insert(0, str(R)); sys.path.insert(0, str(R / "tools"))
 UN = "can't be settled"
-CREDIT = dict(SR="Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred.", te="Video: Rue de Terrebonne and King-Edward, December 5, 2024, Internet Archive, CC BY 4.0, shown smaller and with people blurred.")
+CREDIT = dict(me="Video: MEVA data set, Kitware and IARPA, CC BY 4.0, joined, shown smaller and with people blurred.", SR="Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred.", te="Video: Rue de Terrebonne and King-Edward, December 5, 2024, Internet Archive, CC BY 4.0, shown smaller and with people blurred.")
 
 
 def locked():
@@ -28,7 +28,7 @@ def locked():
 
 def camera(j):
     """The recordings of one camera belong together. One of them looks somewhere else (SR1_224_late), so it is a camera of its own."""
-    i = j["id"]; return "own_test_" + (i if i.endswith("224_late") or not i.startswith("SR") else i.rsplit("_", 1)[0]).lower()
+    i = j["id"]; return "own_test_" + (i if i.endswith("224_late") or i[:2] not in ("SR", "me") else i.rsplit("_", 1)[0]).lower()
 
 
 def parts(j):
@@ -69,7 +69,7 @@ def score():
     from lanewatch import store
     from score_events import iou, wil
     from lane_agree import pairs
-    J = locked(); d = store.db(); tot, wrong, said = Counter(), Counter(), Counter(); hours = 0; lanes = [0, 0, 0, 0]; n = got = 0; rows = []; err = []
+    J = locked(); d = store.db(); tot, wrong, said = Counter(), Counter(), Counter(); hours = 0; lanes = [0, 0, 0, 0]; n = got = 0; sort = dict(vehicles=[0, 0], things=[0, 0]); rows = []; err = []
     for f in sorted(F.glob("lanes/*_0.json")):                 # the lanes, for the views that are drawn
         v = f.stem[:-2]; cam = next((camera(j) for j in J if j.get("view", "la" + j["id"].split("_")[1] if j["id"].endswith("_day") else "") == v), None); ln = store.lanes_for(cam)[0] if cam else None
         if ln is None: print(v, "no lanes found"); ln = []
@@ -82,17 +82,17 @@ def score():
             for e in j["events"]:
                 s, z = max(e["start"], a) - a, min(e["end"], b) - a
                 if z - s < 20: continue
-                kind = {"no": "blocks", "yes": "allowed"}.get(e["allowed"], UN) if e.get("free") != "most" else "leaves room"; M = [x for x in S if min(x["b"], z) > max(x["a"], s) and iou(x["box"], e["box"]) >= .4]; V = Counter()
+                kind = {"no": "blocks", "yes": "allowed"}.get(e["allowed"], UN) if e.get("free") != "most" else "leaves room"; M = [x for x in S if min(x["b"], z) > max(x["a"], s) and max(iou(x["box"], b) for b in e.get("boxes", [e["box"]])) >= .4]; V = Counter()
                 for x in M: V[x["verdict"]] += min(x["b"], z) - max(x["a"], s); x["hit"] = kind
                 v = "blocking" if V["blocking"] else V.most_common(1)[0][0] if V else "not seen"; tot[(kind, v)] += 1; rows.append((j["id"], e["start"], e["end"], e["type"], kind, "->", v))
-                if kind == "blocks": n += 1; got += v == "blocking"
+                if kind == "blocks": n += 1; got += v == "blocking"; sort["things" if "boxes" in e else "vehicles"][v == "blocking"] += 1
                 if v == "blocking" and len(M) == 1: err += [abs(M[0]["a"] - s), abs(M[0]["b"] - z)]
             for x in S:
                 if x["b"] - x["a"] < 20: continue
                 said[x["verdict"]] += 1
                 if x["verdict"] == "blocking": wrong[x["hit"] or "nothing labeled"] += 1; x["hit"] == "blocks" or rows.append((j["id"], a + x["a"], a + x["b"], x["type"], "SAID BLOCKING", x["why"], [round(v) for v in x["box"]]))
     m = sum(wrong.values()); print(f"\nlanes: {lanes[2]} of {lanes[0]} found with the right shape, {lanes[3]} of {lanes[0]} also with the right type; {lanes[1] - lanes[2]} of the {lanes[1]} it found aren't there"); print(f"{hours:.1f} hours of video, {len(J)} recordings")
-    print("stays of 20 s or more (by eye, system):"); [print("  ", *k, v) for k, v in sorted(tot.items())]; print("blockages found:", wil(got, n), "| always answering no finds 0"); print("said blocking for 20 s or more:", m, dict(wrong), "| right:", wil(wrong["blocks"], m - wrong[UN])); print(f"false alarms: {(m - wrong['blocks'] - wrong[UN]) / hours:.2f} an hour; always answering no gives 0")
+    print("stays of 20 s or more (by eye, system):"); [print("  ", *k, v) for k, v in sorted(tot.items())]; print("blockages found:", wil(got, n), "| always answering no finds 0 |", {k: f"{v[1]} of {sum(v)}" for k, v in sort.items()}); print("said blocking for 20 s or more:", m, dict(wrong), "| right:", wil(wrong["blocks"], m - wrong[UN])); print(f"false alarms: {(m - wrong['blocks'] - wrong[UN]) / hours:.2f} an hour; always answering no gives 0")
     print("what the system said of all stays of 20 s or more it saw:", dict(said))
     if err: err.sort(); print(f"start and end off by {err[len(err) // 2]:.0f} s in the middle case, at most {err[-1]:.0f} s")
     [print("  ", *x) for x in rows]

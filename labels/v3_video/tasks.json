@@ -43,5 +43,14 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "changes": "typical picture of 20 minutes, made smaller"
+ },
+ "me436": {
+  "doubt": 0.5,
+  "credit": "MEVA data set, Kitware and IARPA, https://mevadata.org",
+  "title": "MEVA camera G436, Muscatatuck Urban Training Center, Indiana, 2018-03-07",
+  "source": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/17/2018-03-07.17-15-01.17-20-01.hospital.G436.r13.avi",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "typical picture of 11 minutes, made smaller"
  }
 }

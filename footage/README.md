@@ -55,7 +55,7 @@ Put these in `data/continuous/`, which Git leaves alone.
 
 **4. A day on a Montréal street.** CC BY 4.0, https://archive.org/details/terrebonne-king-edward-2024-12-05-full-day. Rue de Terrebonne at King-Edward, December 5, 2024, 8 am to 8:20 pm, 9.1 GB, 1920 x 1080: bike lanes, a parking lane, snow, and dark from the afternoon on. Save it as `data/continuous/montreal/20241205.mp4`. Kept aside as a test. Never train on it.
 
-**5. MEVA.** CC BY 4.0, https://mevadata.org/. Fixed cameras at a training site with actors, 5 minutes each. The picked files are cameras G436 and G341, for example `https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-00.11-05-00.hospital.G436.r13.avi`. The other addresses follow the same pattern: day, then hour, then file name.
+**5. MEVA.** CC BY 4.0, https://mevadata.org/. Fixed cameras at a training site with actors, 5 minutes each. The picked files are cameras G436 and G341, for example `https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-00.11-05-00.hospital.G436.r13.avi`. The other addresses follow the same pattern: day, then hour, then file name. The 18 files of G436 from March 7, 2018, 11:00 to 11:40 and 16:50 to 17:40, are a test (`labels/v3_video`, joined by `tools/meva_join.py`). Never train on them.
 
 **6. ComplexVAD.** CC BY-SA 4.0, https://zenodo.org/records/15707073. A campus street in Tampa. Picked: 4201, 4251, 4285 and 4414 from `TestAndAnnotations.zip`.
 

@@ -9,4 +9,6 @@ How the stays were labeled (an agent, by eye; no person has checked them):
 2. `tools/find_stays.py` listed everything that stood still for about 20 s, from pixels alone, without any part of LaneWatch. What was not in a queue at the signal was looked at one by one.
 3. Result: no blockage. Four stops of buses at bus stops, and many queues. So this part can only show false alarms.
 
+**MEVA** (`me436`, 40 minutes in the morning and 50 in the late afternoon of March 7, 2018): one camera at a training site in Indiana with actors, so the stops are staged, but vehicles, cones and traffic are real. CC BY 4.0, https://mevadata.org. Unlike the others, these hours were picked because something blocks the road in them: twice a work pickup, about 17 minutes each, and four groups of cones. They can show whether blockages are found, not how common they are. Labeled the same way: one picture every 50 s, `tools/find_stays.py`, then close-ups every 5 or 10 s. Cars that stop in the strip behind the island are "can't tell".
+
 `events/*.json`: `start` and `end` in seconds of the video, to within about 5 s; boxes in a picture of 960 x 540.

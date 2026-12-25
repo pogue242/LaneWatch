@@ -1,0 +1,72 @@
+{
+ "video": "data/continuous/meva/morning.mp4",
+ "source": "MEVA camera G436, 2018-03-07, 5-minute files joined by tools/meva_join.py",
+ "when": "2018-03-07 11:00:00",
+ "covered": [
+  0,
+  2400
+ ],
+ "view": "me436",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [
+  {
+   "start": 0,
+   "end": 985,
+   "boxes": [
+    [
+     354,
+     230,
+     363,
+     248
+    ],
+    [
+     364,
+     219,
+     372,
+     236
+    ],
+    [
+     373,
+     209,
+     381,
+     225
+    ],
+    [
+     382,
+     198,
+     390,
+     214
+    ]
+   ],
+   "box": [
+    354,
+    198,
+    390,
+    248
+   ],
+   "type": "cones",
+   "allowed": "no",
+   "proof": "four cones about a meter from the curb, beside a work crew. Cars drive around them",
+   "note": "boxes: the single cones"
+  },
+  {
+   "start": 0,
+   "end": 1057,
+   "box": [
+    184,
+    197,
+    235,
+    249
+   ],
+   "type": "truck",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  }
+ ],
+ "queues": "none",
+ "notes": "The cones stood there before the recording began. A fifth cone stands at the end of the sidewalk, not in a lane."
+}

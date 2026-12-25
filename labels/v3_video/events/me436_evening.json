@@ -1,0 +1,348 @@
+{
+ "video": "data/continuous/meva/evening.mp4",
+ "source": "MEVA camera G436, 2018-03-07, 5-minute files joined by tools/meva_join.py",
+ "when": "2018-03-07 16:50:01",
+ "covered": [
+  0,
+  3000
+ ],
+ "view": "me436",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [
+  {
+   "start": 106,
+   "end": 1328,
+   "box": [
+    475,
+    197,
+    529,
+    247
+   ],
+   "type": "truck",
+   "allowed": "no",
+   "proof": "work pickup with the crew around it, about half on the road and half on the grass, just before a side road",
+   "note": "it covers about a third of the lane"
+  },
+  {
+   "start": 290,
+   "end": 1245,
+   "boxes": [
+    [
+     467,
+     198,
+     474,
+     212
+    ],
+    [
+     468,
+     209,
+     475,
+     222
+    ],
+    [
+     477,
+     192,
+     484,
+     206
+    ],
+    [
+     508,
+     186,
+     515,
+     198
+    ],
+    [
+     571,
+     181,
+     578,
+     194
+    ]
+   ],
+   "box": [
+    467,
+    181,
+    578,
+    222
+   ],
+   "type": "cones",
+   "allowed": "no",
+   "proof": "cones beside the pickup and in the mouth of the side road",
+   "note": "boxes: the single cones"
+  },
+  {
+   "start": 1996,
+   "end": 3000,
+   "box": [
+    453,
+    188,
+    505,
+    235
+   ],
+   "type": "truck",
+   "allowed": "no",
+   "proof": "work pickup with the crew around it, mostly on the road, just before a side road",
+   "note": "still there when the recording ends"
+  },
+  {
+   "start": 2080,
+   "end": 2220,
+   "boxes": [
+    [
+     448,
+     201,
+     454,
+     216
+    ],
+    [
+     511,
+     187,
+     519,
+     201
+    ],
+    [
+     578,
+     184,
+     586,
+     198
+    ]
+   ],
+   "box": [
+    448,
+    184,
+    586,
+    216
+   ],
+   "type": "cones",
+   "allowed": "no",
+   "proof": "cones beside the pickup and in the mouth of the side road",
+   "note": "boxes: the single cones"
+  },
+  {
+   "start": 2280,
+   "end": 2978,
+   "boxes": [
+    [
+     492,
+     179,
+     498,
+     192
+    ],
+    [
+     502,
+     172,
+     508,
+     186
+    ],
+    [
+     511,
+     167,
+     517,
+     181
+    ],
+    [
+     522,
+     164,
+     528,
+     177
+    ]
+   ],
+   "box": [
+    492,
+    164,
+    528,
+    192
+   ],
+   "type": "cones",
+   "allowed": "no",
+   "proof": "a row of four cones on the road behind the pickup",
+   "note": "boxes: the single cones"
+  },
+  {
+   "start": 610,
+   "end": 765,
+   "box": [
+    182,
+    209,
+    228,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 788,
+   "end": 928,
+   "box": [
+    178,
+    212,
+    220,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 1050,
+   "end": 1148,
+   "box": [
+    182,
+    209,
+    228,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 1153,
+   "end": 1268,
+   "box": [
+    182,
+    205,
+    224,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 1672,
+   "end": 1806,
+   "box": [
+    182,
+    200,
+    238,
+    250
+   ],
+   "type": "truck",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2130,
+   "end": 2168,
+   "box": [
+    185,
+    205,
+    230,
+    248
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2195,
+   "end": 2345,
+   "box": [
+    176,
+    212,
+    218,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2352,
+   "end": 2548,
+   "box": [
+    182,
+    209,
+    228,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2592,
+   "end": 2668,
+   "box": [
+    176,
+    206,
+    222,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2795,
+   "end": 2848,
+   "box": [
+    178,
+    212,
+    220,
+    250
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2812,
+   "end": 2850,
+   "box": [
+    212,
+    180,
+    270,
+    212
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2852,
+   "end": 2890,
+   "box": [
+    178,
+    205,
+    222,
+    248
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  },
+  {
+   "start": 2973,
+   "end": 3000,
+   "box": [
+    178,
+    205,
+    225,
+    248
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "proof": "stands in the strip behind the island, where people get in and out",
+   "note": ""
+  }
+ ],
+ "queues": "none",
+ "notes": "The times of the stays behind the island were read off one picture every 20 s, so they are within about 10 s."
+}
