@@ -51,4 +51,11 @@ def test():
     assert says([car(1, 100, 125, [190, 50, 250, 95], come=200, go=200)]) == [(100, "unsure")]
 
 
-if __name__ == "__main__": test(); print("ok")
+def test_cut_off():
+    # a car that the lower border cuts in half, against a whole truck that also touches it (both from the New York video, January)
+    L = [lane(1, "parking", 100), lane(2, "bike", 180), dict(id=3, type="travel", dir="away", left=[[704, 330], [0, 200]], right=[[704, 270], [0, 170]])]
+    st = E.Street(L, (396, 704), E.Ground(494.12, .1299, 5.297, 704, 396, -.0855))
+    assert st.visible([293, 328, 546, 396], "car") < .7 < st.visible([244, 211, 583, 393], "truck")
+
+
+if __name__ == "__main__": test(); test_cut_off(); print("ok")

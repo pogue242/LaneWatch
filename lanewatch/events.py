@@ -58,6 +58,12 @@ class Street:
         ok = np.isfinite(P).all((1, 2)) & (P[..., 0].min(1) > B[:, 0] - .3 * w - 4) & (P[..., 0].max(1) < B[:, 2] + .3 * w + 4) & (P[..., 1].min(1) > B[:, 1] - 4 - .3 * h * (s.g.a > .45))
         return [P[i] if ok[i] else s.flat_foot(B[i], kind) for i in range(len(B))]
 
+    def visible(s, box, kind):
+        """How high the box is against what a whole vehicle of that kind and width would have there. Well below 1: the picture's border cuts it off."""
+        b = np.array(box, float); w, h = b[2] - b[0], b[3] - b[1]; ang = s.heading(np.array([(b[0] + b[2]) / 2, b[3]])); L_, W_, H_ = SIZE.get(kind, SIZE["car"]); r = []
+        for d in [(x, W_, H_) for x in ((6, 8, 11, 15) if kind == "truck" else (L_,))]: p = s.g.box(s.g.place(b, ang, d), ang, d); r.append(h / w * (p[2] - p[0]) / max(p[3] - p[1], 1e-6))
+        return float(max(r)) if np.isfinite(r).all() else 0.0
+
     def used(s, i, F, u, pos):
         """Did a passing vehicle drive in this lane shortly before or after the standing one? One that kept to the next lane didn't go around it."""
         m = s.mask[i]; q = np.clip((np.asarray(F) * s.k).astype(int), 0, np.array(m.shape[::-1]) - 1); d = np.abs(np.asarray(u) - pos); near = (d > .05) & (d < .35); return bool(near.sum() >= 2 and m[q[near][:, 1], q[near][:, 0]].mean() > .3)
@@ -189,7 +195,7 @@ def judge(cars, st, seconds, long=False, london=False):
             if v == "blocking" and long:
                 bike = max([x[1] for i, x in mine.items() if kind[i] == "bike"], default=0)
                 if c.k.get("part"): v, why, conf = "unsure", "it turned up right beside a larger vehicle, so it may be an open door", .35
-                elif q[3] > .99 * st.shape[0] and "bike lane" in why and bike < .6: v, why, conf = "unsure", "the picture cuts it off, so its place across the street isn't certain", .4
+                elif q[3] > .99 * st.shape[0] and "bike lane" in why and (bike < .6 if st.g is None else st.visible(q, c.type) < .7): v, why, conf = "unsure", "the picture cuts it off, so its place across the street isn't certain", .4
                 elif f["no_stop"] >= .3 and "bike lane" in why and dur < 150: v, why, conf = "unsure", "on the crosswalk at the end of the lane, perhaps waiting for the light", .4
             if long and c.score < .48 and kind[main] not in ("parking", "loading"):          # shadows and manholes: weak all the time they "stand"
                 if c.score < .4 and dur > 20: continue

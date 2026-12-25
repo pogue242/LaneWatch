@@ -5,7 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 from zoneinfo import ZoneInfo
-from . import events, stats, store, lanes as L
+from . import events, label, stats, store, lanes as L
 from .background import main_view
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,12 +176,14 @@ class Web(BaseHTTPRequestHandler):
     def media(s, P):
         kind, i = P[0], P[1]; key = "/".join(P[2:]).rsplit(".", 1)[0]
         if not SAFE.match(i) or ".." in i or key and not KEY.match(key): return s.send(dict(error="bad address"), code=400)
+        if kind == "label": return s.file(label.picture(i))
         if kind == "empty": return s.file(ROOT / f"data/views/{i}/{main_view(i)[0]}.png")
         if kind == "still": return s.file(ROOT / f"data/tracks/{i}/{key}.jpg")
         return s.file(ROOT / f"data/clips/{i}/{key}.mp4")
 
     def api(s, P, q):
         if P[0] == "cameras": return s.send(overview())
+        if P[0] == "label": return s.send(label.one(P[1]) if len(P) > 1 else label.queue())
         if P[1] not in cams(): raise KeyError(P[1])
         if P[0] == "camera": return s.send(camera(P[1]))
         if P[0] == "tracks":
@@ -200,6 +202,7 @@ class Web(BaseHTTPRequestHandler):
             n = int(s.headers.get("Content-Length") or 0)
             if n > 2_000_000: return s.send(dict(error="too large"), code=413)
             b = json.loads(s.rfile.read(n) or "{}"); P = urlparse(s.path).path.strip("/").split("/")[1:]; c = cams()
+            if P[0] == "label": label.save(P[1], b); return s.send(label.one(P[1]))
             if P[0] == "compare":
                 T = lambda x: [float(v) for v in x]; k = lambda v: [(str(a), int(l)) for a, l in v if a in c]; w = k(b["lanes"]); return s.send(stats.compare(store.db(), w, k(b.get("control", [])), T(b["before"]), T(b["after"]), c[w[0][0]]["tz"], b.get("what") if b.get("what") in stats.SAY else "stood"))
             if P[0] == "add":

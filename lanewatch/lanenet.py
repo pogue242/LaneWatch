@@ -1,6 +1,8 @@
 """A small network that reads lane types and edges from the empty-road picture.
   train: python -m lanewatch.lanenet train [fold] [minutes]     fold 0-3 leaves a quarter of the build cameras out; 'all' uses every one
-Learns only from hand-drawn build cameras (labels/lanes). Held-out drawings are never read here.
+  train: python -m lanewatch.lanenet train more0 [minutes]      the same with every drawn street (MORE): more0 to more3 leave a quarter out, 'moreall' uses every one
+The first form learns only from the 129 build cameras (labels/lanes). The 45 held-out cameras and 40 later streets were tests until December 2026.
+They are spent, so the second form learns from them, too. A test on unseen streets needs new ones.
 """
 import json, sys, time
 from pathlib import Path
@@ -11,6 +13,8 @@ MAIN = ["none", "travel", "bus", "bike", "parking", "loading"]
 OVER = ["bus_stop", "crosswalk", "junction", "edge"]
 HINT = 15                               # what the street model sees (lanewatch/street.py), given to the network as extra pictures
 SIZE = (416, 512)                       # height, width the network sees
+SKIP = 255
+MORE = ["labels/lanes", "labels/heldout", "labels/v2/fresh/lanes", "labels/lanes_us", "labels/v3/lanes"]
 MEAN, STD = np.float32([.485, .456, .406]), np.float32([.229, .224, .225])
 
 
@@ -31,7 +35,7 @@ class Net(nn.Module):
         q = s.fine(x); return s.out(torch.cat([F.interpolate(y, size=q.shape[-2:], mode="bilinear", align_corners=False), q] + ([s.ext(e)] if s.hint else []), 1))
 
 
-def target(lanes, w, h, k=1.0):
+def target(lanes, w, h, k=1.0, skip=()):
     m = np.zeros((h, w), np.uint8); o = np.zeros((h, w, len(OVER)), np.uint8); d = np.zeros((h, w), np.uint8); e = np.zeros((h, w), np.uint8)
     for l in lanes:
         P = [np.int32(np.round(np.float32(l["left"] + l["right"][::-1]) * k * 16))]
@@ -40,7 +44,9 @@ def target(lanes, w, h, k=1.0):
             for q in ("left", "right"): cv2.polylines(e, [np.int32(np.round(np.float32(l[q]) * k * 16))], False, 1, max(1, round(1.6 * k)), shift=4)
         else:
             a = np.ascontiguousarray(o[..., OVER.index(l["type"])]); cv2.fillPoly(a, P, 1, shift=4); o[..., OVER.index(l["type"])] = a
-    o[..., 3] = e; return m, o, d
+    o[..., 3] = e
+    for a in skip: a = [np.int32(np.round(np.float32(a) * k * 16))]; cv2.fillPoly(m, a, SKIP, shift=4)          # nobody can tell what is there
+    return m, o, d
 
 
 def load(files):
@@ -53,15 +59,15 @@ def load(files):
         g = d / f"{v}_street.npz"; hint = None
         if g.exists(): hint = more = g; st = np.load(g)["pics"]            # the hints stay on disk: together they take over 1 GB
         t = {l["type"] for l in j["lanes"]}; rare = 1 + ("bike" in t) + bool({"parking", "loading"} & t) + .7 * bool({"crosswalk", "bus_stop"} & t)
-        if hint is not None: D.append(dict(cam=cam, bg=bg.copy(), looks=st, hint=hint, hints=more, lanes=j["lanes"], rare=rare)); continue
-        D.append(dict(rare=rare, cam=cam, bg=bg.copy(), looks=st[np.unique(np.linspace(0, len(st) - 1, min(len(st), 8)).astype(int))], lanes=j["lanes"]))
+        if hint is not None: D.append(dict(cam=cam, bg=bg.copy(), looks=st, hint=hint, hints=more, lanes=j["lanes"], skip=j.get("skip", []), rare=rare)); continue
+        D.append(dict(rare=rare, cam=cam, bg=bg.copy(), looks=st[np.unique(np.linspace(0, len(st) - 1, min(len(st), 8)).astype(int))], lanes=j["lanes"], skip=j.get("skip", [])))
     return D
 
 
 def sample(D, rng):
     r = np.array([a["rare"] for a in D]); x = D[rng.choice(len(D), p=r / r.sum())]; i = -1 if rng.random() < .5 else int(rng.integers(len(x["looks"]))); im, g_ = (x["bg"], x["hint"]) if i < 0 else (x["looks"][i], x["hints"]); h, w = im.shape[:2]; k = 2.0 * 352 / w
     if isinstance(g_, Path): q = np.load(g_); g_ = (q["bg"] if i < 0 else q["looks"][i]).astype("f4")
-    m, o, d = target(x["lanes"], int(w * k), int(h * k), k); im = cv2.resize(im, (m.shape[1], m.shape[0]), interpolation=cv2.INTER_CUBIC); H, W = m.shape
+    m, o, d = target(x["lanes"], int(w * k), int(h * k), k, x["skip"]); im = cv2.resize(im, (m.shape[1], m.shape[0]), interpolation=cv2.INTER_CUBIC); H, W = m.shape
     s = np.exp(rng.uniform(-.25, .35)); a = np.deg2rad(rng.normal(0, 3.5)); c, n = np.cos(a) * s * SIZE[1] / W, np.sin(a) * s * SIZE[1] / W; fl = rng.random() < .5
     M = np.array([[c, -n, 0], [n, c * rng.uniform(.88, 1.12), 0], [0, 0, 1]]); M[2, :2] = rng.normal(0, .00018, 2)
     q = M @ [W / 2, H / 2, 1]; q = q[:2] / q[2]; T = np.eye(3); T[:2, 2] = [SIZE[1] / 2 - q[0] + rng.normal(0, 30), SIZE[0] / 2 - q[1] + rng.normal(0, 25)]; M = T @ M
@@ -81,11 +87,11 @@ W_MAIN = torch.tensor([1, 1, 1.8, 2.5, 2.2, 3.0])
 
 def loss_fn(y, m, o, d):
     n = len(MAIN); a, b, c = y[:, :n], y[:, n:n + 4], y[:, n + 4:]; w = W_MAIN.to(y.device)
-    L = F.cross_entropy(a, m, weight=w); p = a.softmax(1); t = F.one_hot(m, n).permute(0, 3, 1, 2).float()
+    ok = (m != SKIP)[:, None].float(); L = F.cross_entropy(a, m, weight=w, ignore_index=SKIP); p = a.softmax(1) * ok; t = F.one_hot(m.masked_fill(m == SKIP, 0), n).permute(0, 3, 1, 2).float() * ok
     i, u = (p * t).sum((0, 2, 3)), (p + t).sum((0, 2, 3)); has = t.sum((0, 2, 3)) > 0; L = L + (1 - 2 * i / (u + 1))[has].mean()
-    e = o.float(); L = L + F.binary_cross_entropy_with_logits(b, e, pos_weight=torch.tensor([3, 3, 3, 4.0], device=y.device).view(1, 4, 1, 1))
-    q = b.sigmoid(); L = L + .5 * (1 - 2 * (q * e).sum((0, 2, 3)) / ((q + e).sum((0, 2, 3)) + 1)).mean()
-    road = (m > 0) & (d > 0); return L + .5 * (F.cross_entropy(c, d, reduction="none") * road).sum() / (road.sum() + 1)
+    e = o.float(); L = L + (F.binary_cross_entropy_with_logits(b, e, pos_weight=torch.tensor([3, 3, 3, 4.0], device=y.device).view(1, 4, 1, 1), reduction="none") * ok).mean()
+    q = b.sigmoid() * ok; e = e * ok; L = L + .5 * (1 - 2 * (q * e).sum((0, 2, 3)) / ((q + e).sum((0, 2, 3)) + 1)).mean()
+    road = (m > 0) & (m != SKIP) & (d > 0); return L + .5 * (F.cross_entropy(c, d, reduction="none") * road).sum() / (road.sum() + 1)
 
 
 def prep(img):
@@ -115,6 +121,15 @@ def folds(files, k=4):
     import hashlib; f = sorted(files, key=lambda p: hashlib.md5(Path(p).stem.encode()).hexdigest()); return [f[i::k] for i in range(k)]
 
 
+def drawn():
+    return [str(p) for d in MORE for p in sorted((ROOT / d).glob("*.json"))]
+
+
+def left_out(fold):
+    """The drawn streets that a network of the second form has never seen."""
+    return [] if fold == "moreall" else folds(drawn())[int(fold[4:])]
+
+
 def score(net, D):
     I, U = np.zeros(len(MAIN)), np.zeros(len(MAIN)); io, uo = np.zeros(4), np.zeros(4)
     for x in D:
@@ -127,8 +142,9 @@ def score(net, D):
 
 def train(fold="all", minutes=20, batch=2, seed=0):
     from .light import keep; keep()
-    files = [str(p) for p in (ROOT / "labels/lanes").glob("*.json")]; F_ = folds(files); dev = "cuda"
-    val = [] if fold == "all" else F_[int(fold)]; D = load([f for f in files if f not in val]); V = load(val); print(len(D), "to learn from,", len(V), "left out", flush=True)
+    if fold.startswith("more"): files = drawn(); val = left_out(fold)
+    else: files = [str(p) for p in (ROOT / "labels/lanes").glob("*.json")]; val = [] if fold == "all" else folds(files)[int(fold)]
+    dev = "cuda"; D = load([f for f in files if f not in val]); V = load(val); print(len(D), "to learn from,", len(V), "left out", flush=True)
     torch.manual_seed(seed); rng = np.random.default_rng(seed); net = Net().to(dev); back = list(net.b.parameters()); ids = {id(p) for p in back}
     opt = torch.optim.AdamW([dict(params=back, lr=1e-4), dict(params=[p for p in net.parameters() if id(p) not in ids], lr=6e-4)], weight_decay=.03)
     base = [g["lr"] for g in opt.param_groups]; ema = Net(False).to(dev); ema.load_state_dict(net.state_dict()); t0, n, tot = time.time(), 0, 0.0

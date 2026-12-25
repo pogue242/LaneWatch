@@ -104,12 +104,20 @@ def _err(q, S, W=352, H=288):
 USUAL = dict(travel=3.2, bus=3.3, bike=1.7, parking=2.2)
 
 
+def _even(E, n):
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(E, axis=0).T))]; q = np.linspace(.08 * d[-1], .92 * d[-1], n); return np.stack([np.interp(q, d, E[:, 0]), np.interp(q, d, E[:, 1])], 1)
+
+
 def _edges(lanes, W, H):
     """Pairs of points across each lane, near to far, for the width check."""
     R = []
     for l in lanes or []:
         if l["type"] not in USUAL: continue
         A, B = (np.asarray(l[k], float) for k in ("left", "right")); y0, y1 = max(A[:, 1].min(), B[:, 1].min()), min(A[:, 1].max(), B[:, 1].max())
+        ax = (A[-1] + B[-1] - A[0] - B[0]) / 2
+        if abs(ax[1]) < .6 * abs(ax[0]):                        # the lane runs sideways through the picture: its width is measured across it, not along a row
+            if abs(ax[0]) > .25 * W: R.append((_even(A, 6), _even(B, 14), USUAL[l["type"]]))
+            continue
         if y1 - y0 < .12 * H: continue
         at = lambda E, y: np.interp(y, E[np.argsort(E[:, 1]), 1], E[np.argsort(E[:, 1]), 0]); y = np.linspace(y0 + .1 * (y1 - y0), y1 - .1 * (y1 - y0), 4); a, b = np.stack([at(A, y), y], 1), np.stack([at(B, y), y], 1)
         if ((a[:, 0] < 3) | (b[:, 0] > W - 3) | (np.abs(a[:, 0] - b[:, 0]) < 4)).any(): continue
@@ -121,7 +129,10 @@ def _widths(q, P, W, H):
     """Lanes keep their width from near to far, and it is a usual one."""
     g = Ground(np.exp(q[0]), q[1], np.exp(q[2]), W, H, q[3]); r = []
     for a, b, u in P:
-        A, B = g.to_street(a), g.to_street(b); d = A[-1] - A[0]; d = d / (np.hypot(*d) + 1e-6); w = np.log(np.abs((B - A) @ [d[1], -d[0]]) + .05); r += [*(w - w.mean()), .5 * (w.mean() - np.log(u))]
+        A, B = g.to_street(a), g.to_street(b)
+        if len(a) != len(b):                                    # sideways: distance from points of one edge to the line of the other
+            d = np.diff(B, axis=0); t = np.clip(((A[:, None] - B[None, :-1]) * d).sum(2) / ((d**2).sum(1) + 1e-9), 0, 1); w = np.log(np.hypot(*np.moveaxis(B[None, :-1] + t[..., None] * d - A[:, None], 2, 0)).min(1) + .05); r += [*(w - w.mean()), 1.5 * (w.mean() - np.log(u))]; continue
+        d = A[-1] - A[0]; d = d / (np.hypot(*d) + 1e-6); w = np.log(np.abs((B - A) @ [d[1], -d[0]]) + .05); r += [*(w - w.mean()), .5 * (w.mean() - np.log(u))]
     return np.nan_to_num(np.array(r), nan=3, posinf=3, neginf=-3)
 
 

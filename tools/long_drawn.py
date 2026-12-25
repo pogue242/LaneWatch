@@ -2,7 +2,7 @@
   python tools/long_drawn.py stills   once, after cloning: make the typical picture of each hour again, they aren't in the repository
   python tools/long_drawn.py          judge both cameras again with the drawn lanes, then score with tools/score_long.py
   python tools/long_drawn.py system   the same with the lanes the system found, as a control: should give results/new_york_video.txt
-The vehicle tracks, the street size and the rules stay as they were, so what changes comes from the lanes.
+The vehicle tracks and the rules stay as they were. The size of the street is measured again with the drawn lanes. TRACKS_FROM=folder tries other vehicle tracks (tools/redetect.py).
 It uses its own lane files and its own database in data/state/long_drawn (or long_system). The log and the results on the page aren't touched.
 The New York video is spent: this explains errors, it is not a test on unseen streets."""
 import json, os, subprocess, sys
@@ -35,7 +35,17 @@ def stills():
         for r in x.map(still, [(c, f) for c in CAM.values() for f in sorted((R / f"data/clips/{c}/long").glob("*.mp4"))]): print(r, flush=True)
 
 
+def measure(job):
+    """Fit the size of the street again with these lanes: it was fitted with the ones the system found, so wrong lanes also gave wrong sizes."""
+    import numpy as np
+    from lanewatch import ground as G
+    cam, v = job; S = []
+    for f in sorted((R / f"data/tracks/{cam}/long").glob("*.json")): r = json.loads(f.read_text()); S.append(G.samples(r["tracks"], *r["size"], None))
+    g = G.fit(np.concatenate(S), *r["size"], lanes=json.loads((O / f"{cam}_{v}.json").read_text())["lanes"]); (O / f"ground_{cam}_{v}.json").write_text(json.dumps(g.json())); return cam, g.json()
+
+
 def main():
+    from concurrent.futures import ProcessPoolExecutor
     from lanewatch import store
     from lanewatch.background import main_view
     O.mkdir(parents=True, exist_ok=True)
@@ -48,6 +58,8 @@ def main():
                 l["dir"] = "away" if (dx < 0) == (l["dir"] == "left") else "toward"
             assert l["dir"] in ("away", "toward", "both", "none"), l["dir"]
         (O / f"{cam}_{v}.json").write_text(json.dumps(dict(by=HOW, lanes=L)))
+    if HOW == "drawn":
+        with ProcessPoolExecutor(2) as x: print(*x.map(measure, [(c, main_view(c)[0]) for c in CAM.values()]), sep="\n", flush=True)
     # both cameras at the same time, each with its own database, then put together
     P = [(cam, subprocess.Popen([sys.executable, "-W", "ignore", "-m", "lanewatch.store", cam], cwd=R, env={**os.environ, "LANE_DB": str(O / f"{cam}.db")})) for cam in CAM.values()]
     assert not any(p.wait() for _, p in P), "judging failed"

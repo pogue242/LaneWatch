@@ -24,6 +24,16 @@ create table if not exists events(id integer primary key, camera text, lane int,
 create table if not exists checks(camera text, first real, lane int, box text, answer text, note text, at real);
 create index if not exists p1 on passes(camera, t); create index if not exists s1 on stops(camera, key); create index if not exists e1 on events(camera, first);
 """
+def tracks(cam, key):
+    """The vehicles of one clip. TRACKS_FROM names a folder with other ones to try, for example from another detector."""
+    p = ROOT / os.environ.get("TRACKS_FROM", "-") / cam / f"{key}.json"; return p if p.exists() else ROOT / f"data/tracks/{cam}/{key}.json"
+
+
+def ground_file(cam, v):
+    """The size of the street. Lanes that are only being tried out (LANES_FROM) may bring their own, because lanes help to measure it."""
+    p = ROOT / os.environ.get("LANES_FROM", "-") / f"ground_{cam}_{v}.json"; return p if p.exists() else ROOT / f"data/views/{cam}/ground_{v}.json"
+
+
 CODE = "".join(hashlib.md5((Path(__file__).parent / f).read_bytes()).hexdigest() for f in ("events.py", "ground.py", "lanes.py"))
 GAP = 13 * 60             # two looks further apart than this are not joined
 
@@ -37,7 +47,7 @@ def when(key, cam=None):
     d, t = key.split("/")
     if d == "long":
         f = ROOT / f"data/tracks/{cam}/starts.json"; s = json.loads(f.read_text()) if f.exists() else {}
-        if t not in s: s[t] = max([v[0] + v[1] for v in s.values()], default=0) + 3600 * bool(s); s[t] = [s[t], json.loads((ROOT / f"data/tracks/{cam}/{key}.json").read_text())["seconds"]]; f.write_text(json.dumps(s))
+        if t not in s: s[t] = max([v[0] + v[1] for v in s.values()], default=0) + 3600 * bool(s); s[t] = [s[t], json.loads((tracks(cam, key)).read_text())["seconds"]]; f.write_text(json.dumps(s))
         return float(s[t][0])
     return datetime.strptime(d + t, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).timestamp() - (0 if cam and cam.startswith("own_") else 10)
 
@@ -73,7 +83,7 @@ def driven(cam, v, C, shape):
     """How many vehicles have driven over each spot of the road, all clips together."""
     n = np.zeros(shape, np.uint16)
     for key, c in C.items():
-        p = ROOT / f"data/tracks/{cam}/{key}.json"
+        p = tracks(cam, key)
         if str(c.get("view")) != str(v) or not p.exists(): continue
         for k in json.loads(p.read_text()).get("tracks", []):
             if k["move"] < 1.2 * k["size"] or k["type"] in ("bicycle", "motorcycle") or k["score"] < .4: continue
@@ -127,9 +137,9 @@ def rebuild(cam, v=None):
     """Judge every processed clip of a camera again with the lanes in use, and join stops into events."""
     t0 = time.time(); m, C = main_view(cam); v = v or m; ln, src = lanes_for(cam, v)
     if not ln: return cam, "no lanes"
-    vd = ROOT / f"data/views/{cam}"; gf = vd / f"ground_{v}.json"; q = json.loads(gf.read_text()) if gf.exists() else None; looks = []; cf = ROOT / ("data/state/judged_test" if os.environ.get("LANES_FROM") else "data/state/judged") / f"{cam}.json"; sig = hashlib.md5((json.dumps([ln, q]) + CODE).encode()).hexdigest(); old = json.loads(cf.read_text()) if cf.exists() else {}; old = old["r"] if old.get("sig") == sig else {}; new = {}
+    vd = ROOT / f"data/views/{cam}"; gf = ground_file(cam, v); q = json.loads(gf.read_text()) if gf.exists() else None; looks = []; cf = ROOT / ("data/state/judged_test" if os.environ.get("LANES_FROM") else "data/state/judged") / f"{cam}.json"; sig = hashlib.md5((json.dumps([ln, q]) + CODE).encode()).hexdigest(); old = json.loads(cf.read_text()) if cf.exists() else {}; old = old["r"] if old.get("sig") == sig else {}; new = {}
     for key, c in C.items():
-        p = ROOT / f"data/tracks/{cam}/{key}.json"
+        p = tracks(cam, key)
         if not p.exists() and c.get("status") in ("ok", "poor"): continue                  # not processed yet
         t = when(key, cam); usable = p.exists() and str(c.get("view")) == str(v)
         r = dict(status=c.get("status") if c.get("view") is None else "turned") if not usable else None

@@ -31,7 +31,7 @@ if __name__ == "__main__":
     # the empty road and three single looks of every drawn building camera
     from .lanenet import load
     s = None
-    for f in sorted((ROOT / "labels/lanes").glob("*.json")):
+    for f in sorted(p for d in sys.argv[1:] or ["labels/lanes"] for p in (ROOT / d).glob("*.json")):
         cam, v = f.stem.rsplit("_", 1); o = store(cam, v)
         if o.exists(): continue
         D = load([f])
