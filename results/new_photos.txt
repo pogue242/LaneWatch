@@ -1,8 +1,40 @@
-Traceback (most recent call last):
-  File "tools\photo_test.py", line 25, in <module>
-    if __name__ == "__main__": main()
-                               ~~~~^^
-  File "tools\photo_test.py", line 13, in main
-    assert {f.name for f in files} == set(lock) and all(hashlib.sha256(f.read_bytes()).hexdigest() == lock[f.name] for f in files), "a label was changed after it was locked"
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: a label was changed after it was locked
+lanenet2_all.pt
+   cc_054079b9 by eye: parking, bike, travel | system: bus, travel | right: 1
+   cc_1ffc8c37 by eye: travel, bike, parking | system: travel, travel, bus, travel | right: 0
+   cc_4281fcbd by eye: bike, travel, travel, travel | system: travel, bike, crosswalk | right: 0
+   cc_483f3aa2 by eye: travel, bike | system: travel | right: 0
+   cc_5e424cec by eye: parking, bus, travel, travel, bus, parking | system: travel, travel, parking | right: 2
+   cc_6e0fd28e by eye: bike | system: nothing | right: 0
+   cc_979d15b0 by eye: parking, bus, travel, travel, bus, parking | system: bus, bus | right: 0
+   cc_a0538fef by eye: bike, parking, travel, travel | system: bus, travel, travel | right: 0
+   cc_a0f1b847 by eye: travel, travel, travel, travel, bike | system: travel, travel, bus | right: 2
+   cc_b7968c72 by eye: bus, bus | system: travel | right: 0
+   cc_e2604ba6 by eye: bike | system: nothing | right: 0
+   cc_e4848a79 by eye: bike, travel | system: travel, junction | right: 0
+   cc_fe0a5972 by eye: bike | system: nothing | right: 0
+   13 photos: right shape 14 of 40; right shape and type 5 of 40 drawn, 24 reported
+      travel 4 right of 14 found, 17 drawn
+      bus 0 right of 6 found, 6 drawn
+      bike 0 right of 1 found, 10 drawn
+      parking 1 right of 1 found, 7 drawn
+      crosswalk 0 right of 1 found, 0 drawn
+      junction 0 right of 1 found, 0 drawn
+lanenet2_moreall.pt
+   cc_054079b9 by eye: parking, bike, travel | system: parking, bike, travel | right: 3
+   cc_1ffc8c37 by eye: travel, bike, parking | system: travel, parking | right: 2
+   cc_4281fcbd by eye: bike, travel, travel, travel | system: bike | right: 0
+   cc_483f3aa2 by eye: travel, bike | system: bike | right: 1
+   cc_5e424cec by eye: parking, bus, travel, travel, bus, parking | system: travel, bus, bus, parking | right: 3
+   cc_6e0fd28e by eye: bike | system: bike | right: 0
+   cc_979d15b0 by eye: parking, bus, travel, travel, bus, parking | system: bus, travel, travel, bus | right: 4
+   cc_a0538fef by eye: bike, parking, travel, travel | system: parking, travel, bike | right: 2
+   cc_a0f1b847 by eye: travel, travel, travel, travel, bike | system: travel, bike | right: 2
+   cc_b7968c72 by eye: bus, bus | system: bus, bus, bus | right: 0
+   cc_e2604ba6 by eye: bike | system: bike | right: 1
+   cc_e4848a79 by eye: bike, travel | system: bike, bus | right: 0
+   cc_fe0a5972 by eye: bike | system: nothing | right: 0
+   13 photos: right shape 19 of 40; right shape and type 18 of 40 drawn, 27 reported
+      travel 7 right of 7 found, 17 drawn
+      bus 3 right of 8 found, 6 drawn
+      bike 5 right of 8 found, 10 drawn
+      parking 3 right of 4 found, 7 drawn

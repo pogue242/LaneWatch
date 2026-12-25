@@ -22,7 +22,7 @@ python -m venv .venv
 .venv\Scripts\python.exe tools\setup.py
 ```
 
-The last one unpacks the log and the vehicle tracks, puts the long videos back together and downloads two public models, about 1 GB. Check that it works:
+The last one unpacks the log and the vehicle tracks, puts the long videos back together and downloads three public models, about 1.2 GB. Check that it works:
 
 ```powershell
 .venv\Scripts\python.exe tests\test_parking_rule.py
@@ -83,9 +83,26 @@ The type of a lane is worked out from the first 20 or more looks of a view and t
 
 It isn't ready to measure a real street by itself. With the lanes fixed by hand it does better, but check the log before you rely on it.
 
-All labels were made by AI agents that looked at the footage without seeing the log. On the 40 streets and the New York video they were finished before the system ran. **No person has checked them.** Two agents working apart gave the same answer to "does something stand in this lane" 640 of 657 times.
+All labels were made by AI agents that looked at the footage without seeing the log. **No person has checked them.** Two agents working apart gave the same answer to "does something stand in this lane" 640 of 657 times.
 
-**40 London streets it had never seen** (273 short looks, day and night, scored once)
+### Tests on streets it had never seen
+
+Labeled first, scored once.
+
+@@VIDEO@@
+
+**13 US street photos** (lanes only, December 25)
+
+| | Lane network before | Now |
+|---|---|---|
+| Lanes with the right place and type | 5 of 40 | 18 of 40 |
+| Lanes it drew that aren't right | 19 of 24 | 9 of 27 |
+| Bike lanes | 0 of 10 | 5 of 10 |
+| Bus lanes | 0 of 6 | 3 of 6 |
+| Travel lanes | 4 of 17 | 7 of 17 |
+| Parking lanes | 1 of 7 | 3 of 7 |
+
+**40 London streets** (273 short looks, day and night). This was measured with the older version, on December 24.
 
 | | Result |
 |---|---|
@@ -97,49 +114,35 @@ All labels were made by AI agents that looked at the footage without seeing the 
 | Same answer as the labels | 896 of 965 (always saying "no" would give 832) |
 | Share of looks a lane is occupied | 13.8% by eye, 13.9% by the system, a single lane off by 6.3 points on average |
 
-| Lanes found on these streets | Found | With the right type |
-|---|---|---|
-| Travel | 144 of 230 | 135 |
-| Bus | 3 of 5 | 2 |
-| Bike | 3 of 8 | 2 |
-| Bus stop | 6 of 13 | 6 |
-| Crosswalk | 4 of 18 | 4 |
-| Parking | 2 of 7 | 1 |
-| Loading | 0 of 2 | 0 |
-
 None of these streets had a vehicle that was certain to be blocking, so they can't show how many blockages it finds.
 
-**14 hours of New York video** (one street with a curbside bike lane, two camera angles, scored once)
+### Streets it was improved on
 
-| | Result |
-|---|---|
-| Blockages of 20 seconds or more found | 0 of 12 |
-| Logged blockages that were right | 0 of 18 |
+These numbers show what changed. Expect less on a new street.
 
-It missed the bike lane in both angles, and in one it took a parking lane for a travel lane.
+**14 hours of New York video** (one street with a curbside bike lane, two camera angles, 12 blockages of 20 seconds or more)
 
-**45 minutes of US video, with the lanes drawn by an AI agent** (Street Scene)
+| | Blockages found | Logged blockages that were right |
+|---|---|---|
+| First and only clean test, older version | 0 of 12 | 0 of 18 |
+| Now, with the lanes it finds itself | 4 of 12 | 6 of 9 |
+| Now, with the lanes drawn by an AI agent | 7 of 12 | 9 of 15 |
 
-| | Result |
-|---|---|
-| Blocking vehicles found | 2 of 3 |
-| Logged blockages that were right | 2 of 3 |
-| Waiting vehicles found | 44 of 54 |
-| Start and end times | off by 0.4 s in the middle case |
-| Cars, trucks and buses counted | 27 of 31, plus 2 false |
-| Bicycles counted | 11 of 19 |
+**45 minutes of US video, with the lanes drawn by an AI agent** (Street Scene): 2 of 3 blocking vehicles found. Of the 4 it logged, 2 were right, 1 was wrong and 1 can't be settled from the video. Start and end times were off by 0.4 s in the middle case.
 
-**22 London streets that were used to fix mistakes:** 5 of 19 blocking looks found and 5 of 5 logged ones right. Nine of the missed ones are logged as "Regularly parked". Expect less on a new street.
+**22 London streets:** 5 of 19 blocking looks found and 5 of 5 logged ones right. Nine of the missed ones are logged as "Regularly parked".
 
 How much of a lane is left free isn't scored, because nearly every label had the same answer. There is no rendered footage. The printouts are in `results/`.
 
 ## What it still gets wrong
 
-- **Lanes.** It misses many, mostly bike lanes, crosswalks and parking lanes, and draws some that aren't there. Nothing is logged in a lane it missed. Check the lanes of a new camera first.
+- **Lanes.** It misses many, mostly crosswalks, parking lanes, loading bays and bike lanes, and draws some that aren't there. Nothing is logged in a lane it missed. Check the lanes of a new camera first. Hours of continuous video help: then it also learns the lanes from where cars and bicycles drive.
 - **Rows of parked cars.** It can take a parking lane for a travel lane and log every parked car as a blockage.
 - **Side streets and the far end of the road.** Often no lane is found there. Vehicles smaller than about 11 pixels are skipped.
-- **Things that aren't vehicles.** Dumpsters, cones and trash bags aren't detected.
+- **Things that aren't vehicles.** Cones, barrels, dumpsters, trash cans, carts and boxes are detected in continuous video only. Trash bags aren't. Small or blurred things often stay "can't tell".
 - **Buses at stops.** Many are missed or logged as "can't tell".
+- **Vehicles that reach only partly into a bike lane.** Where their side is can be off by a few decimeters, so many of these stay "can't tell".
+- **Short stops near a light.** Where many vehicles stop at the same place, a short blockage is logged as "can't tell".
 - **Vans.** It often calls a van a car.
 - **Bicycles in groups.** It misses some.
 - **Speeds.** On London cameras they are shown only where the painted lines confirm the scale. They haven't been checked against a measured speed.
@@ -155,6 +158,10 @@ It doesn't read plates or faces and doesn't follow anyone from one street to ano
 | London clips and pictures | Transport for London | Powered by TfL Open Data. Contains OS data © Crown copyright and database rights |
 | New York video and pictures | WSBJ.com 24 hour street webcam, Internet Archive | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), non-commercial. Made smaller, cut into parts, people blurred |
 | Street Scene | Mitsubishi Electric Research Laboratories | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Turned into videos and cut into parts |
+| Los Angeles video, for the test only | SLICE data set, University of Duisburg-Essen, from Caltrans cameras | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shown smaller, people blurred |
+| Indiana video, for the test only | MEVA data set, Kitware and IARPA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Joined, shown smaller, people blurred |
+| Montréal video, for the test only | Internet Archive, Rue de Terrebonne at King-Edward | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shown smaller, people blurred |
+| Street photos | Wikimedia Commons | A license for each photo, all listed in [footage/PHOTOS.md](footage/PHOTOS.md). Made smaller, people and plates blurred |
 | Vehicle detector | D-FINE | Apache 2.0 |
 | Road marking model | Mask2Former, trained on Mapillary Vistas | Weights are for research and non-commercial use |
 | Lane network (`models/lanenet2_*.pt`) | Trained here with help from the model above | Treat it as non-commercial, too |
