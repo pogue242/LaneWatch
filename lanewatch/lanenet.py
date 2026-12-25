@@ -49,6 +49,11 @@ def target(lanes, w, h, k=1.0, skip=()):
     return m, o, d
 
 
+def drive(cam):
+    """Which side of the road they drive on: London's cameras have ids that start with 00, everything else drawn so far is from North America."""
+    return "left" if cam[:2] == "00" else "right"
+
+
 def load(files):
     D = []
     for f in files:
@@ -79,7 +84,7 @@ def sample(D, rng):
     if rng.random() < .3: im = cv2.GaussianBlur(im, (0, 0), rng.uniform(.4, 1.6))
     if rng.random() < .3: g = im.mean(2, keepdims=True); im = g + (im - g) * rng.uniform(.2, 1.5)
     im = im + rng.normal(0, rng.uniform(0, 7), im.shape); im = 255 * (np.clip(im, 0, 255) / 255) ** rng.uniform(.75, 1.35)
-    return ((im / 255 - MEAN) / STD).transpose(2, 0, 1).astype("f4"), m[1::2, 1::2], o[:, 1::2, 1::2], d[1::2, 1::2] * (not fl), g_.astype("f4")          # mirrored streets drive on the other side: no lesson about direction
+    return ((im / 255 - MEAN) / STD).transpose(2, 0, 1).astype("f4"), m[1::2, 1::2], o[:, 1::2, 1::2], d[1::2, 1::2] * (fl == (drive(x["cam"]) == "right")), g_.astype("f4")          # direction is taught for left-hand traffic only: London as it is, US streets mirrored
 
 
 W_MAIN = torch.tensor([1, 1, 1.8, 2.5, 2.2, 3.0])
@@ -134,9 +139,11 @@ def score(net, D):
     I, U = np.zeros(len(MAIN)), np.zeros(len(MAIN)); io, uo = np.zeros(4), np.zeros(4)
     for x in D:
         a, b, _ = predict(net, x["bg"], hint=np.load(x["hint"])["bg"] if x.get("hint") else None); h, w = a.shape[1:]; m, o, _ = target([{**l, "left": (np.float32(l["left"]) * [w / x["bg"].shape[1], h / x["bg"].shape[0]]).tolist(), "right": (np.float32(l["right"]) * [w / x["bg"].shape[1], h / x["bg"].shape[0]]).tolist()} for l in x["lanes"]], w, h)
-        p = a.argmax(0)
-        for c in range(len(MAIN)): I[c] += ((p == c) & (m == c)).sum(); U[c] += ((p == c) | (m == c)).sum()
-        for c in range(4): io[c] += ((b[c] > .5) & (o[..., c] > 0)).sum(); uo[c] += ((b[c] > .5) | (o[..., c] > 0)).sum()
+        p = a.argmax(0); ok = np.ones(p.shape, np.uint8)
+        for s in x.get("skip", []): cv2.fillPoly(ok, [np.int32(np.float32(s) * [w / x["bg"].shape[1], h / x["bg"].shape[0]])], 0)
+        ok = ok > 0
+        for c in range(len(MAIN)): I[c] += ((p == c) & (m == c) & ok).sum(); U[c] += (((p == c) | (m == c)) & ok).sum()
+        for c in range(4): io[c] += ((b[c] > .5) & (o[..., c] > 0) & ok).sum(); uo[c] += (((b[c] > .5) | (o[..., c] > 0)) & ok).sum()
     return dict(zip(MAIN + OVER, np.round(np.r_[I / np.maximum(U, 1), io / np.maximum(uo, 1)], 2).tolist()))
 
 

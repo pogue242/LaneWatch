@@ -25,13 +25,27 @@ class Detector:
         self.cols = [[int(k) for k, v in lab.items() if KIND.get(v, v) == t] for t in TYPES]
         self.size = size
 
-    def __call__(self, frames, thr=0.2):
-        """frames: RGB images of one size. Per frame: [x1 y1 x2 y2 score type p(car)..p(person)] in pixels."""
+    def raw(self, frames):
+        """The scores of all classes and the boxes, as the model gives them."""
         t = self.t
         x = np.stack([cv2.resize(f, (self.size, self.size), interpolation=cv2.INTER_LINEAR) for f in frames])
         with t.inference_mode(), t.autocast(self.dev, dtype=t.float16, enabled=self.half):
             r = self.m(t.from_numpy(x).to(self.dev).permute(0, 3, 1, 2).float() / 255)
-        P = r.logits.float().sigmoid().cpu().numpy(); B = r.pred_boxes.float().cpu().numpy()
+        self.last = r.logits.float().sigmoid().cpu().numpy(), r.pred_boxes.float().cpu().numpy(); return self.last
+
+    def things(self, frames=None, thr=.3, size=None):
+        """What stands in the road and isn't a vehicle (things.py), per frame: [x1 y1 x2 y2 score kind]. Without frames: from the pictures looked at last, which costs nothing."""
+        from .things import KIND as K, KINDS
+        P, B = self.raw(frames) if frames is not None else self.last; h, w = frames[0].shape[:2] if frames is not None else size; lab = self.m.config.id2label; out = []
+        cols = [[int(k) for k, v in lab.items() if K.get(v) == t] for t in KINDS]; rest = [int(k) for k, v in lab.items() if v not in K]
+        for p, b in zip(P, B):
+            q = np.stack([p[:, c].sum(1) for c in cols], 1); s = np.minimum(q.sum(1), 1); keep = (s > thr) & (s > p[:, rest].max(1)); b = b[keep] * [w, h, w, h]          # an orange barrel looks a bit like a cone, a bin and a barrel: together they count
+            out.append(np.concatenate([b[:, :2] - b[:, 2:] / 2, b[:, :2] + b[:, 2:] / 2, s[keep, None], q.argmax(1)[keep, None]], 1))
+        return out
+
+    def __call__(self, frames, thr=0.2):
+        """frames: RGB images of one size. Per frame: [x1 y1 x2 y2 score type p(car)..p(person)] in pixels."""
+        P, B = self.raw(frames)
         out = []
         for f, p, b in zip(frames, P, B):
             q = np.stack([p[:, c].max(1) if c else np.zeros(len(p)) for c in self.cols], 1)

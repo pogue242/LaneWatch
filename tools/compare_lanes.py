@@ -34,11 +34,11 @@ def main(folds, out=None):
             if Path(f).parent == R / "labels/lanes": continue
             j = json.loads(Path(f).read_text(encoding="utf8")); cam, v = Path(f).stem.rsplit("_", 1); bg = cv2.imread(str(R / f"data/views/{cam}/{v}.png"))[:, :, ::-1].copy(); h = R / f"data/views/{cam}/{v}_street.npz"
             if not j.get("usable", True) or not j["lanes"]: continue
-            hint = np.load(h)["bg"].astype("f4"); drive = "left" if cam[:2] == "00" else "right"; sh = bg.shape[:2]; row = [L.draw(bg, j["lanes"], 1.4)]
+            hint = np.load(h)["bg"].astype("f4"); drive = N.drive(cam); sh = bg.shape[:2]; ok = np.ones(sh, np.uint8); [cv2.fillPoly(ok, [np.int32(a)], 0) for a in j.get("skip", [])]; ok = ok > 0; row = [L.draw(bg, j["lanes"], 1.4)]
             for k, net in (("current", old), ("new", new)):
-                ln = find(net, cam, v, bg, drive, hint); res[k][0].append(nl.match(ln, j["lanes"], sh)); row.append(L.draw(bg, ln, 1.4))
+                ln = [l for l in find(net, cam, v, bg, drive, hint) if (q := L.raster([l], sh, 1) > 0).any() and (q & ok).sum() > .5 * q.sum()]; res[k][0].append(nl.match(ln, j["lanes"], sh)); row.append(L.draw(bg, ln, 1.4))
                 for t in L.TYPES:
-                    A, B = (np.any([L.raster([l], sh, 1.5) > 0 for l in q if l["type"] == t] or [np.zeros((1, 1), bool)], 0) for q in (ln, j["lanes"])); p = res[k][1][t]; p[0] += (A & B).sum(); p[1] += A.sum(); p[2] += B.sum()
+                    A, B = (np.any([L.raster([l], sh, 1.5) > 0 for l in q if l["type"] == t] or [np.zeros((1, 1), bool)], 0) for q in (ln, j["lanes"])); p = res[k][1][t]; A, B = A & ok, B & ok; p[0] += (A & B).sum(); p[1] += A.sum(); p[2] += B.sum()
             if len({x.shape for x in row}) == 1: ims.append(np.hstack(row))
         if out:
             Path(out).mkdir(parents=True, exist_ok=True)

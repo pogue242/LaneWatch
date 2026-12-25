@@ -35,7 +35,7 @@ def stands(d, cam, lane):
     by = defaultdict(list)
     for s in d.execute("select s.key,s.a,s.b,s.lane,s.cover,s.facts,s.type,e.looks,e.last-e.first stay from stops s left join events e on e.id=s.event where s.camera=? and s.type!='bicycle'", (cam,)):
         if s["lane"] != lane and json.loads(s["cover"] or "{}").get(str(lane), 0) < .25: continue
-        f = json.loads(s["facts"]); by[s["key"]].append((s["a"], s["b"], bool((s["looks"] or 1) > 1 and (s["stay"] or 0) > 200 or (f.get("around") or f.get("passed")) and not f.get("ahead"))))
+        f = json.loads(s["facts"]); by[s["key"]].append((s["a"], s["b"], bool((s["looks"] or 1) > 1 and (s["stay"] or 0) > 200 or f.get("thing") or (f.get("around") or f.get("passed")) and not f.get("ahead"))))
     return by
 
 

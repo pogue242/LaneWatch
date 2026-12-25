@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 import cv2, numpy as np
 from .ground import Ground, SIZE
-from . import lanes as L
+from . import lanes as L, things
 
 ROOT = Path(__file__).resolve().parent.parent
 MOTOR = ("car", "van", "truck", "bus")
@@ -363,7 +363,7 @@ def one(track_file, clip, lanes, ground=None, london=False):
             elif k["type"] == "bus" and pic is not None and not_red(k, pic): k["type"] = "truck"
     if r["status"] not in ("ok", "poor") or "tracks" not in r: return dict(status=r["status"])
     st = Street(lanes, (r["size"][1], r["size"][0]), ground); K = [k for k in r["tracks"] if k["score"] > .3]; K = mend(K) if r.get("long") else K; cars = [Car(k, st, clip.get("H")) for k in K]
-    ev = judge(cars, st, r["seconds"], r.get("long", False), london); passes = []
+    ev = judge(cars, st, r["seconds"], r.get("long", False), london) + things.judge(r.get("things", []), st, cars); passes = []
     for c, when in crossings(cars, st, r.get("long", False)):
         v = None
         if ground and ground.speeds(london) and not c.stops:

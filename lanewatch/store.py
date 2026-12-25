@@ -34,7 +34,7 @@ def ground_file(cam, v):
     p = ROOT / os.environ.get("LANES_FROM", "-") / f"ground_{cam}_{v}.json"; return p if p.exists() else ROOT / f"data/views/{cam}/ground_{v}.json"
 
 
-CODE = "".join(hashlib.md5((Path(__file__).parent / f).read_bytes()).hexdigest() for f in ("events.py", "ground.py", "lanes.py"))
+CODE = "".join(hashlib.md5((Path(__file__).parent / f).read_bytes()).hexdigest() for f in ("events.py", "ground.py", "lanes.py", "things.py"))
 GAP = 13 * 60             # two looks further apart than this are not joined
 
 
@@ -162,12 +162,12 @@ def rebuild(cam, v=None):
             pic = still(cam, key); used = set(); nxt = []
             for s in r["stops"]:
                 short = s["b"] - s["a"] < .6 * (r.get("seconds") or 1)
-                if s["verdict"] != "allowed":          # a passing car can hide the paint for a moment, so a short stand is looked at three times
+                if s["verdict"] != "allowed" and not s["facts"].get("thing"):          # a passing car can hide the paint for a moment, so a short stand is looked at three times
                     I = [moment(cam, key, s["a"] + q * (s["b"] - s["a"])) for q in (.2, .5, .8)] if short else [pic]
                     if sum(paint(np.array(s["box"]), x, c.get("H"), bg, over, hours and s["score"] < .6 and kind[s["lane"]] not in ("parking", "loading")) for x in I) > len(I) / 2: continue
                 best = (0, None)
                 for e in open_:
-                    if id(e) in used or s["type"] in ("motorcycle", "bus") or t - e["last"] > GAP or s["facts"]["moved_before"] or e["end_seen"]: continue
+                    if id(e) in used or bool(s["facts"].get("thing")) != e["thing"] or s["type"] in ("motorcycle", "bus") or t - e["last"] > GAP or s["facts"]["moved_before"] or e["end_seen"]: continue
                     a = alike(e["pic"], e["box"], e["H"], pic, s["box"], c.get("H"))
                     if s["facts"]["roof"] and a < .8: a = 0
                     if a > best[0]: best = (a, e)
@@ -177,15 +177,18 @@ def rebuild(cam, v=None):
                     e.update(pic=pic, H=c.get("H"), box=s["box"]); e["stops"].append(s); nxt.append(e)
                 else:
                     e = dict(first=t + s["a"], last=t + s["b"], begin=t + s["a"] if s["facts"]["moved_before"] else (prev if prev is not None and t - prev < GAP else None), end=None, end_seen=s["facts"]["moved_after"], n=1, sure=1.0,
-                             pic=pic, H=c.get("H"), box=s["box"], stops=[s], key=key, long=long); nxt.append(e)
+                             pic=pic, H=c.get("H"), box=s["box"], stops=[s], key=key, long=long, thing=bool(s["facts"].get("thing"))); nxt.append(e)
                 s["key"], s["ev"] = key, e
             for e in open_:
                 if id(e) not in used: e["end"] = e["last"] if e["end_seen"] else t; done.append(e)
             open_ = nxt; prev = t + r["seconds"]
         for e in open_: e["end"] = e["last"] if e["end_seen"] else None; done.append(e)
-        for e in done: join(e, kind)
+        every, done = done, [e for e in done if not e["thing"]]
+        for e in every:
+            if e["thing"]: s = max(e["stops"], key=lambda s: (s["verdict"] == "blocking", s["conf"])); e.update(best=s, same="yes" if e["n"] == 1 or e["sure"] > .6 else "maybe", verdict=s["verdict"], why=s["why"], conf=s["conf"], lanes=s["lanes"])          # a cone says nothing about queues or parking
+            else: join(e, kind)
         against = spoken_for(ln, over, bg); rows(done, kind, against)
-        habits(done, kind, [t for t, _, _, r in looks if r["status"] in ("ok", "poor") and "stops" in r], ln, against); settled(cam, done, ln)
+        habits(done, kind, [t for t, _, _, r in looks if r["status"] in ("ok", "poor") and "stops" in r], ln, against); settled(cam, done, ln); done = every
         for n, e in enumerate(done):
             s = e["best"]
             cur = d.execute("insert into events(camera,lane,lanes,type,verdict,why,conf,first,last,begin_lo,end_hi,looks,same,key,box,facts) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",

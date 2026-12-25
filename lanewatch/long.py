@@ -9,6 +9,7 @@ import av, cv2, numpy as np
 from . import video, view
 from .detect import nms
 from .track import link, looks, summary
+from . import things
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTH, FPS, EVERY = 704, 10, 2          # the copy has 10 pictures a second, every second one is analyzed
@@ -42,9 +43,11 @@ def cyclists(P):
 def analyse(frames, det, copy):
     """frames: (seconds, RGB) at about FPS. Returns the record and the usual look of the road."""
     D, T, bg, buf, P, t0 = [], [], [], [], [], time.time(); dt = -9; out = None; H = W = 0; men0 = np.zeros((0, 4)); done = False
+    seen, tl = [], -9
     def flush():
-        nonlocal men0
+        nonlocal men0, tl
         a = [x for x in buf if x[2]]; R = det([x[1] for x in a], thr=.16) if a else []; men = {}
+        if a and a[-1][0] - tl >= things.EVERY - .5: tl = a[-1][0]; seen.append((tl, det.things(size=(H, W))[-1]))          # cones, bins and the like: from the same look, so it costs nothing
         for (t, im, _), d in zip(a, R):
             m = d[(d[:, 5] == 6)][:, :4]; men[t] = m; v = d[(d[:, 5] < 5) & (d[:, 4] > .2)]; b = d[(d[:, 5] >= 5) & (d[:, 4] > .2)].copy(); b[:, 5] = 5; b[:, 6:] = 0; b[:, 11] = b[:, 4]; b = nms(b, .35); P.append((t, b, looks(im, b))); T.append(t); D.append((t, v, looks(im, v)))
         keys = sorted(men)
@@ -61,7 +64,7 @@ def analyse(frames, det, copy):
     if out is None: return None, None
     if buf: flush()
     out.close()
-    r = dict(status="ok", size=[W, H], seconds=round(T[-1], 2), frames=len(T), long=True, tracks=[summary(k, W, H, FPS / EVERY) for k in link(D)] + [{**summary(k, W, H, FPS / EVERY), "id": 100000 + k.id, "stops": []} for k in cyclists(P)])
+    r = dict(status="ok", size=[W, H], seconds=round(T[-1], 2), frames=len(T), long=True, tracks=[summary(k, W, H, FPS / EVERY) for k in link(D)] + [{**summary(k, W, H, FPS / EVERY), "id": 100000 + k.id, "stops": []} for k in cyclists(P)], things=things.settle(seen))
     print(copy.name, f"{T[-1]:.0f}s of video in {time.time()-t0:.0f}s, {len(r['tracks'])} vehicles", flush=True)
     return r, np.median(np.stack(bg), 0).astype(np.uint8)
 
