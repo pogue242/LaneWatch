@@ -30,6 +30,9 @@ The New York videos are the copies LaneWatch keeps: 704 pixels wide, 10 pictures
 | London, 40 later streets | `labels/v2/fresh` |
 | New York | `labels/v2/long` |
 | Street Scene | `labels/lanes_us`, `labels/events_us` |
+| Street photos from Wikimedia Commons, for training | `labels/v3` (credits in `footage/PHOTOS.md`) |
+| Street photos from Wikimedia Commons, for the test only | `labels/v3_test` |
+| Los Angeles video, for the test only | `labels/v3_video` |
 
 All of this footage has been used, so it can't serve as a test on unseen streets anymore. Record or download something new for that.
 
@@ -48,11 +51,13 @@ Put these in `data/continuous/`, which Git leaves alone.
 .venv\Scripts\python.exe tools\street_scene.py Train005 Test009 Test028 Train013
 ```
 
-**3. SLICE: Los Angeles street cameras.** CC BY 4.0, https://www.nes.uni-due.de/wp-content/data/slice/. Up to 21 minutes each, day and night, with queues at signals. Never used by LaneWatch, so good for new tests. Five cameras were picked: SR-107 222 and 223, SR-1 224, 225 and 226. The files are under `recordings/Los Angeles/<camera>/<day>/`, and `downloader.py` on that page helps.
+**3. SLICE: Los Angeles street cameras.** CC BY 4.0, https://www.nes.uni-due.de/wp-content/data/slice/. Used as a test: ten recordings of about 20 minutes from SR-107 222 and 223 and SR-1 224, 225 and 226, one by day and one late from each. The labels are in `labels/v3_video`, made before LaneWatch ran on them. Each file in `labels/v3_video/events` names its recording. Save them in `data/continuous/slice/` under the name of the label file. Never train on them.
 
-**4. MEVA.** CC BY 4.0, https://mevadata.org/. Fixed cameras at a training site with actors, 5 minutes each. The picked files are cameras G436 and G341, for example `https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-00.11-05-00.hospital.G436.r13.avi`. The other addresses follow the same pattern: day, then hour, then file name.
+**4. A day on a Montréal street.** CC BY 4.0, https://archive.org/details/terrebonne-king-edward-2024-12-05-full-day. Rue de Terrebonne at King-Edward, December 5, 2024, 8 am to 8:20 pm, 9.1 GB, 1920 x 1080: bike lanes, a parking lane, snow, and dark from the afternoon on. Save it as `data/continuous/montreal/20241205.mp4`. Kept aside as a test. Never train on it.
 
-**5. ComplexVAD.** CC BY-SA 4.0, https://zenodo.org/records/15707073. A campus street in Tampa. Picked: 4201, 4251, 4285 and 4414 from `TestAndAnnotations.zip`.
+**5. MEVA.** CC BY 4.0, https://mevadata.org/. Fixed cameras at a training site with actors, 5 minutes each. The picked files are cameras G436 and G341, for example `https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-07/11/2018-03-07.11-00-00.11-05-00.hospital.G436.r13.avi`. The other addresses follow the same pattern: day, then hour, then file name.
+
+**6. ComplexVAD.** CC BY-SA 4.0, https://zenodo.org/records/15707073. A campus street in Tampa. Picked: 4201, 4251, 4285 and 4414 from `TestAndAnnotations.zip`.
 
 `other_videos.json` lists every picked file, with length, light, weather and, for some, rough times of what happens in it. Those notes were made from sampled pictures and aren't labels.
 
@@ -70,4 +75,4 @@ Read the terms of a source before recording from it.
 
 ## Credits
 
-London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. New York: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, non-commercial, shown smaller and with people blurred. Street Scene: Mitsubishi Electric Research Laboratories, CC BY-SA 4.0.
+London: Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. New York: WSBJ.com 24 hour street webcam, Internet Archive, CC BY-NC-SA 4.0, non-commercial, shown smaller and with people blurred. Street Scene: Mitsubishi Electric Research Laboratories, CC BY-SA 4.0. Los Angeles: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0. Montréal: Internet Archive item terrebonne-king-edward-2024-12-05-full-day, CC BY 4.0. Street photos: `footage/PHOTOS.md`.
