@@ -16,7 +16,7 @@ def setup(cam, net=None):
     from . import lanenet, netlanes
     v, C = background.main_view(cam); n = sum((ROOT / f"data/tracks/{cam}/{k}.json").exists() for k in C); pic = ROOT / f"data/views/{cam}/{v}.png"
     if not pic.exists(): return
-    ground.for_view(cam); f = ROOT / "data/own.json"; own = next((x for x in json.loads(f.read_text(encoding="utf8")) if x["id"] == cam), None) if f.exists() else None; bg = cv2.imread(str(pic))[:, :, ::-1].copy(); net = net or lanenet.get("all"); ln, _ = netlanes.both(net, bg, netlanes.ground_of(cam, v, bg.shape), own["drive"] if own else "left", store.driven(cam, v, C, bg.shape[:2])); ln = netlanes.curb(netlanes.refine(ln, cam, bg.shape[:2]), cam, bg.shape[:2])
+    ground.for_view(cam); f = ROOT / "data/own.json"; own = next((x for x in json.loads(f.read_text(encoding="utf8")) if x["id"] == cam), None) if f.exists() else None; bg = cv2.imread(str(pic))[:, :, ::-1].copy(); net = net or lanenet.get("all"); ln, _ = netlanes.both(net, bg, netlanes.ground_of(cam, v, bg.shape), own["drive"] if own else "left", store.driven(cam, v, C, bg.shape[:2]), cam[:2] == "00"); ln = netlanes.curb(netlanes.refine(ln, cam, bg.shape[:2]), cam, bg.shape[:2])
     o = ROOT / "data/lanes/auto"; o.mkdir(parents=True, exist_ok=True); (o / f"{cam}_{v}.json").write_text(json.dumps(dict(lanes=ln, clips=n))); ground.for_view(cam)
 
 

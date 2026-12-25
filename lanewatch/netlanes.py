@@ -5,7 +5,6 @@
 import json, sys
 from pathlib import Path
 import cv2, numpy as np
-from scipy import ndimage as nd
 from . import lanes as L
 from .background import main_view
 from .lanenet import MAIN, OVER
@@ -13,104 +12,20 @@ from .lanenet import MAIN, OVER
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def spans(m, rows):
-    """Left and right border of a region along rows of the picture (its widest unbroken piece in each row)."""
-    a, b, y = [], [], []
-    for r in rows:
-        x = np.flatnonzero(m[r])
-        if not len(x): continue
-        g = np.flatnonzero(np.diff(x) > 3); s = np.r_[x[0], x[g + 1]]; e = np.r_[x[g], x[-1]]; i = int((e - s).argmax())
-        a.append(s[i] - .5); b.append(e[i] + .5); y.append(r)
-    return np.array(a), np.array(b), np.array(y)
-
-
-def smooth(v, y, tol=1.0):
-    """Few straight pieces that stay within about `tol` of the border."""
-    k = min(9, len(v) // 2 * 2 - 1); v = nd.median_filter(v, k, mode="nearest") if k >= 3 else v; v = nd.gaussian_filter1d(v, 1.2, mode="nearest")
-    p = cv2.approxPolyDP(np.float32(np.stack([v, y], 1))[:, None], tol, False)[:, 0]; return p if len(p) >= 2 else np.float32([[v[0], y[0]], [v[-1], y[-1]]])
-
-
-def edges_of(m):
-    ys, xs = np.nonzero(m); h, w = np.ptp(ys) + 1, np.ptp(xs) + 1; H, W = m.shape
-    if h < 6 and w < 6: return None
-    flat = h < .42 * w; q = m.T if flat else m; r = np.flatnonzero(q.any(1)); a, b, y = spans(q, range(r[-1], r[0] - 1, -1))
-    if len(y) < 5: return None
-    A, B = smooth(a, y), smooth(b, y)
-    if flat:
-        A, B = A[:, ::-1], B[:, ::-1]                        # road runs sideways: start at the end that is nearer to the camera
-        near = A[0, 1] + B[0, 1] >= A[-1, 1] + B[-1, 1]
-        if not near: A, B = A[::-1], B[::-1]
-        d = (A[-1] + B[-1]) - (A[0] + B[0]); s = (B[0] - A[0]); A, B = (A, B) if d[0] * s[1] - d[1] * s[0] > 0 else (B, A)
-    return A, B
-
-
-def lanes_from(maps, shape, least=60):
-    """maps = (main, over, direction) from the network; shape = height, width of the picture."""
-    a, b, d = maps; h, w = a.shape[1:]; sx, sy = shape[1] / w, shape[0] / h; S = np.array([sx, sy]); a = np.stack([cv2.GaussianBlur(x, (0, 0), .8) for x in a]); d = np.stack([cv2.GaussianBlur(x, (0, 0), 2) for x in d])
-    top = a.argmax(0); road = top > 0; e = b[3]; out = []; way = d[1:].argmax(0)
-    # pieces of road between edges; an edge also runs where the type or the driving direction changes
-    key = np.where(road, top * 2 + np.where(np.isin(top, (1, 2)), way, 0), 0); turn = np.zeros((h, w), bool); turn[:, 1:] |= key[:, 1:] != key[:, :-1]; turn[1:] |= key[1:] != key[:-1]
-    wall = np.maximum(e, turn * .8); core = road & (wall < .45); core = nd.binary_opening(core, iterations=1); mark, n = nd.label(core); size = np.bincount(mark.ravel()); small = size < 25; small[0] = False; mark[small[mark]] = 0
-    if not mark.any(): return []
-    ws = cv2.watershed(cv2.cvtColor((255 * np.clip(wall, 0, 1)).astype(np.uint8), cv2.COLOR_GRAY2BGR), np.where(road, mark, mark.max() + 1).astype(np.int32).copy()); ws[(ws > mark.max()) | (ws < 0)] = 0
-    ids = [i for i in np.unique(ws) if i > 0]
-    # join pieces that belong to one lane: same type and hardly an edge between them
-    par = {i: i for i in ids}; find = lambda i: i if par[i] == i else find(par[i]); kind = {i: int(np.bincount(top[ws == i], minlength=6)[1:].argmax() + 1) for i in ids}; dr = {i: float((d[1] - d[2])[ws == i].mean()) for i in ids}
-    big = {i: nd.binary_dilation(ws == i, iterations=2) for i in ids}
-    for x, i in enumerate(ids):
-        for j in ids[x + 1:]:
-            t = big[i] & big[j] & road
-            if t.sum() > 8 and kind[i] == kind[j] and np.median(nd.maximum_filter(e, 3)[t]) < .3 and dr[i] * dr[j] > -.02: par[find(j)] = find(i)
-    for r in {find(i) for i in ids}:
-        m = np.isin(ws, [i for i in ids if find(i) == r]); m = nd.binary_closing(np.pad(m, 4), iterations=3)[4:-4, 4:-4]; lab, k = nd.label(m)
-        if k > 1: m = lab == 1 + np.bincount(lab.ravel())[1:].argmax()
-        if m.sum() < least: continue
-        t = int(np.array([a[c][m].mean() for c in range(1, 6)]).argmax() + 1); E = edges_of(m)
-        if E is None: continue
-        A, B = E; v = d[:, m].mean(1); q = float(a[t][m].mean())
-        out.append(dict(type=MAIN[t], dir="none" if MAIN[t] == "parking" and v[0] > .6 else ("away" if v[1] > v[2] else "toward"), left=(np.round((A + .5) * S, 1)).tolist(), right=(np.round((B + .5) * S, 1)).tolist(), conf=round(q, 2), by="found", area=int(m.sum())))
-    for c, name in enumerate(OVER[:3]):
-        lab, k = nd.label(b[c] > .5)
-        for i in range(1, k + 1):
-            m = lab == i
-            if m.sum() < least: continue
-            E = edges_of(m)
-            if E is None: continue
-            out.append(dict(type=name, dir="none", left=np.round((E[0] + .5) * S, 1).tolist(), right=np.round((E[1] + .5) * S, 1).tolist(), conf=round(float(b[c][m].mean()), 2), by="found", area=int(m.sum())))
-    x = lambda l: np.mean([l["left"][0][0], l["right"][0][0]]); out.sort(key=lambda l: (l["type"] in OVER, x(l)))
-    for i, l in enumerate(out, 1): l["id"] = i
-    return out
-
-
-def both(net, bg, ground=None, drive="left", driven=None):
+def both(net, bg, ground=None, drive="left", driven=None, plate=True):
     """Bands for the lanes, plain shapes for bus stops, crosswalks and keep-clear boxes."""
     from .lanenet import predict
-    return from_maps(predict(net, bg, drive=drive), bg.shape[:2], ground, driven)
+    return from_maps(predict(net, bg, drive=drive), bg.shape[:2], ground, driven, plate)
 
 
-def from_maps(m, shape, ground=None, driven=None):
+def from_maps(m, shape, ground=None, driven=None, plate=True):
+    """plate: the picture has London's name plate along its lower border, so there is no street there."""
     from . import bands
-    ln, info = bands.find(m, shape, ground, driven=driven); k = shape[1] / 352
+    ln, info = bands.find(m, shape, ground, driven=driven, foot=bands.FOOT if plate else 1); k = shape[1] / 352
     M = lambda l: L.raster([l], shape, 1) > 0; ln = [l for l in ln if M(l).sum() > bands.COST["area"] * k * k and l["conf"] > bands.COST["conf"]]
     x = lambda l: (l["type"] in OVER, np.mean([l["left"][0][0], l["right"][0][0]])); ln.sort(key=x)
     for i, l in enumerate(ln, 1): l["id"] = i; l.pop("area", None)
     return ln, info
-
-
-PLAIN = dict(area=170, cover=.35, conf=.5, over="plain")
-
-
-def rest(m, ln, shape):
-    """The bands follow the main road. Lanes the network sees elsewhere (side streets, separated bike lanes, bays) are added with their plain shape,
-    and crossings and bus stops, which don't follow the bands, keep the shape the network gives them."""
-    k = shape[1] / 352; M = lambda l: L.raster([l], shape, 1) > 0; got = np.any([M(l) for l in ln if l["type"] in MAIN] or [np.zeros(shape, bool)], 0); P = lanes_from(m, shape, least=40)
-    if PLAIN["over"] == "plain": ln = [l for l in ln if l["type"] not in ("bus_stop", "crosswalk")]
-    for l in P:
-        a = M(l); n = a.sum()
-        if l["type"] in OVER:
-            if PLAIN["over"] == "plain" and l["type"] in ("bus_stop", "crosswalk") and n > 90 * k * k: ln.append(l)
-        elif n > PLAIN["area"] * k * k and (a & got).sum() < PLAIN["cover"] * n and l["conf"] > PLAIN["conf"]: ln.append({**l, "aside": True}); got |= a
-    return ln
 
 
 def refine(ln, cam, shape):

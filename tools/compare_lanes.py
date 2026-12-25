@@ -14,7 +14,7 @@ def find(net, cam, v, bg, drive, hint):
     N.see = lambda img: hint
     try: over = store.driven(cam, v, main_view(cam)[1], bg.shape[:2])
     except Exception: over = None
-    g = nl.ground_of(cam, v, bg.shape); m = N.predict(net, bg, drive=drive, hint=hint); ln, _ = nl.from_maps(m, bg.shape[:2], g, over); ln = nl.rest(m, ln, bg.shape[:2])
+    g = nl.ground_of(cam, v, bg.shape); m = N.predict(net, bg, drive=drive, hint=hint); ln, _ = nl.from_maps(m, bg.shape[:2], g, over, cam[:2] == "00")
     try: ln = nl.curb(nl.refine(ln, cam, bg.shape[:2]), cam, bg.shape[:2])
     except Exception: pass
     return ln
