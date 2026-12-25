@@ -88,7 +88,26 @@ fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:600;padding:0;mar
 .mark.waiting { border-color: #d9b310; background: #f4d03f }
 .mark.bus_stop, .mark.allowed { border-color: #3f9fd6; background: #7fd0ff }
 .mark.regular { border-color: #c98a00; background: #f0b429 }
-@media (max-width: 480px) { header { gap: 0; height: auto; flex-wrap: wrap } header .logo { width: 100%; height: 40px } nav { gap: 16px; font-size: 15px; white-space: nowrap } nav a { height: 40px } }
+@media (max-width: 480px) { header { gap: 0; height: auto; flex-wrap: wrap } header .logo { width: 100%; height: 40px } nav { gap: 13px; font-size: 14px; white-space: nowrap } nav a { height: 40px } }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 .gap { margin: 2px 0 14px } #main section + section, .foot { margin-top: 36px }
 .streets.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)) }
+/* analyze */
+.lead { max-width: 68ch; margin-top: 4px }
+.an { display: grid; grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); gap: 40px; margin-top: 20px; align-items: start }
+input[type=number] { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px 6px; min-height: 40px; max-width: 100% }
+.an .edit label { display: grid; gap: 3px; font-size: 14px; color: var(--soft) } .an .edit input, .an .edit select { color: var(--ink); width: 100%; font-size: 16px; margin-top: 0 } .an .edit p { margin-top: 6px }
+.pick { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 6px } .pick legend { font-size: 16px } .pick + label, #cut + label { margin-top: 14px } fieldset.pick:not(:first-child) { margin-top: 22px }
+.an .edit .pick label { margin: 0; display: block; position: relative } .an .edit .pick input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+.pick span { display: block; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px 7px; color: var(--ink); font-size: 15px } .pick input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) } .pick input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px }
+.nowrap { flex-wrap: nowrap } .nowrap input { flex: 1 }
+.mine { display: grid; grid-template-columns: 112px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none } .mine img, .mine .ph { width: 112px; height: 64px; object-fit: cover; border-radius: 5px; background: var(--road); display: block } .mine b { display: block; font-weight: 600 } .mine:hover b { text-decoration: underline }
+.dot { font-size: 14px; font-weight: 600 } .dot::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #26a678; margin-right: 6px }
+#red, #runs { margin-top: 36px } #space { margin-top: 28px } #space h3, .cmps h3 { font-size: 16px; margin: 0 0 6px; color: var(--ink) } #gb { width: 84px }
+.run { margin-top: 18px; padding: 16px 18px } .run p { margin: 8px 0 12px } .prog { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin-top: 12px } .prog i { display: block; height: 100%; background: var(--ink); transition: width .5s }
+#tabs:not(:empty) { margin-top: 18px } #res { margin-top: 18px } .pad { padding: 24px 0 } .sum { gap: 28px; align-items: start } .lanesrc { margin-top: 10px } .sum .oth { margin-top: 14px } .gapup { margin-top: 32px }
+.scroll { overflow-x: auto; scrollbar-width: thin } .scroll .oth { max-width: none } .num td { font-variant-numeric: tabular-nums } .oth .hd td { font-weight: 600; padding-top: 16px } .evs td { vertical-align: top; min-width: 84px } .evs td:last-child { min-width: 240px }
+.hrs { display: flex; gap: 6px; align-items: end; margin-top: 10px; overflow-x: auto; padding-bottom: 4px } .hrs div { flex: 1 1 28px; max-width: 64px; min-width: 28px; text-align: center } .hrs i { display: block; background: var(--red); border-radius: 2px 2px 0 0; border-bottom: 1px solid var(--soft) }
+.warn { border-left: 4px solid #c98a00; padding: 4px 0 2px 12px; margin-top: 10px; max-width: 76ch } #red .edit { margin-top: 10px; max-width: 760px } #red .edit input { width: 100% } #red .say { max-width: 48ch }
+.cmps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 32px; margin-top: 22px } .cmpb { display: grid; grid-template-columns: 60px 1fr; align-items: center; position: relative; margin-top: 6px } .cmpb { display: flex; gap: 8px } .cmpb span:first-child { width: 56px; flex: none } .cmpb i { height: 24px; background: var(--red); border-radius: 2px; flex: none } .cmpb i.before { opacity: .5 }
+@media (max-width: 900px) { .an, .sum { grid-template-columns: minmax(0, 1fr) } }

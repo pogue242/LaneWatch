@@ -35,9 +35,7 @@ const same = (p, q) => { const w = Math.min(p[2], q[2]) - Math.max(p[0], q[0]), 
 // ---------- streets
 async function streets(my) {
   const L = await api('cameras'); if (my !== turn) return; document.title = 'LaneWatch';
-  main.innerHTML = `<div class="top"><div><h1>Streets</h1><p class="soft">${L.length} cameras. Pick one to see its lanes and what blocks them.</p></div><div class="row"><input type="search" id="find" placeholder="Find a street" aria-label="Find a street"><button id="new">Add a camera</button></div></div><form class="edit add" id="add" hidden><div><label>Name<input type="text" id="an" placeholder="Main St at 5th Ave" required></label><label>Video file or stream address<input type="text" id="as" placeholder="C:\\videos\\monday.mp4 or rtsp://..." required></label></div><div><label>People drive on the<select id="ad"><option value="right">right</option><option value="left">left</option></select></label><label>When the file starts, if you know<input type="datetime-local" id="at"></label></div><div class="row"><button class="main">Add</button><button type="button" id="ax">Cancel</button><span class="soft small">Use only cameras you are allowed to record. Reading a file takes about as long as the video.</span></div></form><div class="streets"></div>`;
-  $('#new').onclick = () => { $('#add').hidden = false; $('#an').focus() }; $('#ax').onclick = () => $('#add').hidden = true;
-  $('#add').onsubmit = async e => { e.preventDefault(); try { await api('add', {name:$('#an').value, source:$('#as').value, drive:$('#ad').value, start:$('#at').value || null, tz:Intl.DateTimeFormat().resolvedOptions().timeZone}); toast('Added. It shows up here in a moment.'); setTimeout(route, 4000) } catch (x) { toast(x.message) } };
+  main.innerHTML = `<div class="top"><div><h1>Streets</h1><p class="soft">${L.length} cameras. Pick one to see its lanes and what blocks them.</p></div><div class="row"><input type="search" id="find" placeholder="Find a street" aria-label="Find a street"><a class="btn" href="#/analyze">Analyze a street</a></div></div><div class="streets"></div>`;
   const draw = () => {
     const q = $('#find').value.toLowerCase(), R = L.filter(c => c.name.toLowerCase().includes(q));
     $('.streets').innerHTML = R.map(c => c.busy ? `<div class="street"><div class="pic busy"><span>${esc(c.state)}</span></div><b>${place(c)}</b><span class="soft small">Just added</span></div>` : `<div class="street"><a class="go" href="#/c/${encodeURIComponent(c.id)}" aria-label="${esc(c.name)}"><div class="pic"><img loading="lazy" alt="" src="/media/empty/${encodeURIComponent(c.id)}">${c.now ? `<span class="flag">${c.now === 1 ? 'Blocked' : c.now + ' blockages'} at last look</span>` : ''}</div></a><b>${place(c)}</b><span class="soft small">${c.blockages ? c.blockages + (c.blockages === 1 ? ' blockage' : ' blockages') + ' logged' : 'No blockage logged'}${c.regular ? ', regular parking' : ''}</span></div>`).join('') || '<p class="soft">No street by that name.</p>';
@@ -47,7 +45,8 @@ async function streets(my) {
 
 // ---------- one street
 async function street(id, my) {
-  let c = await api('camera/' + id); if (my !== turn) return; document.title = c.name + ' · LaneWatch';
+  const fix = id.endsWith('/lanes'); if (fix) id = id.slice(0, -6); const want = location.hash;
+  let c = await api('camera/' + id); if (my !== turn) return; id = c.id; document.title = c.name + ' · LaneWatch';
   const S = {seg:0, look:null, ev:null, filter:store.get('filter', 'blocking'), lanes:store.get('lanes', true), boxes:store.get('boxes', true), edit:null, tr:null};
   let raf, timer, segs, cache = {};
   stop = () => { cancelAnimationFrame(raf); clearInterval(timer); onkeydown = null };
@@ -55,7 +54,7 @@ async function street(id, my) {
   const good = l => l.status === 'ok' || l.status === 'poor';
   const lane = i => c.lanes.find(l => l.id === i);
 
-  main.innerHTML = `<div class="top" style="margin:0"><div><h1>${place(c)}</h1><p class="soft" id="sub"></p></div><div class="row"><button id="fix">Fix lanes</button><select id="save" aria-label="Export"><option value="">Export</option><option value="events">What stood in the road (CSV)</option><option value="passes">Vehicles passed (CSV)</option><option value="hours">Time blocked per hour (CSV)</option></select></div></div>
+  main.innerHTML = `<div class="top" style="margin:0"><div><h1>${place(c)}</h1><p class="soft" id="sub"></p></div><div class="row">${c.side ? `<select id="sd" aria-label="Period"><option value="before" ${c.side === 'before' ? 'selected' : ''}>Before the redesign</option><option value="after" ${c.side === 'after' ? 'selected' : ''}>After the redesign</option></select>` : ''}${c.study ? `<a class="btn" href="#/analyze/${encodeURIComponent(id.replace(/\.(before|after)$/, ''))}">Results</a>` : ''}<button id="fix">Fix lanes</button><select id="save" aria-label="Export"><option value="">Export</option><option value="events">What stood in the road (CSV)</option><option value="passes">Vehicles passed (CSV)</option><option value="hours">Time blocked per hour (CSV)</option></select></div></div>
   <div class="view"><div><div class="stage" style="aspect-ratio:${c.width}/${c.height}"><video muted playsinline loop autoplay></video><img alt="The road without traffic" hidden><svg viewBox="0 0 ${c.width} ${c.height}" preserveAspectRatio="none"><g id="glanes"></g><g id="gbox"></g><g id="gedit"></g></svg><div class="msg" hidden></div></div>
   <div class="controls" id="ctl"><button id="prev" aria-label="Earlier look">‹</button><button id="play">Pause</button><button id="next" aria-label="Later look">›</button><input type="range" id="scrub" aria-label="Look" min="0"><span id="when"></span></div>
   <div class="key" id="key"></div></div><aside id="side"></aside></div>
@@ -77,7 +76,7 @@ async function street(id, my) {
 
   const OCC = 'Occupied means that a vehicle stands in the lane, also in a queue. It stays when it is still there in the next look, or when others go past it with nothing ahead of it. Blocked is a judgment that also depends on what the lane is for. ';
   function sub() {
-    const w = {hand:'Lanes drawn by an AI agent.', fixed:'Lanes fixed by you.', found:'Lanes found by the system, not checked.'}[c.source] || '';
+    const w = {hand:'Lanes drawn by an AI agent.', fixed:'Lanes fixed by you.', found:'Lanes found by the system, not checked.', copied:'Lanes copied from before the redesign, not checked.', none:'No lanes for this side yet.', user:'Lanes checked by you.'}[c.source] || '';
     $('#sub').textContent = (long(c) ? c.about + ' ' : c.place === 'London' ? 'The camera shows about 10 seconds every 5 minutes. ' : 'Continuous video. ') + w + (!long(c) && c.clips > c.looks.length ? ` ${c.looks.length} of ${c.clips} recordings checked so far.` : '');
     $('#foot').textContent = OCC + (long(c) ? '' : 'Between looks nobody is watching, so times are "at least" and shares are estimates from many looks. The range allows for that, not for mistakes by the system. ') + 'Vehicles are never recognized from one street to another, and plates and faces are not read. ' + (c.credit || '');
     const t = [...new Set(c.lanes.map(l => l.type))]; $('#key').innerHTML = t.map(t => `<span><i style="border-color:${COLOR[t]};background:${COLOR[t]}55"></i>${TYPE[t]}</span>`).join('') + `<button class="push small" id="tg" style="min-height:32px;padding:4px 10px 2px">${S.lanes ? 'Hide lanes' : 'Show lanes'}</button>`;
@@ -214,10 +213,12 @@ async function street(id, my) {
   };
 
   function fresh(n) { const old = S.look?.key, e = S.ev; c = n; cache = {}; cut(); S.seg = Math.min(S.seg, segs.length - 1); S.ev = e && c.events.find(x => Math.abs(x.first - e.first) < 1 && x.lane === e.lane) || null; S.look = c.looks.find(l => l.key === old) || seg().ok.at(-1); sub(); side(); timelines(); show(S.look); wait() }
-  let poll; function wait() { clearTimeout(poll); if (c.updating) poll = setTimeout(async () => { if (location.hash !== '#/c/' + id) return; if (S.edit) return wait(); try { const n = await api('camera/' + id); if (!n.updating) fresh(n); else wait() } catch { wait() } }, 2000) }
+  let poll; function wait() { clearTimeout(poll); if (c.updating) poll = setTimeout(async () => { if (location.hash !== want) return; if (S.edit) return wait(); try { const n = await api('camera/' + id); if (!n.updating) fresh(n); else wait() } catch { wait() } }, 2000) }
+  if ($('#sd')) $('#sd').onchange = e => location.hash = '#/c/' + encodeURIComponent(id.replace(/\.(before|after)$/, '')) + '.' + e.target.value;
+  if (!c.looks.some(good)) { sub(); $('#side').innerHTML = '<p class="soft">No footage that can be judged from this period yet.</p>'; $('.view > div').hidden = true; return }
   cut(); S.seg = long(c) ? 0 : segs.length - 1; while (S.seg > 0 && !segs[S.seg].ok.length) S.seg--;
   if (!c.events.some(e => group(e) === S.filter)) S.filter = 'blocking';
-  sub(); side(); timelines(); const b = c.events.filter(e => e.verdict === 'blocking' && e.last >= seg().a && e.first <= seg().b); show(seg().ok.at(long(c) ? 0 : -1)); lanes(); frame();
+  sub(); side(); timelines(); const b = c.events.filter(e => e.verdict === 'blocking' && e.last >= seg().a && e.first <= seg().b); show(seg().ok.at(long(c) ? 0 : -1)); lanes(); frame(); if (fix) $('#fix').click();
   if (!long(c)) timer = setInterval(async () => {                      // follow the camera while the newest look is on screen
     if (S.edit || document.hidden) return; try { const n = await api('camera/' + id); if (n.looks.at(-1).key === c.looks.at(-1).key) return; const at_end = S.look === seg().ok.at(-1) && S.seg === segs.length - 1 && !S.ev; fresh(n); if (at_end) { S.seg = segs.length - 1; timelines(); side(); show(seg().ok.at(-1)) } } catch {} }, 30000);
 }
@@ -306,14 +307,14 @@ async function live(one, my) {
 
 // ---------- before and after
 async function compare(my) {
-  document.title = 'Before and after · LaneWatch'; const L = (await api('cameras')).filter(c => c.clock !== false); if (my !== turn) return; const cams = {}, get = async i => cams[i] ??= await api('camera/' + i);
+  document.title = 'Before and after · LaneWatch'; const L = (await api('cameras')).filter(c => c.clock !== false && !c.study); if (my !== turn) return; const cams = {}, get = async i => cams[i] ??= await api('camera/' + i);
   const iso = t => { const d = new Date(t * 1000), p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/London', hour12:false, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'}).formatToParts(d).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}T${p.hour === '24' ? '00' : p.hour}:${p.minute}` };
   const un = s => { let t = Date.parse(s + 'Z') / 1000; const d = Date.parse(iso(t) + 'Z') / 1000 - t; return t - d };
   if (!L.length) return main.innerHTML = '<h1>Before and after</h1><p class="soft">There is no dated footage yet.</p>';
   const a = Math.min(...L.map(c => c.first)), b = Math.max(...L.map(c => c.last)) + 60, mid = (a + b) / 2;
   const F = store.get('compare', null) || {s:'', l:null, c:'', k:null, d:[iso(a), iso(mid), iso(mid), iso(b)]};
   const opt = (v, none) => (none ? `<option value="">None</option>` : '') + L.slice().sort((x, y) => x.name.localeCompare(y.name)).map(c => `<option value="${c.id}" ${c.id === v ? 'selected' : ''}>${esc(c.name)}</option>`).join('');
-  main.innerHTML = `<h1>Before and after</h1><p class="soft" style="max-width:68ch;margin-top:4px">Measures how much of the time a lane was occupied before and after a change, and takes away what happened on a street where nothing changed.</p>
+  main.innerHTML = `<h1>Before and after</h1><p class="soft" style="max-width:68ch;margin-top:4px">Measures how much of the time a lane was occupied before and after a change, and takes away what happened on a street where nothing changed. This is for the London cameras. For a street of your own, set the redesign date on <a href="#/analyze" class="yes1">its page under Analyze</a>.</p>
   <div class="cmp"><form><fieldset><legend>Measure</legend><select id="wh" aria-label="Measure">${Object.entries(WHAT).map(([k, n]) => `<option value="${k}" ${k === (F.w || 'stood') ? 'selected' : ''}>${n}</option>`).join('')}</select></fieldset><fieldset><legend>Street that changed</legend><select id="cs" aria-label="Street"><option value="">Pick a street</option>${opt(F.s)}</select><select id="cl" aria-label="Lane"></select></fieldset><fieldset><legend>Control street</legend><select id="cc" aria-label="Control street">${opt(F.c, true)}</select><select id="ck" aria-label="Control lane"></select></fieldset>
   <fieldset><legend>Before</legend><div class="two"><label>From<input type="datetime-local" id="d0" value="${F.d[0]}"></label><label>To<input type="datetime-local" id="d1" value="${F.d[1]}"></label></div></fieldset><fieldset><legend>After</legend><div class="two"><label>From<input type="datetime-local" id="d2" value="${F.d[2]}"></label><label>To<input type="datetime-local" id="d3" value="${F.d[3]}"></label></div></fieldset><p class="soft small">London time. Footage runs from ${new Date(a * 1000).toLocaleString('en-US', {timeZone:'Europe/London', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})} to ${new Date(b * 1000).toLocaleString('en-US', {timeZone:'Europe/London', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'})}. Only the same times of day are compared.</p></form><section id="res" aria-live="polite"></section></div>`;
   const typeOf = async () => $('#cs').value && (await get($('#cs').value)).lanes.find(l => l.id == $('#cl').value)?.type;
@@ -335,7 +336,7 @@ async function compare(my) {
 }
 
 async function route() {
-  stop(); stop = () => {}; const my = ++turn, h = decodeURIComponent(location.hash.slice(2)); $('#nav-compare').classList.toggle('on', h === 'compare'); const lv = h === 'live' || h.startsWith('live/'); $('#nav-live').classList.toggle('on', lv); $('#nav-streets').classList.toggle('on', h !== 'compare' && !lv); scrollTo(0, 0);
-  try { if (h === 'compare') await compare(my); else if (lv) await live(h.slice(5), my); else if (h.startsWith('c/')) await street(h.slice(2), my); else await streets(my) } catch (e) { main.innerHTML = `<h1>That didn't work</h1><p class="soft">${esc(e.message)}</p>` }
+  stop(); stop = () => {}; const my = ++turn, h = decodeURIComponent(location.hash.slice(2)); $('#nav-compare').classList.toggle('on', h === 'compare'); const lv = h === 'live' || h.startsWith('live/'); $('#nav-live').classList.toggle('on', lv); const an = h === 'analyze' || h.startsWith('analyze/'); $('#nav-analyze').classList.toggle('on', an); $('#nav-streets').classList.toggle('on', h !== 'compare' && !lv && !an); scrollTo(0, 0);
+  try { if (h === 'compare') await compare(my); else if (an) await analyze(h.slice(8), my); else if (lv) await live(h.slice(5), my); else if (h.startsWith('c/')) await street(h.slice(2), my); else await streets(my) } catch (e) { main.innerHTML = `<h1>That didn't work</h1><p class="soft">${esc(e.message)}</p>` }
 }
 addEventListener('hashchange', route); route();
