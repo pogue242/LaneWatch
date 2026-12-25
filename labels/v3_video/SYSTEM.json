@@ -30,7 +30,7 @@
   "lanewatch/view.py": "18e1039080d1cdb162068bf321233443d88fa0a7199e3ddcac2f7c78ab57448d",
   "lanewatch/work.py": "1c4cf71a2c3ee2b5e620ead93ebfb1b6c1d1571729470d654d86555a049239a9",
   "tools/video_test.py": "2ec891f05c914dd848869ecbb2219591bd3588a4689482e7b5f7b2bdf389a596",
-  "tools/photo_test.py": "bb59511ba78f77dbd77cd09f7951ab1edd28a40612be38e0939eedccb7a3985f",
+  "tools/photo_test.py": "bdfbd109d79b90fffde95e51eaa3df0ede402ae729bedd493df715e6cbf5e3a0",
   "models/lanenet2_moreall.pt": "680ac1abdf30363a4143a8eb90fe6aace97fa83ca191a71f82ab26ee4bf34968"
  }
 }

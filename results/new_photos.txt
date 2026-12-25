@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "tools\photo_test.py", line 25, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "tools\photo_test.py", line 13, in main
+    assert {f.name for f in files} == set(lock) and all(hashlib.sha256(f.read_bytes()).hexdigest() == lock[f.name] for f in files), "a label was changed after it was locked"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: a label was changed after it was locked

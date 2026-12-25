@@ -10,7 +10,8 @@ from lanewatch import lanenet as N, lanes as L, netlanes as nl
 
 def main():
     lock = json.loads((F / "LOCK.json").read_text())["sha256"]; files = sorted((F / "lanes").glob("*.json"))
-    assert {f.name for f in files} == set(lock) and all(hashlib.sha256(f.read_bytes()).hexdigest() == lock[f.name] for f in files), "a label was changed after it was locked"
+    for name, h in lock.items(): assert hashlib.sha256((R / "data/views" / name if name.endswith(".png") else F / "lanes" / name).read_bytes()).hexdigest() == h, f"{name} was changed after it was locked"
+    assert all(f.name in lock for f in files), "a label isn't locked"
     for fold in ("all", "moreall"):
         net = N.get(fold); rows = []; print(f"\nlanenet2_{fold}.pt")
         for f in files:
