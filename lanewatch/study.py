@@ -457,7 +457,7 @@ class Run:
         s.src.close(); s.src.note = ""; s.live["phase"] = "judging"
         if done or k: s.judge(wait=True)
         n = s.d.execute("select count(*) from pieces where study=?", (s.n,)).fetchone()[0]; whole = s.row["kind"] == "file" and x is False
-        s.set(state="done" if n else "failed", ended=time.time(), note=s.row["note"] if n and whole else (s.row["note"] or ("" if s.row["kind"] != "file" else "Stopped before the end of the file.")) if n else "No pictures could be read.")
+        s.set(state="done" if n else "failed", ended=time.time(), note=s.row["note"] if n and whole else (s.row["note"] or ("" if s.row["kind"] != "file" else "Stopped before the end of the file.")) if n else "Stopped before the first pictures were in." if s.row["state"] == "stopping" else "No pictures could be read.")
 
 
 def run(n):
