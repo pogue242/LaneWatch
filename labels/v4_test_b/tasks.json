@@ -1,0 +1,236 @@
+{
+ "at_567": {
+  "city": "Austin",
+  "place": "COLORADO ST / 10TH ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/567.jpg"
+ },
+ "at_291": {
+  "city": "Austin",
+  "place": "BRAZOS ST / 3RD ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/291.jpg"
+ },
+ "at_691": {
+  "city": "Austin",
+  "place": "12TH ST / SAN JACINTO BLVD",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/691.jpg"
+ },
+ "at_585": {
+  "city": "Austin",
+  "place": "GUADALUPE ST / 8TH ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/585.jpg"
+ },
+ "at_350": {
+  "city": "Austin",
+  "place": "5TH ST / NUECES ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/350.jpg"
+ },
+ "at_560": {
+  "city": "Austin",
+  "place": "COLORADO ST / 9TH ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/560.jpg"
+ },
+ "at_351": {
+  "city": "Austin",
+  "place": "6TH ST / GUADALUPE ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/351.jpg"
+ },
+ "at_132": {
+  "city": "Austin",
+  "place": "6TH ST / LAVACA ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/132.jpg"
+ },
+ "at_131": {
+  "city": "Austin",
+  "place": "7TH ST / SAN JACINTO BLVD",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/131.jpg"
+ },
+ "at_564": {
+  "city": "Austin",
+  "place": "7TH ST / COLORADO ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/564.jpg"
+ },
+ "at_133": {
+  "city": "Austin",
+  "place": "6TH ST / CONGRESS AVE",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/133.jpg"
+ },
+ "at_349": {
+  "city": "Austin",
+  "place": "6TH ST / NUECES ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/349.jpg"
+ },
+ "at_353": {
+  "city": "Austin",
+  "place": "5TH ST / LAVACA ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/353.jpg"
+ },
+ "at_6": {
+  "city": "Austin",
+  "place": "LAVACA ST / 3RD ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/6.jpg"
+ },
+ "at_559": {
+  "city": "Austin",
+  "place": "8TH ST / COLORADO ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/559.jpg"
+ },
+ "at_352": {
+  "city": "Austin",
+  "place": "5TH ST / GUADALUPE ST",
+  "shape": [
+   540,
+   960
+  ],
+  "source": "https://cctv.austinmobility.io/image/352.jpg"
+ },
+ "to_8018": {
+  "city": "Toronto",
+  "place": "BAY ST / RICHMOND ST W",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8018.jpg"
+ },
+ "to_8200": {
+  "city": "Toronto",
+  "place": "YONGE ST / KING ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8200.jpg"
+ },
+ "to_8037": {
+  "city": "Toronto",
+  "place": "BAY ST / COLLEGE ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8037.jpg"
+ },
+ "to_8148": {
+  "city": "Toronto",
+  "place": "UNIVERSITY AVE / KING ST W",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8148.jpg"
+ },
+ "to_8199": {
+  "city": "Toronto",
+  "place": "YONGE ST / KING ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8199.jpg"
+ },
+ "to_8015": {
+  "city": "Toronto",
+  "place": "ADELAIDE ST W / SIMCOE ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8015.jpg"
+ },
+ "to_8012": {
+  "city": "Toronto",
+  "place": "ADELAIDE ST E / CHURCH ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8012.jpg"
+ },
+ "to_8004": {
+  "city": "Toronto",
+  "place": "UNIVERSITY AVE / FRONT ST W / YORK ST",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8004.jpg"
+ },
+ "to_8014": {
+  "city": "Toronto",
+  "place": "UNIVERSITY AVE / ADELAIDE ST W",
+  "shape": [
+   720,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8014.jpg"
+ },
+ "to_8033": {
+  "city": "Toronto",
+  "place": "UNIVERSITY AVE / DUNDAS ST",
+  "shape": [
+   655,
+   960
+  ],
+  "source": "https://opendata.toronto.ca/transportation/tmc/rescucameraimages/CameraImages/loc8033.jpg"
+ }
+}
