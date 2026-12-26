@@ -1,0 +1,108 @@
+{
+ "video": "data/continuous/california/solvang_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1104.9
+ ],
+ "view": "ca_solvang",
+ "picture": [
+  960,
+  640
+ ],
+ "events": [
+  {
+   "start": 0,
+   "end": 1104.9,
+   "box": [
+    364,
+    54,
+    422,
+    78
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Pickup or van side by side with other cars in front of a building at the far upper right; never moves.",
+   "note": "Off-street lot or angled street parking, can't tell which; it blocks no lane either way."
+  },
+  {
+   "start": 0,
+   "end": 815,
+   "box": [
+    320,
+    37,
+    366,
+    54
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Light sedan in the same row, leaves at about 815.",
+   "note": "Lot or street parking: can't tell. End to about 10 s."
+  },
+  {
+   "start": 835,
+   "end": 1104.9,
+   "box": [
+    322,
+    38,
+    366,
+    54
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "",
+   "proof": "A darker car takes the same place at about 835 and stays.",
+   "note": "Lot or street parking: can't tell. Start to about 10 s."
+  },
+  {
+   "start": 0,
+   "end": 285,
+   "box": [
+    289,
+    32,
+    334,
+    50
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Dark SUV in the same row; lights on from about 165, backs out at about 285.",
+   "note": "Lot or street parking: can't tell."
+  },
+  {
+   "start": 285,
+   "end": 1104.9,
+   "box": [
+    290,
+    34,
+    334,
+    48
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Light sedan in the same row, stays to the end.",
+   "note": "May have stood there earlier, hidden by the dark SUV."
+  },
+  {
+   "start": 878,
+   "end": 908,
+   "box": [
+    285,
+    33,
+    330,
+    54
+   ],
+   "type": "car",
+   "allowed": "can't tell",
+   "free": "",
+   "proof": "SUV with lights on stops in the aisle beside the row for about 30 s.",
+   "note": "Likely waiting inside the lot, but I can't tell whether the aisle is a street."
+  }
+ ],
+ "queues": "Approach toward the camera: left-turn lane 215-285 (about 70 s, the longest), through lane 530-585 with 5 or more cars, also 735-775 and 1028-1055. A queue at a farther signal, away from the camera, too small to time.",
+ "notes": "People standing at the right around 900-1050 are not vehicles. The far row is small and partly behind lights and a tree."
+}

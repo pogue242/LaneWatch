@@ -1,0 +1,17 @@
+{
+ "video": "data/continuous/california/bakersfield_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1111.1
+ ],
+ "view": "ca_bakersfield",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [],
+ "queues": "At the far signal at the upper left edge brake lights of several cars show during red; too small to count or time. The near approach had no wait of 20 s that I could see. Cars on 8th St wait outside the picture (headlights about 1008-1033).",
+ "notes": "Nothing stands on the road 20 s or more apart from queues. Cars at the gas station are off the street. A stop at the far upper left edge (above y=80) could be missed. Break of 4 s in the stream at 819."
+}

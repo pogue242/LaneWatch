@@ -1,0 +1,17 @@
+{
+ "video": "data/continuous/california/chico_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1110.0
+ ],
+ "view": "ca_chico",
+ "picture": [
+  960,
+  640
+ ],
+ "events": [],
+ "queues": "Main street toward the camera, at the near signal (bottom of the picture) and before the junction: longest about 30-35 s, up to about 3 vehicles. Right side street about 25 s (121-146).",
+ "notes": "Nothing stands on the road 20 s or more apart from queues. The car lot and gas station are off the street. A dark shape near (620,240) under a building at the right side street can't be made out and is not listed. Break of 4 s in the stream at 516."
+}

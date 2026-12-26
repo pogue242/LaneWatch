@@ -7,3 +7,5 @@ Six street cameras of the California Department of Transportation in five towns 
 How they are labeled (an AI agent, by eye; no person has checked them): one typical picture per minute, all looked at; `tools/find_stays.py` lists what stands still, from pixels alone; each of those is looked at one by one. Same format and rules as `labels/v3_video`.
 
 `events/*.json`: `start` and `end` in seconds of the video; boxes and lanes in a picture 960 pixels wide.
+
+Result of labeling: no blockage. Three buses at bus stops, a truck and several parked cars that stay long, one stop that can't be settled, and queues of up to 108 s at the signals. So this part can only show false alarms, not whether blockages are found. In Coronado the parked cars stand along an unmarked curb, so by the drawing rules they are inside the travel lane; they are "allowed", and calling them blocking is a mistake.

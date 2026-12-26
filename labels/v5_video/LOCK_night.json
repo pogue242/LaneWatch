@@ -1,0 +1,31 @@
+{
+ "locked": "2026-12-25 23:21",
+ "rule": "Never train or tune on them. Score once.",
+ "labels_by": "an AI agent, by eye, without seeing the system's answers; checked by a second look at the doubtful spots; no person has checked them",
+ "files": {
+  "data/continuous/california/bakersfield_night_20261225_224211.mkv": "ac2bc5953967e3889432a939ef26fc6898db4f518405707a4fec1739f658a375",
+  "data/continuous/california/chico_night_20261225_224211.mkv": "172a810edb22838aaa62cfebc9a8fd7119a3123e3d0bbd5b71e368e0ea25b615",
+  "data/continuous/california/coronado_night_20261225_224211.mkv": "698c7e7cbb4b22403968f05cea9a7b308465dd4e6cf7b9484e86e53a92d64287",
+  "data/continuous/california/emeryville_east_night_20261225_224211.mkv": "2c062a613c1e4da4bbbd8e61f8a00e39e066d240d558ed9543f3bbca509a45f4",
+  "data/continuous/california/emeryville_west_night_20261225_224211.mkv": "f1cd958333034f9fe36fcf8cb642cff688d9bbf0aed1ee08ed6dea1376795aa2",
+  "data/continuous/california/solvang_night_20261225_224211.mkv": "85374872787bb8e9c903c3822d086fdbac0a0ecb276c59fe072780d8af2470b8",
+  "data/views/ca_bakersfield/0.png": "68cfaf9fccf1514e305deba6cc018be9801215434e4fd239bd75476fdf9ea368",
+  "data/views/ca_chico/0.png": "35829f8977b0e9c4935f0a575287ecd77a2aba83fbc6cda498ea86f0a5e9ae46",
+  "data/views/ca_coronado/0.png": "990f25e76057e44c8ef7104c3f78f781d02cecf60d984668bce0405c1812ab74",
+  "data/views/ca_emeryville_east/0.png": "b5a21484c6141d827b6eebaae85e83eea2ca9925a6665c04c1dd600b951d9698",
+  "data/views/ca_emeryville_west/0.png": "764925ef85a5ceca675c092b990fa2829c2bdc7fc4ed1e12968b02f2796069db",
+  "data/views/ca_solvang/0.png": "658eeb7f1885d2ea5c61d897d92f1079b9aa081974074329cdaa5d0cd5431b13",
+  "labels/v5_video/events/bakersfield_night.json": "e22723575c936bf59c01cea15001e3aa39cfc8e60f34b6bdb5c8483cd83bc26a",
+  "labels/v5_video/events/chico_night.json": "81ea2e7df7ea38fb306cb8c15420e4834f9b7db671a375c7c43a1ddb38a276d2",
+  "labels/v5_video/events/coronado_night.json": "e7dec00cac533b05ae178b77804ef6e2b64d3e85f612c133ba2bb6a84aaf627e",
+  "labels/v5_video/events/emeryville_east_night.json": "0cf26ea332c0e4ee7dec643be568aa7ad7c0915eeb95d9915aa400cde76177d6",
+  "labels/v5_video/events/emeryville_west_night.json": "d46d62fbe03706047fd793589b51d3ae364c1daa79980c7aa0cd695b71dc4135",
+  "labels/v5_video/events/solvang_night.json": "7d92fdeb370a35ee1f4f9e713f38963c7302a159a403992578eec6edf543e4e6",
+  "labels/v5_video/lanes/ca_bakersfield_0.json": "2ff1bbbff0ed48edc359b593ba053577839bb3521e99ed309d96d0de1a226173",
+  "labels/v5_video/lanes/ca_chico_0.json": "2a7cf3aafd9c1eccb40d3a02cf7042ca53356ab21d833e88872da2ad55a39205",
+  "labels/v5_video/lanes/ca_coronado_0.json": "ee5cbe0f3d50b91c895f554f14325c6d37723f3f8b5205167e061287ec72061f",
+  "labels/v5_video/lanes/ca_emeryville_east_0.json": "837c2131fec0e6de647d750a6c261b1752e6ab1129c67f517020a1cc514a692c",
+  "labels/v5_video/lanes/ca_emeryville_west_0.json": "3b49fc1217e8b74ea90aa1e75329aa7f976bee3bee0a7a83f8cac20d159f6001",
+  "labels/v5_video/lanes/ca_solvang_0.json": "915d9aa81764cc3368f4a2f53ed70054f8a6c5cd3555b9302795842b002c569b"
+ }
+}

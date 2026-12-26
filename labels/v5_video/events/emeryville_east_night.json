@@ -1,0 +1,63 @@
+{
+ "video": "data/continuous/california/emeryville_east_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1110.2
+ ],
+ "view": "ca_emeryville_east",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [
+  {
+   "start": 155,
+   "end": 917,
+   "box": [
+    156,
+    120,
+    211,
+    183
+   ],
+   "type": "bus",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Stands with its flashers on in the marked bay at the left curb, behind a second bay; traffic passes on its left.",
+   "note": "Pulls out at about 917, then waits at the red light in the travel lane from about 926 to 987 (queue)."
+  },
+  {
+   "start": 166,
+   "end": 451,
+   "box": [
+    416,
+    104,
+    514,
+    163
+   ],
+   "type": "bus",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Long bus in the strip between the solid white line and the right curb, with words on the ground; people wait on the sidewalk there.",
+   "note": "I can't read the words; taken for a bus stop."
+  },
+  {
+   "start": 612,
+   "end": 719,
+   "box": [
+    191,
+    155,
+    270,
+    288
+   ],
+   "type": "bus",
+   "allowed": "yes",
+   "free": "",
+   "proof": "Stands in the front marked bay at the left curb, flashers on; still there after the signal turned green, then leaves.",
+   "note": "Part of the time the signal was red as well, so it is a stop and a wait in one."
+  }
+ ],
+ "queues": "Approach toward the camera (40th St): longest about 100 s, left-turn lane 456-555 and right/through lanes 620-719; up to about 5-6 vehicles. Bus from the bay waits 926-987.",
+ "notes": "The car beside the shop at the left edge is off the street and is not listed. People with scooters and strollers on the right curb around 800-850 are not vehicles. Short breaks of 2-4 s in the stream at 131, 882, 887, 897 and 994."
+}

@@ -1,0 +1,63 @@
+{
+ "video": "data/continuous/california/coronado_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1109.0
+ ],
+ "view": "ca_coronado",
+ "picture": [
+  960,
+  720
+ ],
+ "events": [
+  {
+   "start": 0,
+   "end": 1109.0,
+   "box": [
+    628,
+    133,
+    735,
+    220
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "most",
+   "proof": "SUV or pickup without lights along the left curb, never moves; cars pass beside it.",
+   "note": "No sign seen; normal curb parking on this street. The red curb by the corner ends before it as far as I can see."
+  },
+  {
+   "start": 0,
+   "end": 1109.0,
+   "box": [
+    752,
+    95,
+    806,
+    150
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "most",
+   "proof": "Dark car in the same row at the curb; shows up in the headlights of passing cars, never moves.",
+   "note": "Very dark; box to about 5 px."
+  },
+  {
+   "start": 0,
+   "end": 1109.0,
+   "box": [
+    805,
+    80,
+    848,
+    140
+   ],
+   "type": "car",
+   "allowed": "yes",
+   "free": "most",
+   "proof": "Another vehicle in the same row, partly behind the agency's logo; seen in passing headlights.",
+   "note": "Least sure of the three: mostly hidden, and there may be more cars behind it."
+  }
+ ],
+ "queues": "Short: at most about 15 s, 1-2 cars.",
+ "notes": "The dark object at the left edge is a pole or cabinet, not a vehicle. Very dark view."
+}

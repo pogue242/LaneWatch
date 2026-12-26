@@ -1,0 +1,33 @@
+{
+ "video": "data/continuous/california/emeryville_west_night_20261225_224211.mkv",
+ "source": "Caltrans public stream",
+ "when": "2026-12-25 19:42:11",
+ "covered": [
+  0,
+  1109.1
+ ],
+ "view": "ca_emeryville_west",
+ "picture": [
+  960,
+  540
+ ],
+ "events": [
+  {
+   "start": 0,
+   "end": 1109.1,
+   "box": [
+    243,
+    125,
+    257,
+    141
+   ],
+   "type": "truck",
+   "allowed": "yes",
+   "free": "most",
+   "proof": "Box truck beyond the next junction, never moves; stands at the curb behind a curb that sticks out while traffic passes it.",
+   "note": "Only about 14 px wide. Fairly, not fully, sure that it is a parking place."
+  }
+ ],
+ "queues": "Approach toward the camera: left-turn lane 175-284 (about 108 s, the longest) and 985-1078; a bus and 3 cars 70-146; up to about 8 vehicles near 1081. Next junction, away from the camera: left-turn pocket 191-288 (about 97 s), 321-388, 401-485, 531-613, 741-831.",
+ "notes": "Cars behind the fence on the right are in an off-street lot. Short breaks of 4 s in the stream at 125 and 157."
+}
