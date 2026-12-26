@@ -33,13 +33,16 @@ def main(src, pick):
         if cam in T: continue
         u = re.sub(r"/\d+px-", "/960px-", x["thumb"]); det = det or Detector("ustc-community/dfine-large-obj365", device="cpu")
         try: b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "street-lane-research/1.0 (generic script)"}), timeout=40).read()
-        except Exception as e: print("could not load", i, e); time.sleep(15); continue
+        except Exception as e:
+            print("could not load", i, e); time.sleep(15)
+            if getattr(e, "code", 0) in (403, 429): print("the site asks to stop, so stopping"); break
+            continue
         im = cv2.imdecode(np.frombuffer(b, np.uint8), 1)
         if im is None: continue
         if im.shape[1] > 960: im = cv2.resize(im, (960, round(im.shape[0] * 960 / im.shape[1])), interpolation=cv2.INTER_AREA)
         im = im[:, :, ::-1].copy(); n = clean(im, det); o = R / f"data/views/{cam}/0.png"; o.parent.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(o), im[:, :, ::-1])
         T[cam] = dict(doubt=.5, credit=x["artist"] or "unknown author", title=x["title"].removeprefix("File:"), source=x["page"], license=x["license"], license_url=x["license_url"], changes="made smaller, people and plates blurred")
-        f.write_text(json.dumps(T, indent=1, ensure_ascii=False), encoding="utf8"); print(i, cam, im.shape[1], "x", im.shape[0], n, "places blurred", flush=True); time.sleep(1)
+        f.write_text(json.dumps(T, indent=1, ensure_ascii=False), encoding="utf8"); print(i, cam, im.shape[1], "x", im.shape[0], n, "places blurred", flush=True); time.sleep(5)
     from photo_credits import write
     write(); print(len(T), "pictures")
 

@@ -40,6 +40,9 @@ def outline(m, W, H):
     i = np.arange(len(r)) if side else np.arange(len(r))[::-1]; A, B = (np.stack([e, r + .5], 1)[i][:, ::-1 if side else 1] * [W / w, H / h] for e in (np.minimum(*E), np.maximum(*E))); return A, B
 
 
+CLEAR = dict(p=.75, fit=.75, long=.35, rest=.9, eat=.6, area=250)          # tuned on streets left out of the training (bike lanes 56 right, before 52)
+
+
 def clear(maps, ln, shape):
     """Bike and bus lanes that the network sees clearly but that no band fits, mostly because nothing measured the camera: take their outline from the map itself."""
     from .bands import thin
@@ -48,17 +51,17 @@ def clear(maps, ln, shape):
         j = MAIN.index(ty); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((best == j).astype("u1"), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), connectivity=4)
         for i in sorted(range(1, n), key=lambda i: -st[i, 4]):
             m = lab == i; p = float(a[j][m].mean())
-            if st[i, 4] < 250 * (w / 352) ** 2 or p < .75 or (o := outline(m, W, H)) is None: continue
+            if st[i, 4] < CLEAR["area"] * (w / 352) ** 2 or p < CLEAR["p"] or (o := outline(m, W, H)) is None: continue
             long = np.hypot(*np.diff((o[0] + o[1]) / 2, axis=0).T).sum()
-            if long < .35 * min(H, W) or long < np.median(np.hypot(*(o[1] - o[0]).T)): continue          # a patch, not a lane
+            if long < CLEAR["long"] * min(H, W) or long < np.median(np.hypot(*(o[1] - o[0]).T)): continue          # a patch, not a lane
             q = dict(type=ty, left=thin(o[0], W), right=thin(o[1], W), conf=round(p, 2), by="found"); g = mask(q)
-            if (g & m).sum() < .75 * (g | m).sum(): continue
+            if (g & m).sum() < CLEAR["fit"] * (g | m).sum(): continue
             F = [(l, f) for l in ln if l["type"] in MAIN and (f := mask(l)).any()]; both_ = lambda f: (f & g).sum(); same = [(l, f) for l, f in F if l["type"] == ty]
             if any(both_(f) > .6 * (f | g).sum() for _, f in same) or ty == "bus" and sum(both_(f) > .25 * g.sum() for _, f in same) > 1: continue
-            out = [l for l, f in F if both_(f) > (.5 * min(f.sum(), g.sum()) if l["type"] == ty else .6 * f.sum())]; rest = np.zeros_like(g)
+            out = [l for l, f in F if both_(f) > (.5 * min(f.sum(), g.sum()) if l["type"] == ty else CLEAR["eat"] * f.sum())]; rest = np.zeros_like(g)
             for l, f in F:
                 if l not in out: rest |= f
-            if (rest & g).sum() > .35 * g.sum(): continue
+            if (rest & g).sum() > CLEAR["rest"] * g.sum(): continue
             way = d[:, m].mean(1); q["dir"] = "away" if way[1] >= way[2] else "toward"; ln = [l for l in ln if l not in out] + [q]
     return ln
 
