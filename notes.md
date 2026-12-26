@@ -17,3 +17,10 @@
 - **Longer real video with labels** would help a lot, since 10-second clips can't show a whole blockage: UA-DETRAC, MEVA, Urban Tracker, Street Scene and similar sets. Check each license.
 - **3D models:** Objaverse on Hugging Face has detailed cars, buses, trucks, bikes and scooters, most of them free to use with credit. Quality varies a lot, so look at each one. Poly Haven (free, no credit needed) has apartment fronts, street lamps, hydrants, shutters, trees and plenty of asphalt and brick, plus real skies.
 - **Blender 5.3.1** is in `C:/Users/pogue/Blender`. Run it without a window for rendering, or `python C:/Users/pogue/Blender/start.py a` for a connected one.
+
+## December 25, 2026, evening: other detectors, picture cameras, new test cities
+
+- **Detectors.** Same number of boxes, differences to dfine-large-obj365: RF-DETR large +1.3 points on New York (-7.5 to +13.2), +1.1 on London (-1.1 to +3.5); on Street Scene it sees 97.2% of 93 standing vehicles, today's 89.5%. It has no van, cone or dumpster, so it runs next to today's (`DETECTOR=Roboflow/rf-detr-large+`). LW-DETR and the other D-FINE models: no clear gain.
+- **RF-DETR end to end** (`tools/thin_test.py`, 14 labeled New York hours, 12 blockages; these labels were also used for choosing rules). One picture every 2 s: 6 of 12 found, 6 of 10 entries right; today's 5 of 12 and 6 of 9. Every 16 s: 4 of 12 and 6 of 6; today's 2 of 12 and 3 of 3. One more found, one more false alarm: not enough to switch. Full video wasn't tried with it.
+- **Test cities.** Austin (public domain, 1080p, a new picture every 5 minutes) and Toronto (Open Government Licence, 320x240, a new picture every few minutes) can test lanes, not short stops. `labels/v4_test`: 26 streets, drawn by two AI agents, locked. On four streets both drew, 23 of 26 lanes match.
+- **Too many programs on one card.** Four lane finders at once filled the card, and everything stood still for minutes. Streets now take turns, and nothing starts with less than 6 GB of memory free.
