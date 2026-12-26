@@ -91,6 +91,60 @@ From Wikimedia Commons, made smaller, with the people and license plates that we
 | `data/views/cc_4fd6748e/0.png` | Pi.1415926535 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Bike_and_bus_lane_in_Union_Square,_August_2018.JPG |
 | `data/views/cc_e7678ebb/0.png` | Pi.1415926535 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bike_and_bus_lanes_on_Washington_Street,_October_2020.jpg |
 
+## For training, December 2026
+
+| Picture | By | License | Source |
+|---|---|---|---|
+| `data/views/cc_fd34c06f/0.png` | Ken Lund from Reno, Nevada, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Windsor,_Ontario_(21150074694).jpg |
+| `data/views/cc_b4d91dc1/0.png` | Ken Lund from Reno, Nevada, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Windsor,_Ontario_(21585898539).jpg |
+| `data/views/cc_c9225404/0.png` | G. Edward Johnson | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Downtown_Claremore_OK_2026-05-24_13-01-02.jpg |
+| `data/views/cc_210e4d84/0.png` | Tdorante10 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:44th_Dr_21st_St_td_(2023-06-26)_09_-_Cycle_Lanes.jpg |
+| `data/views/cc_b40d3395/0.png` | Toni.lg | CC0 | https://commons.wikimedia.org/wiki/File:Boylston_Street_Bike_Lane_at_Copley_Square.jpg |
+| `data/views/cc_e10eb392/0.png` | Ingolfson | CC0 | https://commons.wikimedia.org/wiki/File:Brigham_Creek_Road,_Whenuapai_2018-05.jpg |
+| `data/views/cc_50bcdf68/0.png` | Dietmar Rabich | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Coesfelder_Stra%C3%9Fe_--_2012_--_3964.jpg |
+| `data/views/cc_ef585c3e/0.png` | Eric Fischer | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Parking-protected_bike_lane_on_55th_Street_(38633830956).jpg |
+| `data/views/cc_342968b2/0.png` | Eric Fischer | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Protected_bike_lane_and_%22P%22_marking_for_parking_(38216150706).jpg |
+| `data/views/cc_d4158847/0.png` | Andre Carrotflower | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:20150705_-_13_-_Collingwood,_Ont._-_Hurontario_Street_-_Morning_on_the_Main_Drag.jpg |
+| `data/views/cc_f39f246e/0.png` | HowardSF at English Wikipedia | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:AcworthGeorgia.jpg |
+| `data/views/cc_eccf39cb/0.png` | Glenlarson | Public domain | https://commons.wikimedia.org/wiki/File:Alberta_mainstreet_Didsbury_018.jpg |
+| `data/views/cc_262d6f24/0.png` | Gregbaker | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Athens_Main_St.jpg |
+| `data/views/cc_5138eb1f/0.png` | Connor M. Mah | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Daysland_Main_Street_2012.JPG |
+| `data/views/cc_4f3e33f0/0.png` | Daniel Paquet from Regina, Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Foam_Lake_Main_Street_(2429571106).jpg |
+| `data/views/cc_f3ee6258/0.png` | User:Themightyquill | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:FraserHwy-1way.jpg |
+| `data/views/cc_7e955110/0.png` | Tomwsulcer | CC0 | https://commons.wikimedia.org/wiki/File:Half_Moon_Bay_California_Main_Street.jpg |
+| `data/views/cc_3ac2d26a/0.png` | ggbaker | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Main_St_in_Athens_-_panoramio.jpg |
+| `data/views/cc_b1dad1ed/0.png` | Fife Club | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Main_Street_Northport.jpg |
+| `data/views/cc_6a8111c2/0.png` | Leonard J. DeFrancisci | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Main_Street_in_Sag_Harbor,_New_York_001.jpg |
+| `data/views/cc_d033951f/0.png` | Own work | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Mainstreet_Lac_La_Biche.jpg |
+| `data/views/cc_fd304dd2/0.png` | Photo by and ©2010 Dustin M. Ramsey (Kralizec!) | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:North_Baltimore,_Ohio_as_viewed_from_Main_Street-026866.JPG |
+| `data/views/cc_02eed5f3/0.png` | Ken Lund from Reno, Nevada, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Tillsonburg,_Ontario_(21588018260).jpg |
+| `data/views/cc_dc52c787/0.png` | formulanone from Huntsville, United States | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:US51_and_MS16_-_Canton%27s_Main_Street_(41644693382).jpg |
+| `data/views/cc_1ef2e119/0.png` | James Badger from Calgary, Canada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Whitehorse_Main_Street_(22340225379).jpg |
+| `data/views/cc_5d153520/0.png` | DanTD | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:07_-_Jefferson_Avenue_SIR;_2017-11-14.jpg |
+| `data/views/cc_647f6287/0.png` | Andrew Bossi | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:7701_-_Ephrata_-_StateSt_near_WalnutSt.JPG |
+| `data/views/cc_3f0cf8d3/0.png` | Mr. Matté (if there is an issue with this image, contact me using this image's C | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Approaching_western_terminus_of_PA_212_from_south,_Sept._2023.jpg |
+| `data/views/cc_1869aef9/0.png` | Eric Fischer | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Cobblestone_street_(28286073158).jpg |
+| `data/views/cc_3dab57b3/0.png` | Jeangagnon | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Copropriete_Cote_Jardin_St-Vallier.jpg |
+| `data/views/cc_d85e963a/0.png` | Robert Ashworth from Bellingham, WA., USA | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Looking_East_on_Rivera_Street,_San_Francisco.jpg |
+| `data/views/cc_8dfc28cb/0.png` | Martin1009 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:ML-Pfau.jpg |
+| `data/views/cc_801179c7/0.png` | Bobak at en.wikipedia | CC BY-SA 2.5 | https://commons.wikimedia.org/wiki/File:MPLSskyway11-25-05.jpg |
+| `data/views/cc_686dbbe1/0.png` | Wilfredo Rodríguez (Wilfredor) | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Motorcycle_parked_on_4e_Avenue,_Limoilou,_Quebec_City.jpg |
+| `data/views/cc_62cfee48/0.png` | Wilhelm Zimmerling PAR | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Ruhland,_Friedrich-Engels-Str._in_Ruhland,_bei_Nr._11,_Blick_nach_Osten_02.jpg |
+| `data/views/cc_e312a3a8/0.png` | Steven Pavlov | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Sumner,_WA_%E2%80%94_Phoenix_Masonic_Lodge.jpg |
+| `data/views/cc_e5742b01/0.png` | Ximonic (Simo Räsänen) | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Tilkuntie_in_Pakkala,_Vantaa,_Finland,_2022_December.jpg |
+| `data/views/cc_cb0df3f4/0.png` | formulanone from Huntsville, United States | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:US43sAL118eRoad-AL253nLeft-US43sAL171sRightSigns_(24787791787).jpg |
+| `data/views/cc_4f48766c/0.png` | waferboard | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:171231-096-1024px_(39109837784).jpg |
+| `data/views/cc_7d13b15a/0.png` | QFSE Media | CC BY-SA 3.0 nz | https://commons.wikimedia.org/wiki/File:1_abaconda_marine_parade_cars_maunganui.jpg |
+| `data/views/cc_1e29d700/0.png` | William Matheson from Bedford, Nova Scotia, Canada | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Aug06-vol4_165_(223823263).jpg |
+| `data/views/cc_87b3810b/0.png` | Eric Fischer | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Diagonal_parking_on_street_(43594426442).jpg |
+| `data/views/cc_4a22429e/0.png` | Michael Rivera | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Florida_I10wb_rest_area_30041_parking_area.jpg |
+| `data/views/cc_240c4bf0/0.png` | mjb84 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Grand_Falls_NB_downtown.jpg |
+| `data/views/cc_21726403/0.png` | Ken Lund from Reno, Nevada, USA | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Guelph,_Ontario_(21828694442).jpg |
+| `data/views/cc_dc9f5c56/0.png` | Pokemonprime | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Harrison_St,_Cocoa,_Florida.jpg |
+| `data/views/cc_4b5de7f1/0.png` | XeresNelro | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Historic_Building,_Bayfield,_Ontario.jpg |
+| `data/views/cc_155d388f/0.png` | Tino Rossini from Toronto, Canada | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Queen_St._(26296830966).jpg |
+| `data/views/cc_b65a3ffb/0.png` | Eric Fischer | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Bus_lane_full_of_parked_cars_(24399891948).jpg |
+
 ## For the locked test
 
 | Picture | By | License | Source |
