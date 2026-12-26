@@ -125,9 +125,25 @@ Labeled first, scored once.
 
 The full list is in `results/new_videos.txt`. The mistakes were fixed afterwards, see the next section. A new clean test hasn't been done since.
 
-**13 US street photos** (lanes only, December 25)
+**Austin and Toronto** (lanes only, 26 streets, one picture each, at dusk and at night, December 25). Two cities it had never seen. Most lanes are still missed or wrong.
 
 | | Lane network before | Now |
+|---|---|---|
+| Lanes with the right place and type | 21 of 173 (12%) | 31 of 173 (18%) |
+| Lanes it drew that aren't right | 59 of 80 | 56 of 87 |
+| Austin, at dusk | 18 of 107 | 22 of 107 |
+| Toronto, at night | 3 of 66 | 9 of 66 |
+| Travel lanes | 12 of 79 | 17 of 79 |
+| Bus lanes | 2 of 4 | 3 of 4 |
+| Bike lanes | 0 of 15 | 2 of 15 |
+| Parking lanes | 0 of 13 | 0 of 13 |
+| Crosswalks | 5 of 43 | 5 of 43 |
+
+With this few streets the gain isn't certain: 6 points more, likely between 1 fewer and 14 more. The other tests below were done with older lane networks.
+
+**13 US street photos** (lanes only, December 25)
+
+| | First lane network | Second |
 |---|---|---|
 | Lanes with the right place and type | 5 of 40 | 18 of 40 |
 | Lanes it drew that aren't right | 19 of 24 | 9 of 27 |

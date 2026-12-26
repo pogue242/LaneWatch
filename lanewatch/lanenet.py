@@ -2,6 +2,7 @@
   train: python -m lanewatch.lanenet train [fold] [minutes]     fold 0-3 leaves a quarter of the build cameras out; 'all' uses every one
   train: python -m lanewatch.lanenet train more0 [minutes]      the same with every drawn street (MORE): more0 to more3 leave a quarter out, 'moreall' uses every one
   train: python -m lanewatch.lanenet train dino0 [minutes]      the second form with a large pretrained picture model (DINOv2, Apache 2.0) beside the small one: dino0 to dino3, dinoall
+  python -m lanewatch.lanenet pack dinoall                       after training: keep only what was learned, in two files that fit in git
 The first form learns only from the 129 build cameras (labels/lanes). The 45 held-out cameras and 40 later streets were tests until December 2026.
 They are spent, so the second form learns from them, too. A test on unseen streets needs new ones.
 """
@@ -14,7 +15,7 @@ MAIN = ["none", "travel", "bus", "bike", "parking", "loading"]
 OVER = ["bus_stop", "crosswalk", "junction", "edge"]
 HINT = 15                               # what the street model sees (lanewatch/street.py), given to the network as extra pictures
 SIZE = (416, 512)                       # height, width the network sees
-USED = "moreall"                        # the network the system uses
+USED = "dinoall"                        # the network the system uses
 SKIP = 255
 MORE = ["labels/lanes", "labels/heldout", "labels/v2/fresh/lanes", "labels/lanes_us", "labels/v3/lanes"]
 MEAN, STD = np.float32([.485, .456, .406]), np.float32([.229, .224, .225])
@@ -192,8 +193,21 @@ def train(fold="all", minutes=20, batch=2, seed=0):
     if V: print("left-out cameras:", score(ema.eval(), V))
 
 
+def base():
+    """The large picture model as it was published. The first time it is downloaded (346 MB), after that it is read from models/hf."""
+    import timm; return {"v." + k: v.half() for k, v in timm.create_model(BIG, pretrained=True, num_classes=0, dynamic_img_size=True, cache_dir=str(ROOT / "models/hf")).state_dict().items()}
+
+
+def pack(fold):
+    """Only what was learned here, in two files under 100 MB, so they fit in git: the rest is the published model, unchanged."""
+    f = ROOT / f"models/lanenet2_{fold}.pt"; w = torch.load(f, map_location="cpu"); b = base(); w = {k: v for k, v in w.items() if k not in b or not torch.equal(v, b[k])}
+    torch.save({k: v for k, v in w.items() if k[:2] == "v."}, f.with_suffix(".large.pt")); torch.save({k: v for k, v in w.items() if k[:2] != "v."}, f)
+
+
 def get(fold=USED):
-    n = Net(False, big=fold.startswith("dino")); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in torch.load(ROOT / f"models/lanenet2_{fold}.pt", map_location="cpu").items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
+    f = ROOT / f"models/lanenet2_{fold}.pt"; w = torch.load(f, map_location="cpu"); g = f.with_suffix(".large.pt")
+    if g.exists(): w = {**base(), **torch.load(g, map_location="cpu"), **w}
+    n = Net(False, big=fold.startswith("dino")); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in w.items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
 
 
-if __name__ == "__main__": train(sys.argv[2] if len(sys.argv) > 2 else "all", float(sys.argv[3]) if len(sys.argv) > 3 else 20)
+if __name__ == "__main__": pack(sys.argv[2]) if sys.argv[1:2] == ["pack"] else train(sys.argv[2] if len(sys.argv) > 2 else "all", float(sys.argv[3]) if len(sys.argv) > 3 else 20)
