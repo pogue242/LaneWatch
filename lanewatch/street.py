@@ -11,7 +11,7 @@ KEEP = ["Bike Lane", "Crosswalk - Plain", "Lane Marking - Crosswalk", "Parking",
 class Street:
     def __init__(s, dev=None):
         from transformers import Mask2FormerForUniversalSegmentation as M
-        s.dev = dev or ("cuda" if torch.cuda.is_available() and torch.cuda.mem_get_info()[0] > 3 * 2**30 else "cpu")          # on a full card everything slows to a crawl, also the programs of others; s.shape = None; s.m = M.from_pretrained(NAME, cache_dir=str(ROOT / "models/hf"), local_files_only=True).eval().to(s.dev)
+        s.dev = dev or ("cuda" if torch.cuda.is_available() and torch.cuda.mem_get_info()[0] > 3 * 2**30 else "cpu"); s.shape = None; s.m = M.from_pretrained(NAME, cache_dir=str(ROOT / "models/hf"), local_files_only=True).eval().to(s.dev)          # on a full card everything slows to a crawl, also the programs of others
         n = {v: int(k) for k, v in s.m.config.id2label.items()}; s.ix = [n[k] for k in KEEP if k in n]; s.names = [k for k in KEEP if k in n]
 
     @torch.inference_mode()

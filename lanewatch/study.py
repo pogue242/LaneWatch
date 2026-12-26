@@ -500,15 +500,22 @@ def judge(cam):
     from . import store, work, background
     with alone(f"judge_{cam}"):
         d = store.db(); K = [r["key"] for r in d.execute("select key from pieces where camera=? and video=0", (cam,))]; v = background.main_view(cam)[0]; n = len(list((ROOT / f"data/tracks/{cam}").rglob("*.jpg"))); f = ROOT / f"data/state/setup/{cam}_{v}"; had = int(f.read_text()) if f.exists() else 0
-        if (n >= 2 * had or not had) and had < 20 and n:                # lanes and the size of the street, again whenever there is twice as much traffic
-            os.environ.setdefault("LANE_DEVICE", "cpu")
-            if (ROOT / f"data/lanes/fixed/{cam}_{v}.json").exists():
-                if n >= 4: from . import ground; ground.for_view(cam)
-            else:
-                with alone("lanes"): work.setup(cam)                    # the lane finder needs 4 GB of memory and every core, so streets take turns
-            f.parent.mkdir(parents=True, exist_ok=True); f.write_text(str(n))
+        if (n >= 2 * had or not had) and had < 20 and n: lanes_again(cam, v, n, f)
         print(*store.rebuild(cam), flush=True)
         for k in K: (ROOT / f"data/clips/{cam}/{k}.mp4").unlink(missing_ok=True)
+
+
+def lanes_again(cam, v, n, f):
+    """Lanes and the size of the street, again whenever there is twice as much traffic. When this fails, the footage is judged all the same, and the page says so."""
+    os.environ.setdefault("LANE_DEVICE", "cpu"); f.parent.mkdir(parents=True, exist_ok=True); bad = DIR / f"lanes_{cam}.failed"
+    try:
+        from . import work
+        if (ROOT / f"data/lanes/fixed/{cam}_{v}.json").exists():
+            if n >= 4: from . import ground; ground.for_view(cam)
+        else:
+            with alone("lanes"): work.setup(cam)                    # the lane finder needs 4 GB of memory and every core, so streets take turns
+        f.write_text(str(n)); bad.unlink(missing_ok=True)
+    except Exception as e: import traceback; traceback.print_exc(); bad.write_text(f"{type(e).__name__}: {e}")
 
 
 def redoing(cam):

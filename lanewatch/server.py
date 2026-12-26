@@ -227,7 +227,7 @@ class Web(BaseHTTPRequestHandler):
             if not study.street(i): raise KeyError(i)
             sd = [x[0] for x in store.sides(i)]
             if P[0] == "results":
-                G = [results.Log(i, x, n) for x in sd]; return s.send(dict(camera=i, sides=[g.summary() for g in G], updating=(REDO / i).exists() or (study.DIR / f"judge_{i}.lock").exists(), redesign=store.redesign(i)))
+                G = [results.Log(i, x, n) for x in sd]; return s.send(dict(camera=i, sides=[g.summary() for g in G], updating=(REDO / i).exists() or (study.DIR / f"judge_{i}.lock").exists(), failed=(study.DIR / f"lanes_{i}.failed").exists(), redesign=store.redesign(i)))
             if P[0] == "report": return s.send(results.report(i, n), "text/html; charset=utf-8", extra=[("Content-Disposition", f'{"attachment" if q.get("save") else "inline"}; filename="lanewatch-{i}-report.html"')])
             return s.send(results.table([results.Log(i, x, n) for x in sd], P[2]), "text/csv; charset=utf-8", extra=[("Content-Disposition", f'attachment; filename="lanewatch-{i}-{P[2]}.csv"')])
         if P[0] == "redesign": return s.send(results.compare(i))
