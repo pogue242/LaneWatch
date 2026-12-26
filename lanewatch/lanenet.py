@@ -17,7 +17,8 @@ HINT = 15                               # what the street model sees (lanewatch/
 SIZE = (416, 512)                       # height, width the network sees
 USED = "dinoall"                        # the network the system uses
 SKIP = 255
-MORE = ["labels/lanes", "labels/heldout", "labels/v2/fresh/lanes", "labels/lanes_us", "labels/v3/lanes"]
+BIGS = ("dino", "park")          # networks with the large picture model; park: also learned from the photos of December 2026 with parking bays and bike lanes
+MORE = ["labels/lanes", "labels/heldout", "labels/v2/fresh/lanes", "labels/lanes_us", "labels/v3/lanes", "labels/v5/lanes"]
 MEAN, STD = np.float32([.485, .456, .406]), np.float32([.229, .224, .225])
 
 
@@ -146,7 +147,9 @@ def left_out(fold):
     if fold[4:] == "all": return []
     f = ROOT / "models/folds_more.json"
     if not f.exists(): f.write_text(json.dumps([[Path(p).relative_to(ROOT).as_posix() for p in q] for q in folds(drawn())], indent=0))
-    return [str(ROOT / p) for p in json.loads(f.read_text())[int(fold[4:])] if (ROOT / p).exists()]
+    mine = [str(ROOT / p) for p in json.loads(f.read_text())[int(fold[4:])] if (ROOT / p).exists()]
+    if fold.startswith("park"): mine += folds([p for p in drawn() if "/v5/" in Path(p).as_posix()])[int(fold[4:])]          # the photos of December 2026 are split too: dino0 to dino3 never saw any of them
+    return mine
 
 
 def score(net, D):
@@ -163,8 +166,8 @@ def score(net, D):
 
 def train(fold="all", minutes=20, batch=2, seed=0):
     from .light import keep; keep()
-    big = fold.startswith("dino")
-    if fold.startswith(("more", "dino")): files = drawn(); val = left_out(fold); files = [f for f in files if not big or fold[4:] == "all" or f in {x for i in range(4) for x in left_out(f"dino{i}")}]          # the same streets as more0 to more3, so the two can be compared
+    big = fold.startswith(BIGS)
+    if fold.startswith(("more",) + BIGS): files = drawn(); val = left_out(fold); same = {x for i in range(4) for x in left_out(f"{fold[:4]}{i}")}; files = [f for f in files if not big or fold[4:] == "all" or f in same]          # the same streets as more0 to more3, so the two can be compared
     else: files = [str(p) for p in (ROOT / "labels/lanes").glob("*.json")]; val = [] if fold == "all" else folds(files)[int(fold)]
     dev = "cuda"; D = load([f for f in files if f not in val]); V = load(val); print(len(D), "to learn from,", len(V), "left out", flush=True)
     torch.manual_seed(seed); rng = np.random.default_rng(seed); net = Net(big=big).to(dev); back = list(net.b.parameters()); deep = [p for p in net.v.parameters() if p.requires_grad] if big else []; ids = {id(p) for p in back} | ({id(p) for p in net.v.parameters()} if big else set())
@@ -207,7 +210,7 @@ def pack(fold):
 def get(fold=USED):
     f = ROOT / f"models/lanenet2_{fold}.pt"; w = torch.load(f, map_location="cpu"); g = f.with_suffix(".large.pt")
     if g.exists(): w = {**base(), **torch.load(g, map_location="cpu"), **w}
-    n = Net(False, big=fold.startswith("dino")); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in w.items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
+    n = Net(False, big=fold.startswith(BIGS)); n.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in w.items()}); return n.to(os.environ.get("LANE_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")).eval()
 
 
 if __name__ == "__main__": pack(sys.argv[2]) if sys.argv[1:2] == ["pack"] else train(sys.argv[2] if len(sys.argv) > 2 else "all", float(sys.argv[3]) if len(sys.argv) > 3 else 20)

@@ -1,6 +1,7 @@
 """The test on continuous video that nothing was trained or tuned on (labels/v3_video). Written before the system ran on any of it. Run once, score once.
   python tools/video_test.py run       follow the vehicles, find the lanes, judge the stops, all with the system as it is
   python tools/video_test.py score     compare with the labels; writes nothing
+Another test of the same kind: VIDEO_TEST=labels/v5_video in front (California, December 2026).
 It keeps its own log in data/state/video_test, so the results on the page aren't touched.
 
 What counts
@@ -11,7 +12,7 @@ What counts
 import hashlib, json, os, sys
 from collections import Counter
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; F = R / "labels/v3_video"; O = R / "data/state/video_test"
+R = Path(__file__).resolve().parent.parent; F = R / os.environ.get("VIDEO_TEST", "labels/v3_video"); O = R / ("data/state/video_test" if F.name == "v3_video" else "data/state/video_test_" + F.name)
 os.environ["LANE_DB"] = str(O / "log.db"); sys.path.insert(0, str(R)); sys.path.insert(0, str(R / "tools"))
 UN = "can't be settled"
 CREDIT = dict(me="Video: MEVA data set, Kitware and IARPA, CC BY 4.0, joined, shown smaller and with people blurred.", SR="Video: SLICE data set, University of Duisburg-Essen, from Caltrans cameras, CC BY 4.0, shown smaller and with people blurred.", te="Video: Rue de Terrebonne and King-Edward, December 5, 2024, Internet Archive, CC BY 4.0, shown smaller and with people blurred.")
@@ -26,9 +27,14 @@ def locked():
     return [json.loads(p.read_text(encoding="utf8")) | dict(id=p.stem) for p in sorted(F.glob("events/*.json"))]
 
 
+def zone(j): return "America/Los_Angeles" if j.get("view", "")[:3] == "ca_" else "America/New_York"
+
+
 def camera(j):
     """The recordings of one camera belong together. One of them looks somewhere else (SR1_224_late), so it is a camera of its own."""
-    i = j["id"]; return "own_test_" + (i if i.endswith("224_late") or i[:2] not in ("SR", "me") else i.rsplit("_", 1)[0]).lower()
+    i = j["id"]
+    if j.get("view", "")[:3] == "ca_": return "own_test_" + j["view"] + "_" + i.rsplit("_", 1)[1]          # by night and by day: the lanes are found again each time
+    return "own_test_" + (i if i.endswith("224_late") or i[:2] not in ("SR", "me") else i.rsplit("_", 1)[0]).lower()
 
 
 def parts(j):
@@ -52,7 +58,7 @@ def run():
     from lanewatch import add, long as V
     J = locked(); O.mkdir(parents=True, exist_ok=True); det = None
     for j in J:
-        cam = camera(j); add.save(cam, name="Test: " + j["id"].replace("_", " "), place="Test", tz="America/New_York", clock=False, drive="right", about="Held-out test video.", credit=CREDIT[j["id"][:2]])
+        cam = camera(j); add.save(cam, name="Test: " + j["id"].replace("_", " "), place="Test", tz=zone(j), clock=False, drive="right", about="Held-out test video.", credit="Video: California Department of Transportation (Caltrans), shown smaller and with people blurred." if j.get("view", "")[:3] == "ca_" else CREDIT[j["id"][:2]])
         for key, a, b in parts(j):
             if (R / f"data/tracks/{cam}/{key}.json").exists(): continue
             if det is None:

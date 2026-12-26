@@ -1,0 +1,56 @@
+{
+ "ca_emeryville_east": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "40th St at San Pablo Ave, Emeryville, looking east, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ },
+ "ca_emeryville_west": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "40th St at San Pablo Ave, Emeryville, looking west, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ },
+ "ca_bakersfield": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "SR-204 at 8th St, Bakersfield, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ },
+ "ca_solvang": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "SR-246 at Alisal Rd, Solvang, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ },
+ "ca_chico": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "SR-32 at Main St, Chico, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ },
+ "ca_coronado": {
+  "doubt": 0.5,
+  "credit": "California Department of Transportation (Caltrans)",
+  "title": "SR-282 at 4th St and Alameda Blvd, Coronado, evening of 2026-12-25",
+  "source": "https://cwwp2.dot.ca.gov/vm/streamlist.htm",
+  "license": "Public domain in general, see the conditions",
+  "license_url": "https://dot.ca.gov/conditions-of-use",
+  "changes": "typical picture of 18 minutes, made smaller"
+ }
+}
