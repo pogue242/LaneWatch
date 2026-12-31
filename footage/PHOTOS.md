@@ -1,6 +1,6 @@
 # Street photos
 
-From Wikimedia Commons, made smaller, with the people and license plates that were detected blurred. Each photo keeps its own license.
+From Wikimedia Commons, made smaller, with the people and license plates that were detected blurred. On December 31, 2026 they were blurred again, more thoroughly, and all looked at. Each photo keeps its own license.
 
 ## For training
 

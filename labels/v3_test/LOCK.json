@@ -1,5 +1,5 @@
 {
- "note": "13 street photos drawn on 2026-12-25 by an agent, before any lane network saw them, picked at random from 39. Never train on them. Score once.",
+ "note": "13 street photos drawn on 2026-12-25 by an agent, before any lane network saw them, picked at random from 39. Never train on them. Score once. On 2026-12-31, after this test had been used, plates and people in the pictures were blurred again and more thoroughly, because the first blurring had missed some plates. The hashes of the pictures below are those of the new versions. The networks in this repository were trained and tested on the earlier versions; the lanes and labels didn't change. The stronger blurring hides some lanes, so a new run can score differently from the printed results.",
  "sha256": {
   "cc_054079b9_0.json": "8baf87b80656778c88e6650d38fc14964fe09581dc3560155aef6d4d022cf7ed",
   "cc_1ffc8c37_0.json": "7afcba79d05b9fd5333e81999cc3d5c70207449cee4e7e7c8c0f170421505e7c",

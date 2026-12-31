@@ -18,6 +18,10 @@ __pycache__/
 !/data/clips/0000*/20261224/
 /data/views/**/*.npz
 /data/views/**/*_look_*.jpg
+# pictures and results of live city cameras stay on this computer
+/data/views/own_s_*/
+/data/views/ca_*/
+/data/lanes/*/own_s_*
 # the short clips that were labeled by eye are added by name (git add -f)
 
 # models: only the lane networks that were trained here

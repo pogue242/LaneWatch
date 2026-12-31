@@ -222,10 +222,18 @@ It doesn't read plates or faces and doesn't follow anyone from one street to ano
 | Los Angeles video, for the test only | SLICE data set, University of Duisburg-Essen, from Caltrans cameras | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shown smaller, people blurred |
 | Indiana video, for the test only | MEVA data set, Kitware and IARPA | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Joined, shown smaller, people blurred |
 | Montréal video, for the test only | Internet Archive, Rue de Terrebonne at King-Edward | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Shown smaller, people blurred |
-| Street photos | Wikimedia Commons | A license for each photo, all listed in [footage/PHOTOS.md](footage/PHOTOS.md). Made smaller, people and plates blurred |
+| Street photos | Wikimedia Commons | A license for each photo, all listed in [footage/PHOTOS.md](footage/PHOTOS.md). Made smaller, people and plates blurred. On December 31, 2026 they were blurred again and more thoroughly; the networks saw the earlier versions |
+| Austin pictures (`data/views/at_*`) | City of Austin, Texas - data.austintexas.gov | Public domain. People and plates blurred |
+| Toronto pictures (`data/views/to_*`) | City of Toronto traffic cameras | Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-license/) |
+| Seattle pictures (`data/streams`) | Seattle Department of Transportation cameras | Theirs. Not covered by the terms of this project |
+| California recordings | California Department of Transportation (Caltrans) | Not in this repository, only the labels (`labels/v5_video`) |
+| New York City camera pictures | New York City Department of Transportation | Not in this repository. The city reserves all rights |
 | Vehicle detector | D-FINE | Apache 2.0 |
 | Road marking model | Mask2Former, trained on Mapillary Vistas | Weights are for research and non-commercial use |
+| Picture model inside the lane network | DINOv2, Meta | Apache 2.0 |
 | Lane network (`models/lanenet2_*.pt`) | Trained here with help from the model above | Treat it as non-commercial, too |
 | Font | Overpass | OFL |
+
+Where to get the videos that are too large for this repository: [footage/README.md](footage/README.md).
 
 The code itself has no license yet.

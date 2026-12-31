@@ -6,7 +6,7 @@ R = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(R))
 import cv2
 from lanewatch import lanenet, netlanes, study, work
 
-bg = cv2.imread(str(R / "data/views/at_132/0.png"))[:, :, ::-1].copy()
+bg = cv2.imread(str(R / "data/views/la226/0.png"))[:, :, ::-1].copy()
 ln, _ = netlanes.both(lanenet.get(), bg, None, "right", None, False, None)          # no saved hint, so the street model has to run
 assert len(ln) >= 3 and any(l["type"] == "travel" for l in ln), [l["type"] for l in ln]
 study.DIR = Path(tempfile.mkdtemp()); was = work.setup

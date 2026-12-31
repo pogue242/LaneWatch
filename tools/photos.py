@@ -11,16 +11,26 @@ OK = re.compile(r"^(CC0|CC BY(-SA)?[ -]\d|CC BY(-SA)?$|Public domain|No restrict
 
 def blur(im, x1, y1, x2, y2):
     h, w = im.shape[:2]; a, b, c, d = int(max(x1, 0)), int(max(y1, 0)), int(min(x2, w)), int(min(y2, h))
-    if c - a > 2 and d - b > 2: k = im[b:d, a:c]; n = max(5, (c - a) // 8, (d - b) // 14); im[b:d, a:c] = cv2.GaussianBlur(cv2.resize(cv2.resize(k, (max(1, (c - a) // n), max(1, (d - b) // n)), interpolation=cv2.INTER_AREA), (c - a, d - b), interpolation=cv2.INTER_LINEAR), (0, 0), 2)
+    if c - a > 2 and d - b > 2: k = im[b:d, a:c]; n = max(9, (c - a) // 7, (d - b) // 6); im[b:d, a:c] = cv2.GaussianBlur(cv2.resize(cv2.resize(k, (max(1, (c - a) // n), max(1, (d - b) // n)), interpolation=cv2.INTER_AREA), (c - a, d - b), interpolation=cv2.INTER_LINEAR), (0, 0), 2)
+
+
+def find(im, det):
+    """The whole picture and four enlarged parts of it, so that small vehicles and people are found, too"""
+    h, w = im.shape[:2]; tw, th = int(w * .55), int(h * .55); B = []
+    for x0, y0, x1, y1, z in [(0, 0, w, h, 1)] + [(x, y, x + tw, y + th, 1.6) for y in (0, h - th) for x in (0, w - tw)]:
+        k = im[y0:y1, x0:x1].copy(); k = k if z == 1 else cv2.resize(k, None, fx=z, fy=z, interpolation=cv2.INTER_CUBIC)
+        B += [(a / z + x0, b / z + y0, c / z + x0, d / z + y0, s, t) for a, b, c, d, s, t, *_ in det([k], thr=.17)[0]]
+    return B
 
 
 def clean(im, det):
-    """im: RGB. Blurs people whole, and on larger vehicles the part where a plate can be."""
+    """im: RGB. Blurs people whole, and vehicles from below the windows to the bottom: a plate can sit anywhere there.
+    It can miss some and it can blur road. Look at every picture before it is published."""
     n = 0
-    for x1, y1, x2, y2, s, k, *_ in det([im], thr=.18)[0]:
+    for x1, y1, x2, y2, s, k in find(im, det):
         w, h = x2 - x1, y2 - y1
-        if k == 6: blur(im, x1 - .12 * w - 2, y1 - .08 * h - 2, x2 + .12 * w + 2, y2 + .04 * h + 2); n += 1
-        elif k <= 4 and w > 46: blur(im, x1 + .05 * w, y1 + .52 * h, x2 - .05 * w, y1 + .93 * h); n += 1
+        if k == 6 and s > .2 and h > 14: blur(im, x1 - .1 * w - 2, y1 - .06 * h - 2, x2 + .1 * w + 2, y2 + 2); n += 1
+        elif k <= 4 and w > 22: blur(im, x1, y1 + (.3 if w > 40 and h < w * 1.1 else .35) * h, x2, y2 - .02 * h); n += 1
     return n
 
 

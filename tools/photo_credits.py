@@ -6,7 +6,7 @@ R = Path(__file__).resolve().parent.parent
 
 
 def write():
-    o = ["# Street photos", "", "From Wikimedia Commons, made smaller, with the people and license plates that were detected blurred. Each photo keeps its own license."]
+    o = ["# Street photos", "", "From Wikimedia Commons, made smaller, with the people and license plates that were detected blurred. On December 31, 2026 they were blurred again, more thoroughly, and all looked at. Each photo keeps its own license."]
     for d, name in (("v3", "For training"), ("v5", "For training, December 2026"), ("v3_test", "For the locked test")):
         T = json.loads((R / f"labels/{d}/tasks.json").read_text(encoding="utf8")); o += ["", f"## {name}", "", "| Picture | By | License | Source |", "|---|---|---|---|"]
         for i, t in T.items():

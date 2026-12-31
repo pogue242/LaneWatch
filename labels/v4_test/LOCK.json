@@ -1,5 +1,5 @@
 {
- "note": "Drawn on 2026-12-25 by two AI agents who saw no output of the system. Never train on them.",
+ "note": "Drawn on 2026-12-25 by two AI agents who saw no output of the system. Never train on them. On 2026-12-31, after this test had been used, plates and people in the pictures were blurred again and more thoroughly, because the first blurring had missed some plates. The hashes of the pictures below are those of the new versions. The networks in this repository were trained and tested on the earlier versions; the lanes and labels didn't change. The stronger blurring hides some lanes, so a new run can score differently from the printed results.",
  "sha256": {
   "labels/v4_test/lanes/at_567_0.json": "fae74f3f21216ee0a79cae656ea912a1aaa5b13dd0ddb3c445c419e69e9912b1",
   "data/views/at_567/0.png": "3630cca2349b143898bc4f6479fff5f66e63a0fee7d210d255630d5e7ed7d042",
