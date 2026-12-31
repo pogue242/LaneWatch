@@ -38,6 +38,8 @@ All of this footage has been used, so it can't serve as a test on unseen streets
 
 ## To download
 
+The smaller copies of the test videos (3, 4 and 5 below), as the app plays them, are ready on the [Releases page](https://github.com/pogue242/LaneWatch/releases/tag/test-videos-2026-12-31).
+
 Put these in `data/continuous/`, which Git leaves alone.
 
 **1. New York in full quality.** Best next source for blocked bike lanes. 1920 x 1080, CC BY-NC-SA 4.0.

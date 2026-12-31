@@ -107,6 +107,8 @@ All labels were made by AI agents that looked at the footage without seeing the 
 
 ### Tests on streets it had never seen
 
+The videos of the first tests (Los Angeles, Indiana, Montréal) and a demo of the app are on the [Releases page](https://github.com/pogue242/LaneWatch/releases/tag/test-videos-2026-12-31). Mistakes found on them have since been used for fixes, so they are no longer a fair test.
+
 Labeled first, scored once.
 
 **17 hours of video from three places** (13 recordings, 7 blockages of 20 seconds or more, December 25). It failed this test: it found none of the blockages, and every blockage it reported was wrong. Always answering "no" would have done better.
@@ -213,6 +215,8 @@ How much of a lane is left free isn't scored, because nearly every label had the
 It doesn't read plates or faces and doesn't follow anyone from one street to another. People on foot leave no record. In continuous video, people are blurred in the copy that is kept. Clips are deleted after 14 days, or 30 days if a blockage or an open question depends on them. The footage in this repository is the exception: it is kept for training and checking. The Street Scene videos are as their makers published them, with people not blurred.
 
 ## Licenses
+
+The [videos on the Releases page](https://github.com/pogue242/LaneWatch/releases/tag/test-videos-2026-12-31) keep the licenses of their sources, listed there. The camera pictures in the demo are not covered by the terms of this project: New York City reserves all rights to its own.
 
 | What | Source | Terms |
 |---|---|---|
